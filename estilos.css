@@ -273,3 +273,17 @@ main { padding: 40px 0 24px; }
 
 /* Al estirar la página más allá del final (en móvil o con el trackpad) se ve el mismo verde, no una franja clara */
 html { background: #10231e; }
+
+/* ===== Sobre mí y contacto ===== */
+.sobre-mi { background: #fff; border-bottom: 1px solid var(--linea); }
+.sobre-mi .ancho { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 40px; align-items: center; padding-top: 44px; padding-bottom: 44px; }
+.sobre-mi h2 { margin: 0 0 10px; font-size: 26px; letter-spacing: -.01em; }
+.sobre-mi p { margin: 0; font-size: 17px; line-height: 1.65; color: #3b3a36; max-width: 680px; }
+.contacto { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.contacto a { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--tinta); font-weight: 600; font-size: 15px; padding: 12px 16px; border: 1px solid var(--linea); border-radius: 12px; background: var(--fondo); transition: border-color .15s, transform .15s; }
+.contacto a:hover { border-color: var(--tinta); transform: translateY(-1px); }
+.contacto svg { width: 20px; height: 20px; flex: none; }
+.contacto-pie { flex-direction: row; flex-wrap: wrap; margin-top: 14px; }
+.contacto-pie a { background: transparent; border-color: rgba(255, 255, 255, .15); color: #dfeae5; padding: 8px 14px; font-size: 14px; }
+.contacto-pie a:hover { border-color: #5fd3ad; }
+@media (max-width: 800px) { .sobre-mi .ancho { grid-template-columns: minmax(0, 1fr); gap: 22px; } }
