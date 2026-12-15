@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Naufragio · El faro en ruinas</title>
+    <link rel="stylesheet" href="css/fuentes.css">
+    <link rel="stylesheet" href="css/estilo.css">
+    <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+    <script src="js/escenas.js" defer></script>
+    <script src="js/grafo.js" defer></script>
+    <script src="js/juego.js" defer></script>
+</head>
+<body class="escena" data-pagina="faro" data-total="40" data-amb="mar">
+<div class="hud" role="banner">
+  <a class="logo" href="index.html" title="Volver a la portada">NAUFRAGIO</a>
+  <span class="hud-hueco"></span>
+  <div class="hud-botones">
+    <div class="desplegable-mochila">
+      <button type="button" class="hud-btn" data-abrir="mochila" aria-expanded="false" title="Mochila (tecla M)">&#127890;<span>Mochila</span><b class="hud-contador" data-mochila-hud>0/7</b></button>
+      <div class="panel-mochila" hidden><h3>Mochila</h3><div class="mochila" aria-label="Objetos de la mochila"></div></div>
+    </div>
+    <button type="button" class="hud-btn" data-abrir="bloc" title="Bloc de notas (tecla N)">&#128221;<span>Bloc</span></button>
+    <button type="button" class="hud-btn" data-partidas title="Partidas guardadas (tecla G)">&#128190;<span>Partidas</span></button>
+    <button type="button" class="hud-btn" data-sonido title="Sonido ambiente (tecla S)">&#128263;<span>Sonido</span></button>
+    <div class="desplegable-menu">
+      <button type="button" class="hud-btn hud-menu" data-abrir="menu" aria-expanded="false" aria-label="Menú" title="Menú">&#9776;</button>
+      <nav class="panel-menu" aria-label="Menú" hidden></nav>
+    </div>
+  </div>
+</div>
+<div class="flash" aria-hidden="true"></div>
+<header class="hero">
+  <div class="hero-marco"><img class="hero-img" src="img/faro.jpg" alt="Un faro rojo y blanco en ruinas sobre las rocas y una vieja campana de bronce en la arena"><button type="button" class="punto-interes" data-i="0" data-titulo="La campana" data-texto="Una campana de bronce cubierta de verdín. Al frotarla con la manga aparecen unos números en relieve, grandes y claros: 1947." data-objeto="" style="left:55%;top:45%;width:39%;height:53%" aria-label="Examinar: La campana"></button><button type="button" class="punto-interes" data-i="1" data-titulo="El faro" data-texto="La parte de arriba se ha derrumbado, pero la puerta parece que cede. Dentro podría quedar algo." data-objeto="" style="left:43%;top:7%;width:29%;height:38%" aria-label="Examinar: El faro"></button><span class="explora-vineta">&#128269; Pasa el ratón por la viñeta: hay cosas que examinar</span></div>
+  <div class="hero-texto"><p class="etiqueta">Norte de la isla</p><h1>El faro en ruinas</h1></div>
+</header>
+<main class="relato">
+<p class="parrafo">El faro se alza sobre un promontorio de roca negra, azotado por el viento. La parte de arriba se ha derrumbado y la linterna ya no existe; las gaviotas anidan en lo que queda de la galería. La puerta está atascada por la arena.</p>
+<p class="parrafo">Junto a la entrada, medio enterrada, hay una vieja <b>campana de bronce</b> cubierta de verdín. La limpias con la manga y aparecen unos números en relieve, grandes y claros. Para leerlos tendrás que acercarte a la campana. Elías decía algo de ella en su diario…</p>
+<p class="parrafo">Desde aquí arriba se ve, a poca distancia, un bloque de hormigón gris entre los árboles.</p>
+<nav class="decisiones" aria-label="Decisiones">
+<h2>¿Qué haces?</h2>
+<ol>
+  <li><a class="decision" href="faro-escalera.html"><span class="tecla">1</span><span class="texto">Entrar en el faro y subir por la escalera</span><span class="flecha" aria-hidden="true">&#10148;</span></a></li>
+  <li><a class="decision" href="bunker.html"><span class="tecla">2</span><span class="texto">Bajar hacia el bloque de hormigón (el búnker)</span><span class="flecha" aria-hidden="true">&#10148;</span></a></li>
+  <li><a class="decision" href="mapa-isla.html"><span class="tecla">3</span><span class="texto">Volver al mapa de la isla</span><span class="flecha" aria-hidden="true">&#10148;</span></a></li>
+</ol>
+</nav>
+</main>
+<footer class="pie"><a href="index.html">Portada</a><span>Naufragio · Versión IA · Práctica 03 de Lenguaje de Marcas</span></footer>
+<dialog class="cuaderno" aria-label="Viajar por la isla"></dialog>
+<aside class="bloc" aria-label="Bloc de notas" hidden>
+  <header><h2>Bloc de notas</h2><span class="nota-previa"></span><button type="button" class="cerrar-bloc" aria-label="Plegar el bloc">&#8211;</button></header>
+  <div class="minimapa" hidden>
+    <button type="button" class="mm-marco" title="Tu mapa: pulsa para viajar a los lugares descubiertos"><img src="img/mapa-isla.jpg" alt="Tu mapa de la isla"><svg class="niebla" viewBox="0 0 640 360" aria-hidden="true"></svg></button>
+    <p class="mm-leyenda"></p>
+  </div>
+  <nav class="pestanas"><button type="button" data-tab="notas" class="activa">Mis notas</button><button type="button" data-tab="diario">Diario de Elías</button><button type="button" data-tab="mochila">Mochila</button></nav>
+  <div class="tab" data-tab="notas"><textarea aria-label="Tus notas" placeholder="Apunta aquí lo que creas importante: números, nombres, horas, lugares…"></textarea>
+    <p class="ayuda">Truco: selecciona una frase de la historia y pulsa <b>Apuntar</b>. Nadie va a apuntar las pistas por ti.</p>
+    <button type="button" class="borrar-notas">Borrar notas</button></div>
+  <div class="tab" data-tab="diario" hidden></div>
+  <div class="tab" data-tab="mochila" hidden></div>
+</aside>
+<button type="button" class="apuntar" hidden>&#9998; Apuntar</button>
+<div class="avisos" aria-live="polite"></div>
+</body>
+</html>

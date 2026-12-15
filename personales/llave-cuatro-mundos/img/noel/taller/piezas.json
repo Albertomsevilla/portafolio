@@ -1,0 +1,111 @@
+{
+ "tren": {
+  "ancho": 694,
+  "alto": 609,
+  "piezas": {
+   "rueda1": {
+    "forma": "circulo",
+    "x": 7.06,
+    "y": 70.61,
+    "w": 25.36,
+    "h": 28.74
+   },
+   "rueda2": {
+    "forma": "circulo",
+    "x": 37.61,
+    "y": 70.61,
+    "w": 25.22,
+    "h": 28.74
+   },
+   "rueda3": {
+    "forma": "circulo",
+    "x": 68.01,
+    "y": 70.61,
+    "w": 25.36,
+    "h": 28.74
+   },
+   "vagon": {
+    "forma": "rectangulo",
+    "x": 6.34,
+    "y": 35.14,
+    "w": 87.46,
+    "h": 31.69
+   }
+  }
+ },
+ "casita": {
+  "ancho": 500,
+  "alto": 700,
+  "piezas": {
+   "tejado": {
+    "forma": "triangulo",
+    "x": 0.8,
+    "y": 0.57,
+    "w": 98.2,
+    "h": 32.43
+   },
+   "pared": {
+    "forma": "cuadrado",
+    "x": 3.2,
+    "y": 32.43,
+    "w": 93.6,
+    "h": 67.14
+   },
+   "ventana": {
+    "forma": "circulo",
+    "x": 37.6,
+    "y": 39.71,
+    "w": 24.8,
+    "h": 17.57
+   },
+   "puerta": {
+    "forma": "rectangulo",
+    "x": 33.4,
+    "y": 66.0,
+    "w": 33.4,
+    "h": 33.57
+   }
+  }
+ },
+ "cohete": {
+  "ancho": 477,
+  "alto": 700,
+  "piezas": {
+   "punta": {
+    "forma": "triangulo",
+    "x": 25.37,
+    "y": 0.29,
+    "w": 49.27,
+    "h": 28.43
+   },
+   "cuerpo": {
+    "forma": "rectangulo",
+    "x": 25.37,
+    "y": 27.86,
+    "w": 49.48,
+    "h": 71.86
+   },
+   "ventana": {
+    "forma": "circulo",
+    "x": 35.64,
+    "y": 36.43,
+    "w": 28.93,
+    "h": 19.71
+   },
+   "aleta1": {
+    "forma": "triangulo",
+    "x": 0.42,
+    "y": 63.29,
+    "w": 26.0,
+    "h": 32.0
+   },
+   "aleta2": {
+    "forma": "triangulo",
+    "x": 73.58,
+    "y": 63.29,
+    "w": 26.0,
+    "h": 32.0
+   }
+  }
+ }
+}

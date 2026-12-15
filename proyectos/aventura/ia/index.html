@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Naufragio · Naufragio</title>
+    <link rel="stylesheet" href="css/fuentes.css">
+    <link rel="stylesheet" href="css/estilo.css">
+    <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+    <script src="js/escenas.js" defer></script>
+    <script src="js/grafo.js" defer></script>
+    <script src="js/juego.js" defer></script>
+</head>
+<body class="portada" data-pagina="index" data-total="40" data-amb="tormenta">
+<div class="hud" role="banner">
+  <a class="logo" href="index.html" title="Volver a la portada">NAUFRAGIO</a>
+  <span class="hud-hueco"></span>
+  <div class="hud-botones">
+    <div class="desplegable-mochila">
+      <button type="button" class="hud-btn" data-abrir="mochila" aria-expanded="false" title="Mochila (tecla M)">&#127890;<span>Mochila</span><b class="hud-contador" data-mochila-hud>0/7</b></button>
+      <div class="panel-mochila" hidden><h3>Mochila</h3><div class="mochila" aria-label="Objetos de la mochila"></div></div>
+    </div>
+    <button type="button" class="hud-btn" data-abrir="bloc" title="Bloc de notas (tecla N)">&#128221;<span>Bloc</span></button>
+    <button type="button" class="hud-btn" data-partidas title="Partidas guardadas (tecla G)">&#128190;<span>Partidas</span></button>
+    <button type="button" class="hud-btn" data-sonido title="Sonido ambiente (tecla S)">&#128263;<span>Sonido</span></button>
+    <div class="desplegable-menu">
+      <button type="button" class="hud-btn hud-menu" data-abrir="menu" aria-expanded="false" aria-label="Menú" title="Menú">&#9776;</button>
+      <nav class="panel-menu" aria-label="Menú" hidden></nav>
+    </div>
+  </div>
+</div>
+<div class="flash" aria-hidden="true"></div>
+<header class="hero">
+  <div class="hero-marco"><img class="hero-img" src="img/tormenta-inicio.jpg" alt="Un velero zozobra en mitad de la tormenta"><div class="particulas" data-tipo="lluvia" aria-hidden="true"></div><span class="ono" aria-hidden="true">¡BRRRUM!</span></div>
+  <div class="hero-texto"><p class="etiqueta">Elige tu propia aventura</p><h1>Naufragio</h1></div>
+</header>
+<main class="relato">
+<p class="parrafo">Llevabas once días navegando en solitario a bordo del <i>Albatros</i>, un velero viejo pero noble, cuando el cielo se volvió de color plomo. La radio dejó de funcionar al anochecer. A medianoche, las olas eran más altas que el mástil.</p>
+<p class="parrafo">Un relámpago iluminó el mar y viste la ola que venía. Te agarraste al timón con todas tus fuerzas, pero el <i>Albatros</i> se tumbó, crujió como un árbol que se parte y el agua helada te arrancó de la cubierta. Lo último que recuerdas es el sabor a sal y una luz lejana, girando, que quizá fuera un faro… o quizá no.</p>
+<aside class="aviso"><b>Cómo se juega:</b> lee cada escena y elige qué hacer. Algunas decisiones te acercan a la salvación y otras te pierden. Hay pruebas que superar, un mapa que explorar y códigos que descubrir. Existen varios finales: buenos, malos… y uno secreto. <br><br>Activa el <b>sonido</b> arriba a la derecha, usa las teclas <b>1, 2, 3</b> para decidir y lleva siempre tu <b>bloc de notas</b> (tecla N): selecciona cualquier frase y pulsa <b>Apuntar</b>, porque nadie va a apuntar las pistas por ti. Lo que encuentres se guarda en tu mochila, y <b>sin el objeto adecuado algunas puertas no se abren</b>: rebusca bien. <br><br>&#128269; <b>Mira bien las viñetas:</b> pasa el ratón por los dibujos y pulsa lo que brille. Hay pistas y objetos que <b>solo</b> se encuentran ahí. <br><br>Además: guarda tu partida en cualquier momento (tecla <b>G</b>) y consulta tus logros (tecla <b>L</b>).</aside>
+<nav class="decisiones" aria-label="Decisiones">
+<h2>Comienza la aventura</h2>
+<ol>
+  <li data-nueva="1"><a class="decision" href="playa.html"><span class="tecla">1</span><span class="texto">Abrir los ojos (partida nueva)</span><span class="flecha" aria-hidden="true">&#10148;</span></a></li>
+</ol>
+</nav>
+</main>
+<footer class="pie"><span>Naufragio · Versión IA · Práctica 03 de Lenguaje de Marcas</span></footer>
+<dialog class="cuaderno" aria-label="Viajar por la isla"></dialog>
+<aside class="bloc" aria-label="Bloc de notas" hidden>
+  <header><h2>Bloc de notas</h2><span class="nota-previa"></span><button type="button" class="cerrar-bloc" aria-label="Plegar el bloc">&#8211;</button></header>
+  <div class="minimapa" hidden>
+    <button type="button" class="mm-marco" title="Tu mapa: pulsa para viajar a los lugares descubiertos"><img src="img/mapa-isla.jpg" alt="Tu mapa de la isla"><svg class="niebla" viewBox="0 0 640 360" aria-hidden="true"></svg></button>
+    <p class="mm-leyenda"></p>
+  </div>
+  <nav class="pestanas"><button type="button" data-tab="notas" class="activa">Mis notas</button><button type="button" data-tab="diario">Diario de Elías</button><button type="button" data-tab="mochila">Mochila</button></nav>
+  <div class="tab" data-tab="notas"><textarea aria-label="Tus notas" placeholder="Apunta aquí lo que creas importante: números, nombres, horas, lugares…"></textarea>
+    <p class="ayuda">Truco: selecciona una frase de la historia y pulsa <b>Apuntar</b>. Nadie va a apuntar las pistas por ti.</p>
+    <button type="button" class="borrar-notas">Borrar notas</button></div>
+  <div class="tab" data-tab="diario" hidden></div>
+  <div class="tab" data-tab="mochila" hidden></div>
+</aside>
+<button type="button" class="apuntar" hidden>&#9998; Apuntar</button>
+<div class="avisos" aria-live="polite"></div>
+</body>
+</html>

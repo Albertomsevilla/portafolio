@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Naufragio · Prueba: el fuego</title>
+    <link rel="stylesheet" href="css/fuentes.css">
+    <link rel="stylesheet" href="css/estilo.css">
+    <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+    <script src="js/escenas.js" defer></script>
+    <script src="js/grafo.js" defer></script>
+    <script src="js/juego.js" defer></script>
+</head>
+<body class="escena" data-pagina="acertijo-fuego" data-total="40" data-amb="mar">
+<div class="hud" role="banner">
+  <a class="logo" href="index.html" title="Volver a la portada">NAUFRAGIO</a>
+  <span class="hud-hueco"></span>
+  <div class="hud-botones">
+    <div class="desplegable-mochila">
+      <button type="button" class="hud-btn" data-abrir="mochila" aria-expanded="false" title="Mochila (tecla M)">&#127890;<span>Mochila</span><b class="hud-contador" data-mochila-hud>0/7</b></button>
+      <div class="panel-mochila" hidden><h3>Mochila</h3><div class="mochila" aria-label="Objetos de la mochila"></div></div>
+    </div>
+    <button type="button" class="hud-btn" data-abrir="bloc" title="Bloc de notas (tecla N)">&#128221;<span>Bloc</span></button>
+    <button type="button" class="hud-btn" data-partidas title="Partidas guardadas (tecla G)">&#128190;<span>Partidas</span></button>
+    <button type="button" class="hud-btn" data-sonido title="Sonido ambiente (tecla S)">&#128263;<span>Sonido</span></button>
+    <div class="desplegable-menu">
+      <button type="button" class="hud-btn hud-menu" data-abrir="menu" aria-expanded="false" aria-label="Menú" title="Menú">&#9776;</button>
+      <nav class="panel-menu" aria-label="Menú" hidden></nav>
+    </div>
+  </div>
+</div>
+<div class="flash" aria-hidden="true"></div>
+<header class="hero sin-imagen">
+  <div class="hero-texto"><p class="etiqueta">Prueba</p><h1>Prueba: el fuego</h1></div>
+</header>
+<main class="relato">
+<p class="parrafo">Has decidido hacer una hoguera de señales. Con el cuchillo y una piedra puedes sacar chispas, y alrededor hay de todo: palos secos que llevan semanas al sol, ramas verdes recién caídas de las palmeras y hojas húmedas.</p>
+<p class="parrafo">Hacer fuego sin mechero es difícil: solo prenderá si eliges bien lo que le pones. <span data-con="bengala">Y solo tienes <b>una bengala</b>: si la gastas ahora, no podrás usarla para pedir ayuda.</span><span data-sin="bengala" hidden>Ojalá hubieras encontrado la bengala del barco… pero no la tienes.</span></p>
+<aside class="aviso"><b>PRUEBA:</b> ¿Con qué intentas encender el fuego? Arrastra el material hasta el foso de piedras (o púlsalo).</aside>
+<div class="prueba-fuego"><div class="materiales">
+  <a class="material" href="fuego-fallido.html" draggable="true" data-efecto="humo"><img src="img/mat-verde.jpg" alt="Ramas verdes y hojas húmedas" draggable="false"><span>Ramas verdes y hojas: hay muchas</span></a>
+  <a class="material" href="hoguera.html" draggable="true" data-efecto="fuego"><img src="img/mat-lena.jpg" alt="Leña seca y fibra de coco" draggable="false"><span>Leña seca y fibra de coco</span></a>
+  <a class="material" href="final-herido.html" draggable="true" data-efecto="bengala" data-requiere="bengala"><img src="img/mat-bengala.jpg" alt="La bengala de emergencia" draggable="false"><span>Encenderlo con la bengala</span></a>
+</div>
+<div class="foso" aria-hidden="true"><span class="piedras"></span><span class="llama"></span><span class="humo"></span><em>Arrastra aquí el material</em></div></div>
+</main>
+<footer class="pie"><a href="index.html">Portada</a><span>Naufragio · Versión IA · Práctica 03 de Lenguaje de Marcas</span></footer>
+<dialog class="cuaderno" aria-label="Viajar por la isla"></dialog>
+<aside class="bloc" aria-label="Bloc de notas" hidden>
+  <header><h2>Bloc de notas</h2><span class="nota-previa"></span><button type="button" class="cerrar-bloc" aria-label="Plegar el bloc">&#8211;</button></header>
+  <div class="minimapa" hidden>
+    <button type="button" class="mm-marco" title="Tu mapa: pulsa para viajar a los lugares descubiertos"><img src="img/mapa-isla.jpg" alt="Tu mapa de la isla"><svg class="niebla" viewBox="0 0 640 360" aria-hidden="true"></svg></button>
+    <p class="mm-leyenda"></p>
+  </div>
+  <nav class="pestanas"><button type="button" data-tab="notas" class="activa">Mis notas</button><button type="button" data-tab="diario">Diario de Elías</button><button type="button" data-tab="mochila">Mochila</button></nav>
+  <div class="tab" data-tab="notas"><textarea aria-label="Tus notas" placeholder="Apunta aquí lo que creas importante: números, nombres, horas, lugares…"></textarea>
+    <p class="ayuda">Truco: selecciona una frase de la historia y pulsa <b>Apuntar</b>. Nadie va a apuntar las pistas por ti.</p>
+    <button type="button" class="borrar-notas">Borrar notas</button></div>
+  <div class="tab" data-tab="diario" hidden></div>
+  <div class="tab" data-tab="mochila" hidden></div>
+</aside>
+<button type="button" class="apuntar" hidden>&#9998; Apuntar</button>
+<div class="avisos" aria-live="polite"></div>
+</body>
+</html>

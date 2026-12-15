@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Naufragio - La frecuencia</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div class="pagina">
+<div class="cabecera">
+<span class="marca">N A U F R A G I O</span>
+<span class="etiqueta">Búnker - Radio</span>
+</div>
+<hr>
+<h1>La frecuencia</h1>
+<p class="ilustracion"><img src="img/frecuencia.svg" width="640" height="360" alt="El dial de la radio con la escala de frecuencias en kHz"></p>
+<p>El dial va de 1600 a 3200 kHz. Lo mueves despacio. En una frecuencia oyes música; en otra, un pitido. Y de pronto, una voz clara, en tu idioma: <i>«¿Hay alguien ahí? Responda. Le estamos oyendo. Díganos su posición»</i>. Contesta muy deprisa. Demasiado deprisa.</p>
+<p>Tienes la mano sobre el micrófono. Solo tendrás batería para una llamada. ¿En qué frecuencia transmites?</p>
+<div class="reto">
+<b>Escribe la frecuencia (en kHz):</b><br><br>
+<input type="text" id="respuesta" size="8" maxlength="8">
+<button onclick="comprobar()">Probar</button>
+<div id="resultado"></div>
+<script>
+// Comprueba la frecuencia que ha escrito el jugador
+function comprobar() {
+    var respuesta = document.getElementById("respuesta").value;
+    if (respuesta == "2182") {
+        document.getElementById("resultado").innerHTML = "<p><a href='final-secreto.html'>Alguien contesta. Escuchar</a></p>";
+    } else {
+        document.getElementById("resultado").innerHTML = "<p><a href='final-trampa.html'>Alguien contesta muy deprisa... Escuchar</a></p>";
+    }
+}
+</script>
+</div>
+
+<hr>
+<p class="volver"><a href="index.html">Volver a la portada</a></p>
+<p class="creditos">Naufragio - Elige tu propia aventura - Práctica 03 de Lenguaje de Marcas</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Naufragio · Prueba: los nudos</title>
+    <link rel="stylesheet" href="css/fuentes.css">
+    <link rel="stylesheet" href="css/estilo.css">
+    <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+    <script src="js/escenas.js" defer></script>
+    <script src="js/grafo.js" defer></script>
+    <script src="js/juego.js" defer></script>
+</head>
+<body class="escena" data-pagina="acertijo-nudos" data-total="40" data-amb="mar">
+<div class="hud" role="banner">
+  <a class="logo" href="index.html" title="Volver a la portada">NAUFRAGIO</a>
+  <span class="hud-hueco"></span>
+  <div class="hud-botones">
+    <div class="desplegable-mochila">
+      <button type="button" class="hud-btn" data-abrir="mochila" aria-expanded="false" title="Mochila (tecla M)">&#127890;<span>Mochila</span><b class="hud-contador" data-mochila-hud>0/7</b></button>
+      <div class="panel-mochila" hidden><h3>Mochila</h3><div class="mochila" aria-label="Objetos de la mochila"></div></div>
+    </div>
+    <button type="button" class="hud-btn" data-abrir="bloc" title="Bloc de notas (tecla N)">&#128221;<span>Bloc</span></button>
+    <button type="button" class="hud-btn" data-partidas title="Partidas guardadas (tecla G)">&#128190;<span>Partidas</span></button>
+    <button type="button" class="hud-btn" data-sonido title="Sonido ambiente (tecla S)">&#128263;<span>Sonido</span></button>
+    <div class="desplegable-menu">
+      <button type="button" class="hud-btn hud-menu" data-abrir="menu" aria-expanded="false" aria-label="Menú" title="Menú">&#9776;</button>
+      <nav class="panel-menu" aria-label="Menú" hidden></nav>
+    </div>
+  </div>
+</div>
+<div class="flash" aria-hidden="true"></div>
+<header class="hero sin-imagen">
+  <div class="hero-texto"><p class="etiqueta">Prueba · Construir la balsa</p><h1>Prueba: los nudos</h1></div>
+</header>
+<main class="relato">
+<p class="parrafo" data-desde="balsa-rapida" hidden>Vuelves a la orilla remando con todas tus fuerzas y recorres la costa hasta el poblado abandonado: allí hay troncos rectos y rollos de cuerda.</p>
+<p class="parrafo">Tienes troncos y cuerda de sobra. Colocas los troncos en paralelo sobre la arena y otros dos atravesados encima, a modo de travesaños. Ahora viene lo importante: cómo los atas. Una balsa en mar abierto recibe golpes por todas partes; si un nudo se suelta, se suelta todo.</p>
+<nav class="decisiones nudos" aria-label="Decisiones">
+<h2>PRUEBA: ¿qué atadura aguantará el mar?</h2>
+<div class="cartas">
+  <form class="carta-nudo" action="balsa-buena.html" method="get">
+    <div class="carta-interior">
+      <div class="cara frente"><div class="recorte" style="background-image:url(img/nudos.jpg);background-position:0% 50%"></div><b class="letra">A</b><span class="nombre">Amarre cuadrado</span><small>Pasa el ratón para examinarlo</small></div>
+      <div class="cara dorso"><b class="letra">A</b><p>Varias vueltas en cruz alrededor de los dos troncos, bien apretadas, con un ballestrinque al principio y al final.</p><button type="submit" class="boton-accion"><span class="tecla">1</span> Atar con A</button></div>
+    </div>
+  </form>
+  <form class="carta-nudo" action="final-deriva.html" method="get">
+    <div class="carta-interior">
+      <div class="cara frente"><div class="recorte" style="background-image:url(img/nudos.jpg);background-position:50% 50%"></div><b class="letra">B</b><span class="nombre">Lazo de zapato</span><small>Pasa el ratón para examinarlo</small></div>
+      <div class="cara dorso"><b class="letra">B</b><p>Un lazo como el de los zapatos, que se ata rápido y se suelta fácilmente si hay que deshacerlo.</p><button type="submit" class="boton-accion"><span class="tecla">2</span> Atar con B</button></div>
+    </div>
+  </form>
+  <form class="carta-nudo" action="final-deriva.html" method="get">
+    <div class="carta-interior">
+      <div class="cara frente"><div class="recorte" style="background-image:url(img/nudos.jpg);background-position:100% 50%"></div><b class="letra">C</b><span class="nombre">Nudo llano</span><small>Pasa el ratón para examinarlo</small></div>
+      <div class="cara dorso"><b class="letra">C</b><p>Un nudo llano sobre la madera mojada, sin dar vueltas: sencillo y rápido.</p><button type="submit" class="boton-accion"><span class="tecla">3</span> Atar con C</button></div>
+    </div>
+  </form>
+</div>
+</nav>
+</main>
+<footer class="pie"><a href="index.html">Portada</a><span>Naufragio · Versión IA · Práctica 03 de Lenguaje de Marcas</span></footer>
+<dialog class="cuaderno" aria-label="Viajar por la isla"></dialog>
+<aside class="bloc" aria-label="Bloc de notas" hidden>
+  <header><h2>Bloc de notas</h2><span class="nota-previa"></span><button type="button" class="cerrar-bloc" aria-label="Plegar el bloc">&#8211;</button></header>
+  <div class="minimapa" hidden>
+    <button type="button" class="mm-marco" title="Tu mapa: pulsa para viajar a los lugares descubiertos"><img src="img/mapa-isla.jpg" alt="Tu mapa de la isla"><svg class="niebla" viewBox="0 0 640 360" aria-hidden="true"></svg></button>
+    <p class="mm-leyenda"></p>
+  </div>
+  <nav class="pestanas"><button type="button" data-tab="notas" class="activa">Mis notas</button><button type="button" data-tab="diario">Diario de Elías</button><button type="button" data-tab="mochila">Mochila</button></nav>
+  <div class="tab" data-tab="notas"><textarea aria-label="Tus notas" placeholder="Apunta aquí lo que creas importante: números, nombres, horas, lugares…"></textarea>
+    <p class="ayuda">Truco: selecciona una frase de la historia y pulsa <b>Apuntar</b>. Nadie va a apuntar las pistas por ti.</p>
+    <button type="button" class="borrar-notas">Borrar notas</button></div>
+  <div class="tab" data-tab="diario" hidden></div>
+  <div class="tab" data-tab="mochila" hidden></div>
+</aside>
+<button type="button" class="apuntar" hidden>&#9998; Apuntar</button>
+<div class="avisos" aria-live="polite"></div>
+</body>
+</html>

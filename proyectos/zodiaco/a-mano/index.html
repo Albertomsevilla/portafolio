@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Signos del Zodiaco</title>
+    <style>
+        body {
+            background-color: #e8e6f7;
+            color: #2b2850;
+            font-family: Arial, sans-serif;
+        }
+
+        #contenedor {
+            width: 650px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #4b3fa8;
+            text-align: center;
+        }
+
+        h2 {
+            color: #4b3fa8;
+        }
+
+        .tarjeta {
+            background-color: white;
+            border: 3px solid #7b6fd6;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background-color: #7b6fd6;
+            color: white;
+            border: none;
+            padding: 9px 16px;
+            font-size: 15px;
+        }
+
+        #resultado {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div id="contenedor">
+
+    <h1>Signos del Zodiaco</h1>
+
+    <!-- Parte 1: buscar el signo por su nombre -->
+    <div class="tarjeta">
+        <h2>Busca tu signo</h2>
+        <input type="text" id="cajaSigno" placeholder="Escribe tu signo (ej: leo)">
+        <button onclick="buscarSigno()">Mostrar signo</button>
+    </div>
+
+    <!-- Parte 3: calcular el signo con la fecha de nacimiento -->
+    <div class="tarjeta">
+        <h2>Calcula tu signo</h2>
+        <input type="text" id="cajaDia" placeholder="Día (1-31)">
+        <input type="text" id="cajaMes" placeholder="Mes (1-12)">
+        <button onclick="calcularSigno()">Calcular signo</button>
+    </div>
+
+    <hr>
+
+    <!-- Aquí se escribe el signo -->
+    <div id="resultado"></div>
+
+    <!-- Estos botones están ocultos hasta que hay un signo -->
+    <button id="botonCompatibilidad" onclick="verCompatibilidades()" hidden>Ver compatibilidades</button>
+    <button id="botonCuriosidad" onclick="verCuriosidad()" hidden>Ver curiosidad</button>
+
+    <div id="compatibilidad"></div>
+    <div id="curiosidad"></div>
+
+    </div>
+
+    <script>
+        // Guarda el signo que hay en pantalla
+        let signoActual = "";
+
+        function buscarSigno() {
+            let signo = document.getElementById("cajaSigno").value;
+            // Lo paso a minúsculas y quito los espacios
+            signo = signo.toLowerCase().trim();
+            mostrarSigno(signo);
+        }
+
+        function mostrarSigno(signo) {
+            let imagen = "";
+            let descripcion = "";
+            let nombre = "";
+
+            switch (signo) {
+                case "aries":
+                    nombre = "Aries";
+                    imagen = "img/aries.png";
+                    descripcion = "Signo de fuego (21 marzo - 19 abril). Valiente, enérgico, impulsivo y con mucha iniciativa.";
+                    break;
+                case "tauro":
+                    nombre = "Tauro";
+                    imagen = "img/tauro.png";
+                    descripcion = "Signo de tierra (20 abril - 20 mayo). Paciente, constante, práctico y amante de la tranquilidad.";
+                    break;
+                case "geminis":
+                    nombre = "Géminis";
+                    imagen = "img/geminis.png";
+                    descripcion = "Signo de aire (21 mayo - 20 junio). Curioso, comunicativo, ingenioso y muy adaptable.";
+                    break;
+                case "cancer":
+                    nombre = "Cáncer";
+                    imagen = "img/cancer.png";
+                    descripcion = "Signo de agua (21 junio - 22 julio). Sensible, protector, familiar y muy intuitivo.";
+                    break;
+                case "leo":
+                    nombre = "Leo";
+                    imagen = "img/leo.png";
+                    descripcion = "Signo de fuego (23 julio - 22 agosto). Seguro, generoso, líder y le gusta ser el centro de atención.";
+                    break;
+                case "virgo":
+                    nombre = "Virgo";
+                    imagen = "img/virgo.png";
+                    descripcion = "Signo de tierra (23 agosto - 22 septiembre). Ordenado, detallista, trabajador y analítico.";
+                    break;
+                case "libra":
+                    nombre = "Libra";
+                    imagen = "img/libra.png";
+                    descripcion = "Signo de aire (23 septiembre - 22 octubre). Equilibrado, justo, sociable y amante de la armonía.";
+                    break;
+                case "escorpio":
+                    nombre = "Escorpio";
+                    imagen = "img/escorpio.png";
+                    descripcion = "Signo de agua (23 octubre - 21 noviembre). Intenso, apasionado, misterioso y muy leal.";
+                    break;
+                case "sagitario":
+                    nombre = "Sagitario";
+                    imagen = "img/sagitario.png";
+                    descripcion = "Signo de fuego (22 noviembre - 21 diciembre). Aventurero, optimista, libre y divertido.";
+                    break;
+                case "capricornio":
+                    nombre = "Capricornio";
+                    imagen = "img/capricornio.png";
+                    descripcion = "Signo de tierra (22 diciembre - 19 enero). Responsable, ambicioso, disciplinado y perseverante.";
+                    break;
+                case "acuario":
+                    nombre = "Acuario";
+                    imagen = "img/acuario.png";
+                    descripcion = "Signo de aire (20 enero - 18 febrero). Original, independiente, creativo y solidario.";
+                    break;
+                case "piscis":
+                    nombre = "Piscis";
+                    imagen = "img/piscis.png";
+                    descripcion = "Signo de agua (19 febrero - 20 marzo). Soñador, empático, creativo y muy sensible.";
+                    break;
+                default:
+                    // El signo no existe: error y oculto los botones
+                    document.getElementById("resultado").innerHTML =
+                        "<img src='img/error.png' width='150'>" +
+                        "<p>Error: el signo '" + signo + "' no existe.</p>";
+                    document.getElementById("botonCompatibilidad").hidden = true;
+                    document.getElementById("botonCuriosidad").hidden = true;
+                    document.getElementById("compatibilidad").innerHTML = "";
+                    document.getElementById("curiosidad").innerHTML = "";
+                    signoActual = "";
+                    return;
+            }
+
+            document.getElementById("resultado").innerHTML =
+                "<h2>" + nombre + "</h2>" +
+                "<img src='" + imagen + "' width='150'>" +
+                "<p>" + descripcion + "</p>";
+
+            signoActual = signo;
+            document.getElementById("botonCompatibilidad").hidden = false;
+            document.getElementById("botonCuriosidad").hidden = false;
+            document.getElementById("compatibilidad").innerHTML = "";
+            document.getElementById("curiosidad").innerHTML = "";
+        }
+
+        // Parte 2: compatibilidades del signo que hay en pantalla
+        function verCompatibilidades() {
+            let compatibles = "";
+
+            switch (signoActual) {
+                case "aries": compatibles = "Leo y Sagitario"; break;
+                case "tauro": compatibles = "Virgo y Capricornio"; break;
+                case "geminis": compatibles = "Libra y Acuario"; break;
+                case "cancer": compatibles = "Escorpio y Piscis"; break;
+                case "leo": compatibles = "Aries y Sagitario"; break;
+                case "virgo": compatibles = "Tauro y Capricornio"; break;
+                case "libra": compatibles = "Géminis y Acuario"; break;
+                case "escorpio": compatibles = "Cáncer y Piscis"; break;
+                case "sagitario": compatibles = "Aries y Leo"; break;
+                case "capricornio": compatibles = "Tauro y Virgo"; break;
+                case "acuario": compatibles = "Géminis y Libra"; break;
+                case "piscis": compatibles = "Cáncer y Escorpio"; break;
+            }
+
+            document.getElementById("compatibilidad").innerHTML =
+                "<p><b>Signos más compatibles:</b> " + compatibles + "</p>";
+        }
+
+        // Extra: una curiosidad de cada signo
+        function verCuriosidad() {
+            let curiosidad = "";
+
+            switch (signoActual) {
+                case "aries": curiosidad = "Es el primer signo del zodiaco: el año astrológico empieza con él, en el equinoccio de primavera."; break;
+                case "tauro": curiosidad = "Su símbolo representa la cabeza y los cuernos de un toro."; break;
+                case "geminis": curiosidad = "Representa a Cástor y Pólux, los gemelos de la mitología griega."; break;
+                case "cancer": curiosidad = "Su constelación es la más tenue de todo el zodiaco: cuesta mucho verla a simple vista."; break;
+                case "leo": curiosidad = "Es el único signo cuyo astro regente es el Sol."; break;
+                case "virgo": curiosidad = "Virgo es la constelación más grande del zodiaco y la segunda más grande del cielo."; break;
+                case "libra": curiosidad = "Es el único signo representado por un objeto (una balanza) y no por un ser vivo."; break;
+                case "escorpio": curiosidad = "Según el mito, un escorpión mató al cazador Orión; por eso sus constelaciones nunca se ven juntas en el cielo."; break;
+                case "sagitario": curiosidad = "En la dirección de su constelación se encuentra el centro de nuestra galaxia, la Vía Láctea."; break;
+                case "capricornio": curiosidad = "Su símbolo es una criatura mitad cabra y mitad pez."; break;
+                case "acuario": curiosidad = "Aunque es un signo de aire, su símbolo es un aguador que vierte agua."; break;
+                case "piscis": curiosidad = "Es el último signo del zodiaco. Sus dos peces unidos por una cuerda representan a Afrodita y Eros."; break;
+            }
+
+            document.getElementById("curiosidad").innerHTML =
+                "<p><b>Curiosidad:</b> " + curiosidad + "</p>";
+        }
+
+        // Parte 3: calcular el signo con el día y el mes
+        function calcularSigno() {
+            let dia = parseInt(document.getElementById("cajaDia").value);
+            let mes = parseInt(document.getElementById("cajaMes").value);
+            let signo = "";
+
+            if (isNaN(dia) || isNaN(mes) || dia < 1 || dia > 31 || mes < 1 || mes > 12) {
+                mostrarSigno("fecha incorrecta");
+                return;
+            }
+
+            // Días que tiene cada mes
+            let maxDias = 31;
+            switch (mes) {
+                case 2:
+                    maxDias = 29;
+                    break;
+                case 4:
+                case 6:
+                case 9:
+                case 11:
+                    maxDias = 30;
+                    break;
+            }
+
+            if (dia > maxDias) {
+                mostrarSigno("fecha incorrecta");
+                return;
+            }
+
+            if ((mes == 3 && dia >= 21) || (mes == 4 && dia <= 19)) {
+                signo = "aries";
+            } else if ((mes == 4 && dia >= 20) || (mes == 5 && dia <= 20)) {
+                signo = "tauro";
+            } else if ((mes == 5 && dia >= 21) || (mes == 6 && dia <= 20)) {
+                signo = "geminis";
+            } else if ((mes == 6 && dia >= 21) || (mes == 7 && dia <= 22)) {
+                signo = "cancer";
+            } else if ((mes == 7 && dia >= 23) || (mes == 8 && dia <= 22)) {
+                signo = "leo";
+            } else if ((mes == 8 && dia >= 23) || (mes == 9 && dia <= 22)) {
+                signo = "virgo";
+            } else if ((mes == 9 && dia >= 23) || (mes == 10 && dia <= 22)) {
+                signo = "libra";
+            } else if ((mes == 10 && dia >= 23) || (mes == 11 && dia <= 21)) {
+                signo = "escorpio";
+            } else if ((mes == 11 && dia >= 22) || (mes == 12 && dia <= 21)) {
+                signo = "sagitario";
+            } else if ((mes == 12 && dia >= 22) || (mes == 1 && dia <= 19)) {
+                signo = "capricornio";
+            } else if ((mes == 1 && dia >= 20) || (mes == 2 && dia <= 18)) {
+                signo = "acuario";
+            } else {
+                signo = "piscis";
+            }
+
+            mostrarSigno(signo);
+        }
+    </script>
+
+</body>
+</html>

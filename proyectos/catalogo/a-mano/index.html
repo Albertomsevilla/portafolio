@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Catálogo de Material Escolar Esencial</title>
+    <!-- Favicon de la página -->
+    <link rel="icon" href="favicons/indice.ico">
+</head>
+
+<body>
+
+    <h1>Catálogo material escolar esencial</h1>
+    <p>Bienvenido a este catálogo de material escolar básico.
+        Aquí encontrarás una selección de productos indispensables para el estudio diario.
+        Cada artículo está organizado en secciones claras para que puedas conocer
+        sus características, usos y materiales.</p>
+
+    <hr>
+
+    <!-- Índice visual. Cada imagen es un enlace a su página -->
+    <h2>Índice visual del catálogo</h2>
+    <table>
+        <tr>
+            <td>
+                <a href="lapices.html"><img src="material escolar/miniaturas/lapiz_intermedio.jpg" alt="Ir a la página de Lápices" width="200"></a>
+                <p><a href="lapices.html">Lápices</a></p>
+            </td>
+            <td>
+                <a href="gomas.html"><img src="material escolar/miniaturas/goma_plastico.jpg" alt="Ir a la página de Gomas de borrar" width="200"></a>
+                <p><a href="gomas.html">Gomas de borrar</a></p>
+            </td>
+            <td>
+                <a href="reglas.html"><img src="material escolar/miniaturas/regla_recta.jpg" alt="Ir a la página de Reglas" width="200"></a>
+                <p><a href="reglas.html">Reglas</a></p>
+            </td>
+            <td>
+                <a href="cuadernos.html"><img src="material escolar/miniaturas/cuaderno_espiral.jpg" alt="Ir a la página de Cuadernos" width="200"></a>
+                <p><a href="cuadernos.html">Cuadernos</a></p>
+            </td>
+        </tr>
+    </table>
+
+    <hr>
+
+    <!-- Mapa de imagen. Cada zona de la imagen lleva a una página -->
+    <h2>Explora el catálogo en la imagen</h2>
+    <p>Haz clic en cualquier zona de la imagen para ir a esa sección.</p>
+    <img src="material escolar/mapa_catalogo.png" alt="Mapa del catálogo de material escolar" width="1200" height="720" usemap="#mapacatalogo">
+    <map name="mapacatalogo">
+        <!-- rect: esquina superior izquierda (x1,y1) y esquina inferior derecha (x2,y2) -->
+        <area shape="rect" coords="40,120,560,410" href="lapices.html" alt="Lápices">
+        <!-- circle: centro (x,y) y radio -->
+        <area shape="circle" coords="870,265,155" href="gomas.html" alt="Gomas de borrar">
+        <!-- poly: los vértices del polígono (aquí un triángulo) -->
+        <area shape="poly" coords="40,445,40,690,540,690" href="reglas.html" alt="Reglas">
+        <!-- rect -->
+        <area shape="rect" coords="620,455,1160,690" href="cuadernos.html" alt="Cuadernos">
+    </map>
+
+    <hr>
+
+    <!-- Enlaces a las cuatro páginas del catálogo -->
+    <h2>Secciones del catálogo</h2>
+    <ul>
+        <li><a href="lapices.html">Lápices</a></li>
+        <li><a href="gomas.html">Gomas de borrar</a></li>
+        <li><a href="reglas.html">Reglas</a></li>
+        <li><a href="cuadernos.html">Cuadernos</a></li>
+    </ul>
+
+    <hr>
+
+    <!-- Enlaces directos a los doce artículos -->
+    <h2>Enlaces directos a los 12 artículos</h2>
+
+    <h3>Lápices</h3>
+    <ul>
+        <li><a href="lapices.html#hb">Lápices HB (Intermedios)</a></li>
+        <li><a href="lapices.html#b">Lápices B (Blandos / Black)</a></li>
+        <li><a href="lapices.html#h">Lápices H (Duros / Hard)</a></li>
+    </ul>
+
+    <h3>Gomas de borrar</h3>
+    <ul>
+        <li><a href="gomas.html#plastico">Gomas de plástico</a></li>
+        <li><a href="gomas.html#moldeable">Gomas moldeables</a></li>
+        <li><a href="gomas.html#caucho">Gomas de caucho</a></li>
+    </ul>
+
+    <h3>Reglas</h3>
+    <ul>
+        <li><a href="reglas.html#recta">Regla recta estándar</a></li>
+        <li><a href="reglas.html#escuadra">Escuadra</a></li>
+        <li><a href="reglas.html#cartabon">Cartabón</a></li>
+    </ul>
+
+    <h3>Cuadernos</h3>
+    <ul>
+        <li><a href="cuadernos.html#espiral">Cuadernos espirales</a></li>
+        <li><a href="cuadernos.html#cosido">Cuadernos cosidos</a></li>
+        <li><a href="cuadernos.html#grapado">Cuadernos grapados</a></li>
+    </ul>
+
+    <hr>
+
+    <h2>Kit básico para empezar el curso</h2>
+    <p>Si no sabes por dónde empezar, con estos cinco artículos tienes todo lo necesario para el primer día de clase:</p>
+    <ol>
+        <li><a href="lapices.html#hb">Un lápiz HB</a> para escribir y tomar apuntes.</li>
+        <li><a href="gomas.html#plastico">Una goma de plástico</a> para corregir sin dañar el papel.</li>
+        <li><a href="reglas.html#recta">Una regla recta</a> para subrayar y medir.</li>
+        <li><a href="cuadernos.html#espiral">Un cuaderno de espiral</a> para el día a día.</li>
+        <li><a href="cuadernos.html#grapado">Un cuaderno grapado</a> para apuntes rápidos o una asignatura concreta.</li>
+    </ol>
+
+    <h2>Consejos para cuidar tu material</h2>
+    <ul>
+        <li>Guarda los lápices en un estuche para que la mina no se rompa por dentro.</li>
+        <li>Limpia la goma frotándola sobre un papel limpio cuando se ensucie.</li>
+        <li>No dejes las reglas al sol: el plástico se puede curvar.</li>
+        <li>Pon tu nombre en la primera hoja de cada cuaderno.</li>
+    </ul>
+
+</body>
+</html>

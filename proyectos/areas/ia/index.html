@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Áreas de figuras planas · Versión IA</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #f1f5f9; color: #111827; }
+    header { background: #1e3a8a; color: #fff; padding: 24px 16px; text-align: center; }
+    header h1 { margin: 0 0 6px; }
+    header p { margin: 0; opacity: .85; }
+    nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 16px; background: #fff; border-bottom: 1px solid #cbd5e1; }
+    nav button { background: #fff; color: #1e3a8a; border: 1px solid #93c5fd; border-radius: 999px; padding: 8px 16px; }
+    nav button:hover { background: #dbeafe; }
+    nav button.activo { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .cerrar { background: #e2e8f0; color: #334155; }
+    .cerrar:hover { background: #cbd5e1; }
+    .aviso { text-align: center; color: #64748b; }
+    main { max-width: 560px; margin: 0 auto; padding: 24px 16px; display: grid; gap: 14px; }
+    .tarjeta { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 2px 6px rgba(0,0,0,.08); text-align: center; scroll-margin-top: 16px; }
+    .tarjeta h2 { margin-top: 0; color: #1e3a8a; }
+    .tarjeta img { max-width: 100%; height: auto; }
+    .formula { font-weight: bold; font-size: 1.1em; }
+    .campos { display: grid; gap: 8px; margin: 12px 0; text-align: left; }
+    .campos label { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .campos input { width: 110px; padding: 6px; border: 1px solid #94a3b8; border-radius: 6px; }
+    button { background: #2563eb; color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; font-size: 1em; cursor: pointer; }
+    button:hover { background: #1d4ed8; }
+    .resultado { min-height: 1.6em; margin: 12px 0; font-size: 1.15em; font-weight: bold; color: #15803d; }
+    .resultado.error { color: #b91c1c; }
+    footer { text-align: center; padding: 16px; color: #64748b; font-size: .9em; }
+  </style>
+</head>
+<body>
+  <header id="indice">
+    <h1>Áreas de figuras planas</h1>
+    <p>Versión generada con IA (código e imágenes)</p>
+  </header>
+
+  <!-- ÍNDICE -->
+  <nav>
+      <button id="btn-rectangulo" onclick="mostrar('rectangulo')">Rectángulo</button>
+      <button id="btn-triangulo" onclick="mostrar('triangulo')">Triángulo</button>
+      <button id="btn-rombo" onclick="mostrar('rombo')">Rombo</button>
+      <button id="btn-cuadrado" onclick="mostrar('cuadrado')">Cuadrado</button>
+      <button id="btn-paralelogramo" onclick="mostrar('paralelogramo')">Paralelogramo</button>
+      <button id="btn-trapecio" onclick="mostrar('trapecio')">Trapecio</button>
+      <button id="btn-romboide" onclick="mostrar('romboide')">Romboide</button>
+      <button id="btn-poligono" onclick="mostrar('poligono')">Polígono regular</button>
+      <button id="btn-circulo" onclick="mostrar('circulo')">Círculo</button>
+  </nav>
+
+  <main>
+    <p class="aviso" id="aviso">Pulsa una figura del índice para ver su imagen, su fórmula y calcular su área.</p>
+
+    <section class="tarjeta" id="rectangulo" hidden>
+      <h2>Rectángulo</h2>
+      <img src="img_ia/rectangulo.svg" alt="Dibujo de un rectángulo" width="240" height="180">
+      <p class="formula">A = b · h</p>
+      <div class="campos">
+          <label>Base (b)<input type="number" min="0" step="any" id="rectangulo-b"></label>
+          <label>Altura (h)<input type="number" min="0" step="any" id="rectangulo-h"></label>
+      </div>
+      <button onclick="calcular('rectangulo')">Calcular área</button>
+      <div class="resultado" id="res-rectangulo"></div>
+      <button class="cerrar" onclick="mostrar('rectangulo')">Cerrar</button>
+    </section>
+
+    <section class="tarjeta" id="triangulo" hidden>
+      <h2>Triángulo</h2>
+      <img src="img_ia/triangulo.svg" alt="Dibujo de un triángulo" width="240" height="180">
+      <p class="formula">A = (b · h) / 2</p>
+      <div class="campos">
+          <label>Base (b)<input type="number" min="0" step="any" id="triangulo-b"></label>
+          <label>Altura (h)<input type="number" min="0" step="any" id="triangulo-h"></label>
+      </div>
+      <button onclick="calcular('triangulo')">Calcular área</button>
+      <div class="resultado" id="res-triangulo"></div>
+      <button class="cerrar" onclick="mostrar('triangulo')">Cerrar</button>
+    </section>
+
+    <section class="tarjeta" id="rombo" hidden>
+      <h2>Rombo</h2>
+      <img src="img_ia/rombo.svg" alt="Dibujo de un rombo" width="240" height="180">
+      <p class="formula">A = (D · d) / 2</p>
+      <div class="campos">
+          <label>Diagonal mayor (D)<input type="number" min="0" step="any" id="rombo-D"></label>
+          <label>Diagonal menor (d)<input type="number" min="0" step="any" id="rombo-d"></label>
+      </div>
+      <button onclick="calcular('rombo')">Calcular área</button>
+      <div class="resultado" id="res-rombo"></div>
+      <button class="cerrar" onclick="mostrar('rombo')">Cerrar</button>
+    </section>
+
+    <section class="tarjeta" id="cuadrado" hidden>
+      <h2>Cuadrado</h2>
+      <img src="img_ia/cuadrado.svg" alt="Dibujo de un cuadrado" width="240" height="180">
+      <p class="formula">A = l²</p>
+      <div class="campos">
+          <label>Lado (l)<input type="number" min="0" step="any" id="cuadrado-l"></label>
+      </div>
+      <button onclick="calcular('cuadrado')">Calcular área</button>
+      <div class="resultado" id="res-cuadrado"></div>
+      <button class="cerrar" onclick="mostrar('cuadrado')">Cerrar</button>
+    </section>
+
+    <section class="tarjeta" id="paralelogramo" hidden>
+      <h2>Paralelogramo</h2>
+      <img src="img_ia/paralelogramo.svg" alt="Dibujo de un paralelogramo" width="240" height="180">
+      <p class="formula">A = b · h</p>
+      <div class="campos">
+          <label>Base (b)<input type="number" min="0" step="any" id="paralelogramo-b"></label>
+          <label>Altura (h)<input type="number" min="0" step="any" id="paralelogramo-h"></label>
+      </div>
+      <button onclick="calcular('paralelogramo')">Calcular área</button>
+      <div class="resultado" id="res-paralelogramo"></div>
+      <button class="cerrar" onclick="mostrar('paralelogramo')">Cerrar</button>
+    </section>
+
+    <section class="tarjeta" id="trapecio" hidden>
+      <h2>Trapecio</h2>
+      <img src="img_ia/trapecio.svg" alt="Dibujo de un trapecio" width="240" height="180">
+      <p class="formula">A = ((B + b) · h) / 2</p>
+      <div class="campos">
+          <label>Base mayor (B)<input type="number" min="0" step="any" id="trapecio-B"></label>
+          <label>Base menor (b)<input type="number" min="0" step="any" id="trapecio-b"></label>
+          <label>Altura (h)<input type="number" min="0" step="any" id="trapecio-h"></label>
+      </div>
+      <button onclick="calcular('trapecio')">Calcular área</button>
+      <div class="resultado" id="res-trapecio"></div>
+      <button class="cerrar" onclick="mostrar('trapecio')">Cerrar</button>
+    </section>
+
+    <section class="tarjeta" id="romboide" hidden>
+      <h2>Romboide</h2>
+      <img src="img_ia/romboide.svg" alt="Dibujo de un romboide" width="240" height="180">
+      <p class="formula">A = b · h</p>
+      <div class="campos">
+          <label>Base (b)<input type="number" min="0" step="any" id="romboide-b"></label>
+          <label>Altura (h)<input type="number" min="0" step="any" id="romboide-h"></label>
+      </div>
+      <button onclick="calcular('romboide')">Calcular área</button>
+      <div class="resultado" id="res-romboide"></div>
+      <button class="cerrar" onclick="mostrar('romboide')">Cerrar</button>
+    </section>
+
+    <section class="tarjeta" id="poligono" hidden>
+      <h2>Polígono regular</h2>
+      <img src="img_ia/poligono.svg" alt="Dibujo de un polígono regular" width="240" height="180">
+      <p class="formula">A = (P · a) / 2</p>
+      <div class="campos">
+          <label>Perímetro (P)<input type="number" min="0" step="any" id="poligono-P"></label>
+          <label>Apotema (a)<input type="number" min="0" step="any" id="poligono-a"></label>
+      </div>
+      <button onclick="calcular('poligono')">Calcular área</button>
+      <div class="resultado" id="res-poligono"></div>
+      <button class="cerrar" onclick="mostrar('poligono')">Cerrar</button>
+    </section>
+
+    <section class="tarjeta" id="circulo" hidden>
+      <h2>Círculo</h2>
+      <img src="img_ia/circulo.svg" alt="Dibujo de un círculo" width="240" height="180">
+      <p class="formula">A = π · r²</p>
+      <div class="campos">
+          <label>Radio (r)<input type="number" min="0" step="any" id="circulo-r"></label>
+      </div>
+      <button onclick="calcular('circulo')">Calcular área</button>
+      <div class="resultado" id="res-circulo"></div>
+      <button class="cerrar" onclick="mostrar('circulo')">Cerrar</button>
+    </section>
+  </main>
+
+  <footer>Código e imágenes SVG generados con inteligencia artificial.</footer>
+
+  <script>
+    // Datos que necesita cada figura y fórmula de su área
+    const figuras = {
+    rectangulo: { datos: ['b', 'h'], area: (b, h) => b*h },
+    triangulo: { datos: ['b', 'h'], area: (b, h) => b*h/2 },
+    rombo: { datos: ['D', 'd'], area: (D, d) => D*d/2 },
+    cuadrado: { datos: ['l'], area: (l) => l*l },
+    paralelogramo: { datos: ['b', 'h'], area: (b, h) => b*h },
+    trapecio: { datos: ['B', 'b', 'h'], area: (B, b, h) => (B+b)*h/2 },
+    romboide: { datos: ['b', 'h'], area: (b, h) => b*h },
+    poligono: { datos: ['P', 'a'], area: (P, a) => P*a/2 },
+    circulo: { datos: ['r'], area: (r) => Math.PI*r*r }
+    };
+
+    // Muestra la figura pulsada y oculta las demás. Si ya estaba abierta, la cierra.
+    function mostrar(id) {
+      const abrir = document.getElementById(id).hidden;
+      for (const otra in figuras) {
+        document.getElementById(otra).hidden = true;
+        document.getElementById("btn-" + otra).classList.remove("activo");
+      }
+      if (abrir) {
+        document.getElementById(id).hidden = false;
+        document.getElementById("btn-" + id).classList.add("activo");
+      }
+      document.getElementById("aviso").hidden = abrir;
+    }
+
+    // Lee los datos de la figura, calcula el área y la muestra en su contenedor
+    function calcular(id) {
+      const figura = figuras[id];
+      const resultado = document.getElementById("res-" + id);
+      const valores = figura.datos.map(d => parseFloat(document.getElementById(id + "-" + d).value));
+
+      if (valores.some(v => isNaN(v) || v <= 0)) {
+        resultado.className = "resultado error";
+        resultado.innerHTML = "Introduce valores mayores que 0";
+        return;
+      }
+
+      resultado.className = "resultado";
+      resultado.innerHTML = "Área = " + figura.area(...valores).toFixed(2) + " u²";
+    }
+  </script>
+</body>
+</html>

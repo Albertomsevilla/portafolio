@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portafolio · Alberto Martínez Sevilla</title>
+<meta name="description" content="Proyectos de 1.º de DAW en dos versiones: hechos a mano y hechos con IA.">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header class="portada">
+  <div class="ancho">
+    <div>
+      <p class="rol">1.º de Desarrollo de Aplicaciones Web</p>
+      <h1>Alberto Martínez Sevilla<span>Mismo enunciado, dos maneras de resolverlo</span></h1>
+      <p class="lema">Estos son mis proyectos de clase. De cada uno hay <b>una versión hecha a mano</b>, con lo que había aprendido hasta ese momento, y <b>otra hecha con IA</b>. Así se ve lo que sé programar y lo que consigo usando la IA como herramienta.</p>
+      <ul class="cifras">
+        <li><strong>6</strong><span>proyectos</span></li>
+        <li><strong>2</strong><span>asignaturas</span></li>
+        <li class="c-mano"><strong>3.007</strong><span>líneas a mano</span></li>
+        <li class="c-ia"><strong>16.565</strong><span>líneas con IA</span></li>
+      </ul>
+    </div>
+    <div class="collage" aria-hidden="true">
+      <img src="img/aventura-ia.jpg" alt="">
+      <img src="img/zodiaco-ia.jpg" alt="">
+      <img src="img/caja-fuerte-ia.jpg" alt="">
+      <img src="img/catalogo-ia.jpg" alt="">
+    </div>
+  </div>
+</header>
+
+<nav class="barra-filtros" aria-label="Filtrar proyectos">
+  <div class="ancho">
+    <span class="titulo-barra">Proyectos</span>
+    <button class="filtro" data-filtro="todos" aria-pressed="true">Todos</button>
+    <button class="filtro" data-filtro="marcas" aria-pressed="false">Lenguaje de Marcas</button>
+    <button class="filtro" data-filtro="programacion" aria-pressed="false">Programación</button>
+    <a class="filtro enlace-personales" href="#personales">Proyectos personales ↓</a>
+    <span class="leyenda-mini"><span><i class="punto mano"></i>A mano</span><span><i class="punto ia"></i>Con IA</span></span>
+  </div>
+</nav>
+
+<main class="ancho">
+
+  <!-- Naufragio -->
+  <article class="proyecto" id="aventura" data-asig="marcas">
+    <div>
+      <span class="asig">Lenguaje de Marcas · HTML y CSS</span>
+      <h2>Naufragio</h2>
+      <p class="descripcion">Juego de «elige tu propia aventura»: el jugador es un náufrago en una isla y en cada escena decide qué hacer. Hay pruebas, un mapa, códigos secretos y varios finales.</p>
+      <div class="comparador">
+        <img class="img-ia" src="img/aventura-ia.jpg" alt="Naufragio, versión con IA" loading="lazy">
+        <img class="img-mano" src="img/aventura-a-mano.jpg" alt="Naufragio, versión a mano" loading="lazy">
+        <span class="chapa izq">A mano</span><span class="chapa der">Con IA</span>
+        <div class="divisor"></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Deslizar para comparar las dos versiones">
+      </div>
+      <p class="pista">Arrastra la barra para comparar</p>
+      <details class="sobre">
+        <summary>Sobre el ejercicio</summary>
+        <div class="sobre-cuerpo">
+          <h4>Qué pedía</h4>
+          <p>Una web de «elige tu propia aventura» de unas 30 páginas HTML enlazadas, en la que cada decisión lleva a una escena distinta. Por tramos se añadían imágenes, pruebas y acertijos, efectos rollover al pasar el ratón, cajas de texto para responder acertijos y un mapa de imagen.</p>
+          <h4>Qué practiqué</h4>
+          <p>Enlaces y rutas relativas entre muchas páginas, hoja de estilos externa, rollover con :hover, mapas de imagen (map y area) y cajas de texto.</p>
+          <div class="etiquetas"><span>HTML</span><span>CSS</span><span>JavaScript básico</span></div>
+        </div>
+      </details>
+    </div>
+    <div class="versiones">
+      <div class="version mano">
+        <div class="version-cab"><h3>A mano</h3><span class="lineas">1.169 líneas · 32 páginas</span></div>
+        <div class="medidor"><span style="width:17%"></span></div>
+        <ul>
+          <li>32 páginas HTML enlazadas</li>
+          <li>Una hoja de estilos común</li>
+          <li>Dos códigos que se comprueban con JavaScript</li>
+          <li>6 finales distintos</li>
+        </ul>
+        <p class="nota"><b>Aclaración:</b> el texto de la historia y las ilustraciones los generé con IA, y 664 de esas líneas son la misma plantilla (cabecera, pie…) repetida en las 32 páginas. Lo mío es la estructura HTML, los enlaces entre escenas y el CSS.</p>
+        <p class="pantalla no">🖥️ Pensada para ordenador: no se adapta al móvil, porque en clase aún no habíamos visto el diseño adaptable.</p>
+        <a class="boton" href="proyectos/aventura/a-mano/index.html">Jugar ▸</a>
+      </div>
+      <div class="version ia">
+        <div class="version-cab"><h3>Con IA</h3><span class="lineas">7.085 líneas · 42 páginas</span></div>
+        <div class="medidor"><span style="width:100%"></span></div>
+        <ul>
+          <li>42 escenas y un final más</li>
+          <li>Motor de juego en JavaScript</li>
+          <li>Bloc de notas para apuntar pistas</li>
+          <li>Estética de cómic</li>
+        </ul>
+        <p class="pantalla si">📱 Adaptada a móvil: se reorganiza en pantallas pequeñas.</p>
+        <a class="boton" href="proyectos/aventura/ia/index.html">Jugar ▸</a>
+      </div>
+      <p class="conclusion">La misma historia, pero la versión con IA tiene un motor de juego completo en JavaScript, algo que en Lenguaje de Marcas aún no habíamos visto.</p>
+    </div>
+  </article>
+
+  <!-- Catálogo -->
+  <article class="proyecto" id="catalogo" data-asig="marcas">
+    <div>
+      <span class="asig">Lenguaje de Marcas · HTML y CSS</span>
+      <h2>Catálogo de material escolar</h2>
+      <p class="descripcion">Web de varias páginas con un catálogo de lápices, gomas, reglas y cuadernos, con navegación entre secciones y un mapa de imagen.</p>
+      <div class="comparador">
+        <img class="img-ia" src="img/catalogo-ia.jpg" alt="Catálogo, versión con IA" loading="lazy">
+        <img class="img-mano" src="img/catalogo-a-mano.jpg" alt="Catálogo, versión a mano" loading="lazy">
+        <span class="chapa izq">A mano</span><span class="chapa der">Con IA</span>
+        <div class="divisor"></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Deslizar para comparar las dos versiones">
+      </div>
+      <p class="pista">Arrastra la barra para comparar</p>
+      <details class="sobre">
+        <summary>Sobre el ejercicio</summary>
+        <div class="sobre-cuerpo">
+          <h4>Qué pedía</h4>
+          <p>Un catálogo de material escolar repartido en varias páginas, con un índice general, navegación a la página anterior y siguiente, enlaces directos a cada artículo y un mapa de imagen para moverse por el catálogo.</p>
+          <h4>Qué practiqué</h4>
+          <p>Estructura de un sitio web de varias páginas, enlaces internos con anclas, tablas para colocar contenido, mapas de imagen con zonas rect, circle y poly, y favicons.</p>
+          <div class="etiquetas"><span>HTML</span></div>
+        </div>
+      </details>
+    </div>
+    <div class="versiones">
+      <div class="version mano">
+        <div class="version-cab"><h3>A mano</h3><span class="lineas">612 líneas · 5 páginas</span></div>
+        <div class="medidor"><span style="width:47%"></span></div>
+        <ul>
+          <li>5 páginas con 12 artículos</li>
+          <li>Mapa de imagen con zonas rect, circle y poly</li>
+          <li>Índices con miniaturas</li>
+          <li>Un favicon distinto por página</li>
+        </ul>
+        <p class="pantalla no">🖥️ Pensada para ordenador: no se adapta al móvil, porque en clase aún no habíamos visto el diseño adaptable.</p>
+        <a class="boton" href="proyectos/catalogo/a-mano/index.html">Ver la web ▸</a>
+      </div>
+      <div class="version ia">
+        <div class="version-cab"><h3>Con IA</h3><span class="lineas">1.311 líneas · 5 páginas</span></div>
+        <div class="medidor"><span style="width:100%"></span></div>
+        <ul>
+          <li>Tienda «Mundo Escolar» con aspecto profesional</li>
+          <li>Escritorio ilustrado que se explora con clics</li>
+          <li>Secciones nuevas: mochilas, geometría…</li>
+          <li>Diseño adaptable a móvil</li>
+        </ul>
+        <p class="pantalla si">📱 Adaptada a móvil: se reorganiza en pantallas pequeñas.</p>
+        <a class="boton" href="proyectos/catalogo/ia/index.html">Ver la web ▸</a>
+      </div>
+      <p class="conclusion">La versión a mano cumple el enunciado solo con HTML. La de IA lo convierte en una tienda online creíble.</p>
+    </div>
+  </article>
+
+  <!-- Áreas -->
+  <article class="proyecto" id="areas" data-asig="programacion">
+    <div>
+      <span class="asig">Programación · Ejercicio puntuable 1</span>
+      <h2>Áreas de figuras planas</h2>
+      <p class="descripcion">Calcula el área de nueve figuras, del rectángulo al círculo, a partir de sus medidas.</p>
+      <div class="comparador">
+        <img class="img-ia" src="img/areas-ia.jpg" alt="Áreas de figuras, versión con IA" loading="lazy">
+        <img class="img-mano" src="img/areas-a-mano.jpg" alt="Áreas de figuras, versión a mano" loading="lazy">
+        <span class="chapa izq">A mano</span><span class="chapa der">Con IA</span>
+        <div class="divisor"></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Deslizar para comparar las dos versiones">
+      </div>
+      <p class="pista">Arrastra la barra para comparar</p>
+      <details class="sobre">
+        <summary>Sobre el ejercicio</summary>
+        <div class="sobre-cuerpo">
+          <h4>Qué pedía</h4>
+          <p>Una página que calcule el área de nueve figuras, con una sección por figura (cajas de texto, botón y resultado), una imagen de cada una y un índice con anclas. Después, una segunda versión en la que cada figura aparece al pulsar su botón, escrita con innerHTML.</p>
+          <h4>Qué practiqué</h4>
+          <p>Funciones, leer datos de cajas de texto, operaciones matemáticas, escribir resultados con innerHTML y navegación con anclas.</p>
+          <div class="etiquetas"><span>HTML</span><span>JavaScript</span></div>
+        </div>
+      </details>
+    </div>
+    <div class="versiones">
+      <div class="version mano">
+        <div class="version-cab"><h3>A mano</h3><span class="lineas">382 líneas · 2 páginas</span></div>
+        <div class="medidor"><span style="width:100%"></span></div>
+        <ul>
+          <li>Una función para cada figura</li>
+          <li>Dos versiones: con índice y con botones</li>
+          <li>Los botones pintan cada figura con innerHTML</li>
+        </ul>
+        <p class="pantalla no">🖥️ Pensada para ordenador: no se adapta al móvil, porque en clase aún no habíamos visto el diseño adaptable.</p>
+        <a class="boton" href="proyectos/areas/a-mano/index.html">Probar ▸</a>
+      </div>
+      <div class="version ia">
+        <div class="version-cab"><h3>Con IA</h3><span class="lineas">221 líneas · 1 página</span></div>
+        <div class="medidor"><span style="width:58%"></span></div>
+        <ul>
+          <li>Una sola página con menú de figuras</li>
+          <li>Fórmula y dibujo SVG de cada figura</li>
+          <li>Avisa si falta algún dato</li>
+        </ul>
+        <p class="pantalla si">📱 Adaptada a móvil: se reorganiza en pantallas pequeñas.</p>
+        <a class="boton" href="proyectos/areas/ia/index.html">Probar ▸</a>
+      </div>
+      <p class="conclusion">El único caso en que la IA escribe menos: reutiliza una sola función para todas las figuras.</p>
+    </div>
+  </article>
+
+  <!-- Zodiaco -->
+  <article class="proyecto" id="zodiaco" data-asig="programacion">
+    <div>
+      <span class="asig">Programación · Ejercicio puntuable 2</span>
+      <h2>Signos del zodiaco</h2>
+      <p class="descripcion">A partir del nombre del signo o de la fecha de nacimiento, muestra su información y con qué signos es compatible.</p>
+      <div class="comparador">
+        <img class="img-ia" src="img/zodiaco-ia.jpg" alt="Oráculo Estelar, versión con IA" loading="lazy">
+        <img class="img-mano" src="img/zodiaco-a-mano.jpg" alt="Signos del zodiaco, versión a mano" loading="lazy">
+        <span class="chapa izq">A mano</span><span class="chapa der">Con IA</span>
+        <div class="divisor"></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Deslizar para comparar las dos versiones">
+      </div>
+      <p class="pista">Arrastra la barra para comparar</p>
+      <details class="sobre">
+        <summary>Sobre el ejercicio</summary>
+        <div class="sobre-cuerpo">
+          <h4>Qué pedía</h4>
+          <p>Mostrar la imagen y la descripción de un signo usando un switch, con un mensaje de error si no existe. Después, un botón de compatibilidades que solo aparece cuando ya hay un signo, y calcular el signo a partir del día y el mes con if y else if, sin usar objetos Date.</p>
+          <h4>Qué practiqué</h4>
+          <p>switch, if / else if con operadores lógicos, variables globales, mostrar y ocultar elementos y métodos de cadenas como toLowerCase.</p>
+          <div class="etiquetas"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+        </div>
+      </details>
+    </div>
+    <div class="versiones">
+      <div class="version mano">
+        <div class="version-cab"><h3>A mano</h3><span class="lineas">290 líneas</span></div>
+        <div class="medidor"><span style="width:28%"></span></div>
+        <ul>
+          <li>Búsqueda con switch, da igual mayúsculas</li>
+          <li>Compatibilidades y curiosidades</li>
+          <li>Cálculo por fecha con if / else if</li>
+        </ul>
+        <p class="pantalla no">🖥️ Pensada para ordenador: no se adapta al móvil, porque en clase aún no habíamos visto el diseño adaptable.</p>
+        <a class="boton" href="proyectos/zodiaco/a-mano/index.html">Probar ▸</a>
+      </div>
+      <div class="version ia">
+        <div class="version-cab"><h3>Con IA</h3><span class="lineas">1.050 líneas</span></div>
+        <div class="medidor"><span style="width:100%"></span></div>
+        <ul>
+          <li>«Oráculo Estelar» con imágenes generadas por IA</li>
+          <li>Historial, carta del signo y rueda del zodiaco</li>
+          <li>Test de afinidad entre dos signos</li>
+        </ul>
+        <p class="pantalla si">📱 Adaptada a móvil: se reorganiza en pantallas pequeñas.</p>
+        <a class="boton" href="proyectos/zodiaco/ia/index.html">Probar ▸</a>
+      </div>
+      <p class="conclusion">Las dos cumplen el enunciado. La de IA suma secciones nuevas y una presentación mucho más visual.</p>
+    </div>
+  </article>
+
+  <!-- Calculadora -->
+  <article class="proyecto" id="calculadora" data-asig="programacion">
+    <div>
+      <span class="asig">Programación · Ejercicio puntuable 3</span>
+      <h2>Calculadora de habilidad</h2>
+      <p class="descripcion">Se introducen las puntuaciones de varios videojuegos y calcula la media, la media ponderada y el nivel del jugador.</p>
+      <div class="comparador">
+        <img class="img-ia" src="img/calculadora-ia.jpg" alt="Skill Arcade, versión con IA" loading="lazy">
+        <img class="img-mano" src="img/calculadora-a-mano.jpg" alt="Calculadora, versión a mano" loading="lazy">
+        <span class="chapa izq">A mano</span><span class="chapa der">Con IA</span>
+        <div class="divisor"></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Deslizar para comparar las dos versiones">
+      </div>
+      <p class="pista">Arrastra la barra para comparar</p>
+      <details class="sobre">
+        <summary>Sobre el ejercicio</summary>
+        <div class="sobre-cuerpo">
+          <h4>Qué pedía</h4>
+          <p>Ir añadiendo puntuaciones de videojuegos a una tabla generada con innerHTML a base de variables globales y concatenar cadenas, con la imagen de cada juego elegida con un switch y una fila final con la media y el nivel. Después: borrar la última puntuación sin usar arrays, validar que esté entre 0 y 100, reiniciar, detectar juegos repetidos y calcular la media ponderada.</p>
+          <h4>Qué practiqué</h4>
+          <p>Variables globales, concatenación de cadenas, switch, métodos de cadenas (indexOf, lastIndexOf, substring) y redondeo con toFixed.</p>
+          <div class="etiquetas"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+        </div>
+      </details>
+    </div>
+    <div class="versiones">
+      <div class="version mano">
+        <div class="version-cab"><h3>A mano</h3><span class="lineas">261 líneas</span></div>
+        <div class="medidor"><span style="width:8%"></span></div>
+        <ul>
+          <li>Tabla generada con innerHTML</li>
+          <li>Media, media ponderada y nivel con imagen</li>
+          <li>Detecta juegos repetidos y borra la última fila</li>
+        </ul>
+        <p class="pantalla no">🖥️ Pensada para ordenador: no se adapta al móvil, porque en clase aún no habíamos visto el diseño adaptable.</p>
+        <a class="boton" href="proyectos/calculadora/a-mano/index.html">Probar ▸</a>
+      </div>
+      <div class="version ia">
+        <div class="version-cab"><h3>Con IA</h3><span class="lineas">3.119 líneas</span></div>
+        <div class="medidor"><span style="width:100%"></span></div>
+        <ul>
+          <li>«Skill Arcade», estética de recreativa</li>
+          <li>Pantalla de inicio, música y efectos</li>
+          <li>Calcula cuántos puntos faltan para subir de nivel</li>
+        </ul>
+        <p class="pantalla si">📱 Adaptada a móvil: se reorganiza en pantallas pequeñas.</p>
+        <a class="boton" href="proyectos/calculadora/ia/index.html">Probar ▸</a>
+      </div>
+      <p class="conclusion">El cálculo es el mismo; la IA lo envuelve en una experiencia de juego con doce veces más código.</p>
+    </div>
+  </article>
+
+  <!-- Caja fuerte -->
+  <article class="proyecto" id="caja-fuerte" data-asig="programacion">
+    <div>
+      <span class="asig">Programación · Ejercicio puntuable 4</span>
+      <h2>Abre la caja fuerte</h2>
+      <p class="descripcion">Adivina una combinación de tres cifras en cinco intentos, con pistas de mayor o menor después de cada uno.</p>
+      <div class="comparador">
+        <img class="img-ia" src="img/caja-fuerte-ia.jpg" alt="El Golpe, versión con IA" loading="lazy">
+        <img class="img-mano" src="img/caja-fuerte-a-mano.jpg" alt="Caja fuerte, versión a mano" loading="lazy">
+        <span class="chapa izq">A mano</span><span class="chapa der">Con IA</span>
+        <div class="divisor"></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Deslizar para comparar las dos versiones">
+      </div>
+      <p class="pista">Arrastra la barra para comparar</p>
+      <details class="sobre">
+        <summary>Sobre el ejercicio</summary>
+        <div class="sobre-cuerpo">
+          <h4>Qué pedía</h4>
+          <p>Un juego para adivinar una combinación secreta de tres números aleatorios en cinco intentos, con pistas de mayor o menor y reinicio sin recargar la página. Después: cambiar las cajas de texto por flechas dentro de la imagen de una caja fuerte, resaltar la flecha correcta, guardar un historial, detectar combinaciones repetidas y dar una valoración final.</p>
+          <h4>Qué practiqué</h4>
+          <p>Números aleatorios con Math.random, contadores, condicionales, cambiar imágenes y estilos desde JavaScript, y activar o desactivar botones.</p>
+          <div class="etiquetas"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+        </div>
+      </details>
+    </div>
+    <div class="versiones">
+      <div class="version mano">
+        <div class="version-cab"><h3>A mano</h3><span class="lineas">293 líneas</span></div>
+        <div class="medidor"><span style="width:8%"></span></div>
+        <ul>
+          <li>Números con flechas sobre la imagen de la caja</li>
+          <li>Pistas y flecha correcta resaltada</li>
+          <li>Historial y aviso de combinaciones repetidas</li>
+        </ul>
+        <p class="pantalla no">🖥️ Pensada para ordenador: no se adapta al móvil, porque en clase aún no habíamos visto el diseño adaptable.</p>
+        <a class="boton" href="proyectos/caja-fuerte/a-mano/index.html">Jugar ▸</a>
+      </div>
+      <div class="version ia">
+        <div class="version-cab"><h3>Con IA</h3><span class="lineas">3.779 líneas</span></div>
+        <div class="medidor"><span style="width:100%"></span></div>
+        <ul>
+          <li>«El Golpe»: atraco a una cámara acorazada</li>
+          <li>Tres dificultades, cuenta atrás y ruleta</li>
+          <li>Un guardia con linterna al que esquivar</li>
+        </ul>
+        <p class="pantalla si">📱 Adaptada a móvil: se reorganiza en pantallas pequeñas.</p>
+        <a class="boton" href="proyectos/caja-fuerte/ia/index.html">Jugar ▸</a>
+      </div>
+      <p class="conclusion">La mecánica de pistas es idéntica; la IA la convierte en un juego completo con trece veces más código.</p>
+    </div>
+  </article>
+
+</main>
+
+<section class="personales" id="personales">
+  <div class="ancho">
+    <p class="rol">Fuera de clase</p>
+    <h2>Proyectos personales</h2>
+    <p class="intro-personales">Ideas mías: problemas reales que tenía yo o alguien cercano, y un juego que nació de un ejercicio de clase. Los he desarrollado <b>con IA</b>: la idea, las decisiones de diseño y las pruebas son mías, y el código lo escribe la IA siguiendo mis indicaciones. Lo que trabajo aquí es saber explicar bien un problema, dirigir a la IA y revisar lo que genera.</p>
+
+    <div class="tarjetas-personales">
+
+      <article class="tarjeta-p">
+        <a class="tarjeta-img" href="personales/datum/index.html"><img src="img/personal-datum.jpg" alt="Panel del coche en modo demo" loading="lazy"></a>
+        <div class="tarjeta-cuerpo">
+          <span class="estado">En desarrollo</span>
+          <h3>Datum · panel para mi coche</h3>
+          <h4>El problema</h4>
+          <p>Mi coche es un Hyundai i30 de 2015: no tiene pantalla con datos del motor ni llamada automática de emergencia (eCall), que es obligatoria en los coches nuevos desde 2018. Para saber si la batería o el motor están bien hace falta ir al taller.</p>
+          <h4>Mi idea</h4>
+          <p>Un panel para la pantalla del coche que lee los datos del motor con un lector OBD2 por Bluetooth: velocidad, revoluciones, batería, gasoil, temperatura… Avisa si algo va mal y tiene un botón SOS y un modelo 3D del coche que muestra el estado de cada pieza.</p>
+          <p>También incluye un <b>examen previo para la ITV</b>: lee por el conector del coche lo mismo que revisan en la ITV en la parte electrónica de emisiones (testigo de avería, averías guardadas y autodiagnósticos) y dice si el coche está listo o qué falla antes de ir.</p>
+          <ul class="chips"><li>Datos en directo</li><li>Avisos automáticos</li><li>Gemelo digital 3D</li><li>Examen previo para la ITV</li><li>Botón SOS</li><li>Modo día y noche</li></ul>
+          <p class="tec">HTML · CSS · JavaScript · Web Bluetooth · Three.js</p>
+          <p class="pantalla si">📱 Pensado para la pantalla del coche y el móvil: se adapta tanto en horizontal como en vertical.</p>
+          <p class="aviso-demo">Funciona en modo demo con datos simulados. La conexión con el coche está programada, pero aún no la he probado porque me falta el lector.</p>
+          <p class="aviso-demo"><b>Cómo probar el gemelo digital:</b> la demo arranca con el coche en marcha y el modelo 3D va girando solo. Para manejarlo hay que pulsar <b>«Parado»</b> en la barra de abajo: a los pocos segundos el gemelo se hace más grande y ya se puede girar y tocar cada pieza para ver su estado. Lo diseñé así por la seguridad del conductor: mientras el coche está en marcha, no se puede interactuar con el gemelo digital, para evitar distracciones al volante.</p>
+          <a class="boton" href="personales/datum/index.html">Probar la demo ▸</a>
+        </div>
+      </article>
+
+      <article class="tarjeta-p">
+        <a class="tarjeta-img" href="personales/alhambra-sport/index.html"><img src="img/personal-alhambra.jpg" alt="Tienda Alhambra Sport en 3D" loading="lazy"></a>
+        <div class="tarjeta-cuerpo">
+          <span class="estado">Concepto</span>
+          <h3>Alhambra Sport · tienda de deportes en 3D</h3>
+          <h4>De dónde sale</h4>
+          <p>En clase hicimos con IA el catálogo de una tienda de deportes a partir de un prompt del profesor. Quise hacer mi propia versión pensando en cómo podría ser la web de una tienda real.</p>
+          <h4>Mi idea</h4>
+          <p>Una tienda que se recorre en 3D como una maqueta, con un guiño a Granada. Se pulsa una sección (zapatillas, balones, ropa o mochilas), la cámara vuela hasta ella y se abre su catálogo para añadir productos a la cesta. Para una tienda física puede ser una forma original de enseñar su local en internet.</p>
+          <ul class="chips"><li>Tienda en 3D</li><li>Cesta de la compra</li><li>Outfit de la semana en el escaparate</li><li>Mascota escondida con zapatilla secreta</li><li>Vista en lista accesible</li><li>Marca propia</li></ul>
+          <p class="tec">HTML · CSS · JavaScript · Three.js</p>
+          <p class="pantalla medio">🖥️ Pensada para ordenador: en el móvil funciona y se ve entera, pero la tienda en 3D se recorre mejor con ratón.</p>
+          <p class="aviso-demo">Es una tienda de ejemplo: los productos y la marca son inventados y la cesta no hace pagos reales.</p>
+          <a class="boton" href="personales/alhambra-sport/index.html">Entrar en la tienda ▸</a>
+        </div>
+      </article>
+
+      <article class="tarjeta-p">
+        <a class="tarjeta-img" href="personales/lista-bebe/index.html"><img src="img/personal-lista-bebe.jpg" alt="Página de la lista de regalos del bebé" loading="lazy"></a>
+        <div class="tarjeta-cuerpo">
+          <span class="estado activo">En uso</span>
+          <h3>Lista de regalos para un bebé</h3>
+          <h4>El problema</h4>
+          <p>Un amigo va a ser padre y le pedimos una lista de lo que le hacía falta. Nos mandó enlaces de Amazon, El Corte Inglés… y cada vez que alguien se pedía un regalo tenía que tacharlo a mano y volver a mandar la lista actualizada a todo el mundo. Era un lío para él y para nosotros.</p>
+          <h4>Mi idea</h4>
+          <p>Una página sencilla, publicada gratis en GitHub Pages, sin dominio propio ni servidor: para esta situación no hacía falta más. En ella están todos los artículos. Cada uno pulsa «Lo regalo yo», pone su nombre y el regalo queda reservado para los demás al momento. Los papás no tienen que hacer nada y nadie necesita crearse una cuenta.</p>
+          <ul class="chips"><li>Reservas en tiempo real</li><li>Sin cuentas</li><li>Aviso por WhatsApp</li><li>Modo oscuro</li><li>Publicada en GitHub Pages</li></ul>
+          <p class="tec">HTML · CSS · JavaScript · Google Sheets + Apps Script</p>
+          <p class="pantalla si">📱 Pensada sobre todo para móvil, porque el enlace se comparte por WhatsApp.</p>
+          <p class="aviso-demo">La lista real sigue en uso, así que aquí se muestra una copia de demostración: las reservas de prueba se guardan solo en el navegador de quien la visita y no afectan a la lista real.</p>
+          <a class="boton" href="personales/lista-bebe/index.html">Probar la demo ▸</a>
+        </div>
+      </article>
+
+      <article class="tarjeta-p">
+        <a class="tarjeta-img" href="personales/llave-cuatro-mundos/index.html"><img src="img/personal-llave.jpg" alt="Portada del juego La Llave de los Cuatro Mundos" loading="lazy"></a>
+        <div class="tarjeta-cuerpo">
+          <span class="estado">En desarrollo</span>
+          <h3>La Llave de los Cuatro Mundos</h3>
+          <h4>De dónde sale</h4>
+          <p>En clase hicimos el juego de la caja fuerte: adivinar una combinación de números. Pensé en darle la vuelta y convertirlo en un juego para niños de 3 a 6 años, que muchos todavía no saben leer y aprenden jugando.</p>
+          <h4>Mi idea</h4>
+          <p>Un cuento interactivo. Paquito el Aburrido quiere quitarle el color al mundo y ha roto en cuatro piezas la llave que puede detenerlo. El niño recorre un mapa con cuatro mundos y en cada uno ayuda a su guardián con una prueba que enseña algo: adivinanzas de animales, cuidar los dientes, formas para arreglar juguetes y emociones. Cada pieza recuperada devuelve el color al mundo. En el juego nunca se pierde: al fallar, recibe una pista.</p>
+          <ul class="chips"><li>Modo «no sé leer» con voz y dibujos</li><li>Avatar personalizable</li><li>Vídeo de introducción</li><li>Voces y música</li><li>Diploma imprimible</li><li>Nivel 2</li></ul>
+          <p class="tec">HTML · CSS · JavaScript · imágenes, vídeos, voces y música generados con IA</p>
+          <p class="pantalla medio">📱 Pensado para tablet u ordenador en horizontal: en un móvil en vertical la pantalla queda recortada.</p>
+          <p class="aviso-demo">El juego tiene voces y música, así que conviene probarlo con el sonido activado.</p>
+          <a class="boton" href="personales/llave-cuatro-mundos/index.html">Jugar ▸</a>
+        </div>
+      </article>
+
+      <article class="tarjeta-p">
+        <a class="tarjeta-img" href="personales/mi-calendario/vista-mes.png"><img src="img/personal-calendario.jpg" alt="Vista de mes de Mi calendario" loading="lazy"></a>
+        <div class="tarjeta-cuerpo">
+          <span class="estado activo">En uso</span>
+          <h3>Mi calendario</h3>
+          <h4>El problema</h4>
+          <p>Al empezar el curso, lo que necesitaba para organizarme estaba repartido en tres sitios: las tareas en Canvas, las fechas de las prácticas en el Excel del profesor y mis planes en Google Calendar. Tenía que mirar los tres y ninguno avisaba de los cambios.</p>
+          <h4>Mi idea</h4>
+          <p>Un panel que junta las tres fuentes en una sola vista, con mi horario de clase, avisos cuando cambia una fecha de entrega, lista de prácticas pendientes y un asistente de IA al que le puedo pedir que añada o mueva eventos.</p>
+          <ul class="chips"><li>Google Calendar</li><li>Canvas</li><li>Excel del profesor (solo lectura)</li><li>Asistente de IA</li><li>Avisos de cambios</li></ul>
+          <p class="tec">HTML · CSS · JavaScript · Google Calendar · Claude</p>
+          <p class="pantalla si">📱 Adaptado a móvil: se reorganiza en pantallas pequeñas.</p>
+          <p class="aviso-demo">Va conectado a mis cuentas personales, así que aquí solo muestro capturas.</p>
+          <div class="botones-p">
+            <a class="boton" href="personales/mi-calendario/vista-mes.png">Vista mes ▸</a>
+            <a class="boton secundario" href="personales/mi-calendario/mi-dia.png">Mi día ▸</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<footer class="pie">
+  <div class="ancho">
+    <p><strong>Alberto Martínez Sevilla</strong> · 1.º de Desarrollo de Aplicaciones Web</p>
+  </div>
+</footer>
+
+<script>
+  // Comparador deslizable
+  document.querySelectorAll('.comparador input').forEach(function (rango) {
+    rango.addEventListener('input', function () {
+      rango.parentElement.style.setProperty('--pos', rango.value + '%');
+    });
+  });
+
+  // Filtros por asignatura
+  var filtros = document.querySelectorAll('.filtro[data-filtro]');
+  filtros.forEach(function (boton) {
+    boton.addEventListener('click', function () {
+      var elegido = boton.dataset.filtro;
+      filtros.forEach(function (b) { b.setAttribute('aria-pressed', b === boton); });
+      document.querySelectorAll('.proyecto').forEach(function (p) {
+        p.hidden = elegido !== 'todos' && p.dataset.asig !== elegido;
+      });
+    });
+  });
+</script>
+</body>
+</html>

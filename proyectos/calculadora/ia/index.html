@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Skill Arcade · Calculadora de habilidad</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+    <!-- Fondo animado: rejilla synthwave + sol + líneas de escaneo -->
+    <div class="fondo" aria-hidden="true">
+        <div class="sol"></div>
+        <div class="rejilla"></div>
+    </div>
+    <div class="scanlines" aria-hidden="true"></div>
+    <canvas id="confeti" aria-hidden="true"></canvas>
+
+    <!-- ================= PANTALLA DE INICIO «PRESS START» ================= -->
+    <div id="inicio" class="inicio" role="dialog" aria-modal="true" aria-labelledby="inicioTitulo">
+        <div class="inicio-caja">
+            <p class="inicio-credito">CRÉDITOS 01 · VERSIÓN IA</p>
+            <h1 id="inicioTitulo" class="titulo">
+                <span class="titulo-1">SKILL</span>
+                <span class="titulo-2">ARCADE</span>
+            </h1>
+            <p class="subtitulo">Calculadora de habilidad en videojuegos</p>
+
+            <button id="inicioPulsa" class="inicio-pulsa" type="button">PULSA CUALQUIER TECLA</button>
+
+            <form id="inicioNombre" class="inicio-nombre" hidden>
+                <label for="cajaJugador">INTRODUCE TU NOMBRE</label>
+                <input type="text" id="cajaJugador" maxlength="14" autocomplete="off" placeholder="JUGADOR 1">
+                <button type="submit" class="boton boton-principal">START ▶</button>
+            </form>
+
+            <p class="inicio-pie">© 2026 · Ejercicio puntuable 3 · JavaScript</p>
+        </div>
+    </div>
+
+    <header class="cabecera">
+        <h1 class="titulo">
+            <span class="titulo-1">SKILL</span>
+            <span class="titulo-2">ARCADE</span>
+        </h1>
+        <p class="subtitulo">Calculadora de habilidad en videojuegos</p>
+        <button id="botonJugador" class="etiqueta-jugador" type="button" title="Cambiar el nombre del jugador">
+            👾 <span id="nombreJugador">JUGADOR 1</span> ✎
+        </button>
+        <div class="controles-audio">
+            <button id="botonMusica" class="boton-icono" type="button" title="Música de fondo" aria-pressed="false">🎵</button>
+            <button id="botonSonido" class="boton-icono" type="button" title="Efectos de sonido" aria-pressed="true">🔊</button>
+        </div>
+    </header>
+
+    <main class="tablero">
+
+        <!-- ============ PANEL 1: introducir puntuación ============ -->
+        <section class="panel panel-entrada" aria-labelledby="t-entrada">
+            <h2 id="t-entrada" class="panel-titulo"><span class="led"></span>Nueva partida</h2>
+
+            <div class="campo campo-juego">
+                <label for="cajaJuego">Nombre del juego</label>
+                <div class="autocompletar">
+                    <input type="text" id="cajaJuego" autocomplete="off" placeholder="Ej: Minecraft"
+                           role="combobox" aria-expanded="false" aria-controls="sugerencias" aria-autocomplete="list">
+                    <ul id="sugerencias" class="sugerencias" role="listbox" hidden></ul>
+                </div>
+            </div>
+
+            <div class="campo">
+                <label for="cajaGenero">Género</label>
+                <select id="cajaGenero">
+                    <option value="accion">💥 Acción</option>
+                    <option value="deportes">⚽ Deportes</option>
+                    <option value="carreras">🏁 Carreras</option>
+                    <option value="puzle">🧩 Puzle</option>
+                    <option value="estrategia">♟️ Estrategia</option>
+                    <option value="aventura">🗺️ Aventura</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="cajaPuntuacion">Puntuación obtenida <small>(0 – 100)</small></label>
+                <div class="puntuacion-fila">
+                    <input type="text" id="cajaPuntuacion" inputmode="decimal" placeholder="0 – 100">
+                    <input type="range" id="deslizador" min="0" max="100" step="1" value="50" aria-label="Puntuación con deslizador">
+                </div>
+                <p id="avisoPuntuacion" class="aviso-campo" aria-live="polite"></p>
+            </div>
+
+            <div class="campo">
+                <label for="cajaPeso">
+                    Peso <small>(opcional, vacío = 1)</small>
+                    <button type="button" class="ayuda" id="botonAyudaPeso" aria-expanded="false" aria-controls="ayudaPeso">?</button>
+                </label>
+                <input type="text" id="cajaPeso" inputmode="decimal" placeholder="1">
+                <div id="ayudaPeso" class="ayuda-texto" hidden>
+                    El <b>peso</b> indica cuánto cuenta un juego en la <b>media ponderada</b>.
+                    Un juego difícil puede valer <b>1,3</b> y uno fácil <b>0,7</b>.
+                    Para compensar, los pesos deben sumar tanto como el número de juegos
+                    (el botón <b>⚖ Equilibrar</b> lo hace por ti).
+                </div>
+            </div>
+
+            <div class="botonera">
+                <button id="botonAgregar" class="boton boton-principal" type="button">▶ Agregar puntuación</button>
+                <button id="botonEliminar" class="boton boton-aviso" type="button">⟲ Eliminar última puntuación</button>
+                <button id="botonReiniciar" class="boton boton-peligro" type="button">✖ Reiniciar tabla</button>
+            </div>
+
+            <p id="mensaje" class="mensaje" role="alert" aria-live="assertive"></p>
+        </section>
+
+        <!-- ============ PANEL 2: nivel, rango y medias ============ -->
+        <section class="panel panel-nivel" aria-labelledby="t-nivel">
+            <h2 id="t-nivel" class="panel-titulo"><span class="led"></span>Tu nivel</h2>
+
+            <div class="medidor">
+                <svg viewBox="0 0 200 200" class="medidor-svg" aria-hidden="true">
+                    <circle class="medidor-fondo" cx="100" cy="100" r="84"></circle>
+                    <circle id="medidorArco" class="medidor-arco" cx="100" cy="100" r="84"></circle>
+                </svg>
+                <div class="medidor-centro">
+                    <img id="imagenNivel" src="img/generica.png" alt="" class="medidor-img">
+                    <span id="valorMedidor" class="medidor-valor">--</span>
+                </div>
+            </div>
+            <p id="textoNivel" class="texto-nivel">INSERT COIN</p>
+            <div id="rango" class="rango" hidden>
+                <span id="rangoEmoji" class="rango-emoji"></span>
+                <span class="rango-textos">
+                    <span class="rango-etiqueta">Rango</span>
+                    <span id="rangoNombre" class="rango-nombre"></span>
+                </span>
+            </div>
+
+            <div class="medias">
+                <div class="media-caja">
+                    <span class="media-etiqueta">Media</span>
+                    <span id="valorMedia" class="media-valor">0,00</span>
+                </div>
+                <div class="media-caja">
+                    <span class="media-etiqueta">Ponderada</span>
+                    <span id="valorPonderada" class="media-valor">0,00</span>
+                </div>
+            </div>
+
+            <div class="necesito">
+                <p class="necesito-titulo">🎯 ¿Cuánto necesito?</p>
+                <ul id="necesito" class="necesito-lista"></ul>
+            </div>
+
+            <button id="botonTarjeta" class="boton boton-mini boton-tarjeta" type="button">📸 Descargar tarjeta de jugador</button>
+        </section>
+
+        <!-- ============ PANEL 3: marcador (la tabla) ============ -->
+        <section class="panel panel-tabla" aria-labelledby="t-tabla">
+            <div class="panel-cabecera">
+                <h2 id="t-tabla" class="panel-titulo"><span class="led"></span>Marcador</h2>
+                <button id="botonEquilibrar" class="boton boton-mini" type="button" title="Ajusta los pesos para que sumen el número de juegos">⚖ Equilibrar pesos</button>
+            </div>
+            <!-- Aquí JavaScript escribe la tabla con innerHTML -->
+            <div id="contenedor"></div>
+            <p id="avisoPesos" class="aviso-pesos" hidden></p>
+        </section>
+
+        <!-- ============ PANEL 4: estadísticas, barras y radar ============ -->
+        <section class="panel panel-stats" aria-labelledby="t-stats">
+            <h2 id="t-stats" class="panel-titulo"><span class="led"></span>Estadísticas</h2>
+            <div class="stats">
+                <div class="stat"><span class="stat-etiqueta">🏆 Mejor juego</span><span id="statMejor" class="stat-valor">—</span></div>
+                <div class="stat"><span class="stat-etiqueta">💀 Peor juego</span><span id="statPeor" class="stat-valor">—</span></div>
+                <div class="stat"><span class="stat-etiqueta">🎮 Juegos</span><span id="statJuegos" class="stat-valor">0</span></div>
+                <div class="stat"><span class="stat-etiqueta">⚖ Suma de pesos</span><span id="statPesos" class="stat-valor">0</span></div>
+            </div>
+            <div class="graficos">
+                <div>
+                    <h3 class="subtitulo-panel">Puntuación por juego</h3>
+                    <div id="grafico" class="grafico" aria-label="Gráfico de puntuaciones"></div>
+                </div>
+                <div>
+                    <h3 class="subtitulo-panel">Tu perfil de jugador</h3>
+                    <div id="radar" class="radar" aria-label="Gráfico de radar por géneros"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ PANEL 5: logros ============ -->
+        <section class="panel panel-logros" aria-labelledby="t-logros">
+            <div class="panel-cabecera">
+                <h2 id="t-logros" class="panel-titulo"><span class="led"></span>Logros</h2>
+                <span id="contadorLogros" class="contador-logros">0 / 0</span>
+            </div>
+            <div class="logros-barra"><div id="logrosRelleno" class="logros-relleno"></div></div>
+            <ul id="vitrina" class="vitrina"></ul>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <span>Versión IA · Ejercicio puntuable 3 · JavaScript</span>
+        <span class="atajos">Atajos: <kbd>Intro</kbd> agregar · <kbd>Ctrl</kbd>+<kbd>Z</kbd> deshacer</span>
+    </footer>
+
+    <!-- Vista previa de la tarjeta de jugador -->
+    <div id="modalTarjeta" class="modal" role="dialog" aria-modal="true" aria-label="Tarjeta de jugador" hidden>
+        <div class="modal-caja">
+            <img id="imagenTarjeta" class="modal-imagen" alt="Tu tarjeta de jugador">
+            <div class="modal-botones">
+                <a id="enlaceTarjeta" class="boton boton-principal" download="tarjeta-jugador.png">⬇ Descargar PNG</a>
+                <button id="cerrarTarjeta" class="boton boton-peligro" type="button">✖ Cerrar</button>
+            </div>
+            <p class="modal-nota">Si la descarga no empieza, haz clic derecho sobre la tarjeta y elige «Guardar imagen como…».</p>
+        </div>
+    </div>
+
+    <!-- Avisos flotantes -->
+    <div id="tostadas" class="tostadas" aria-live="polite"></div>
+    <div id="avisosLogro" class="avisos-logro" aria-live="polite"></div>
+
+    <script src="js/calculadora.js"></script>
+</body>
+</html>

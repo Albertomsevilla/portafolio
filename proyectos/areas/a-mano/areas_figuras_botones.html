@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Áreas de figuras planas - Versión con botones</title>
+</head>
+<body>
+
+<h1>Áreas de figuras planas (versión con botones)</h1>
+
+<!-- Un botón para cada figura -->
+<p>
+    <button onclick="mostrarRectangulo()">Rectángulo</button>
+    <button onclick="mostrarTriangulo()">Triángulo</button>
+    <button onclick="mostrarRombo()">Rombo</button>
+    <button onclick="mostrarCuadrado()">Cuadrado</button>
+    <button onclick="mostrarParalelogramo()">Paralelogramo</button>
+    <button onclick="mostrarTrapecio()">Trapecio</button>
+    <button onclick="mostrarRomboide()">Romboide</button>
+    <button onclick="mostrarPoligono()">Polígono regular</button>
+    <button onclick="mostrarCirculo()">Círculo</button>
+</p>
+<p><button onclick="borrar()">Borrar</button></p>
+<hr>
+
+<!-- Contenedor donde se escribe con innerHTML el código de la figura elegida -->
+<div id="contenedor"></div>
+
+<script>
+// Funciones que muestran el HTML de cada figura dentro del contenedor
+function mostrarRectangulo() {
+    document.getElementById("contenedor").innerHTML = `
+        <h2>Rectángulo</h2>
+        <img src="img/rectangulo.png" alt="Rectángulo" width="150">
+        <p>Base: <input type="number" id="rectBase"> Altura: <input type="number" id="rectAltura"></p>
+        <button onclick="areaRectangulo()">Calcular área</button>
+        <div id="resRectangulo"></div>
+    `;
+}
+
+function mostrarTriangulo() {
+    document.getElementById("contenedor").innerHTML = `
+        <h2>Triángulo</h2>
+        <img src="img/triangulo.png" alt="Triángulo" width="150">
+        <p>Base: <input type="number" id="triBase"> Altura: <input type="number" id="triAltura"></p>
+        <button onclick="areaTriangulo()">Calcular área</button>
+        <div id="resTriangulo"></div>
+    `;
+}
+
+function mostrarRombo() {
+    document.getElementById("contenedor").innerHTML = `
+        <h2>Rombo</h2>
+        <img src="img/rombo.png" alt="Rombo" width="150">
+        <p>Diagonal mayor: <input type="number" id="romboD"> Diagonal menor: <input type="number" id="rombod"></p>
+        <button onclick="areaRombo()">Calcular área</button>
+        <div id="resRombo"></div>
+    `;
+}
+
+function mostrarCuadrado() {
+    document.getElementById("contenedor").innerHTML = `
+        <h2>Cuadrado</h2>
+        <img src="img/cuadrado.png" alt="Cuadrado" width="150">
+        <p>Lado: <input type="number" id="cuadLado"></p>
+        <button onclick="areaCuadrado()">Calcular área</button>
+        <div id="resCuadrado"></div>
+    `;
+}
+
+function mostrarParalelogramo() {
+    document.getElementById("contenedor").innerHTML = `
+        <h2>Paralelogramo</h2>
+        <img src="img/paralelogramo.png" alt="Paralelogramo" width="150">
+        <p>Base: <input type="number" id="paraBase"> Altura: <input type="number" id="paraAltura"></p>
+        <button onclick="areaParalelogramo()">Calcular área</button>
+        <div id="resParalelogramo"></div>
+    `;
+}
+
+function mostrarTrapecio() {
+    document.getElementById("contenedor").innerHTML = `
+        <h2>Trapecio</h2>
+        <img src="img/trapecio.png" alt="Trapecio" width="150">
+        <p>Base mayor: <input type="number" id="trapB"> Base menor: <input type="number" id="trapb"> Altura: <input type="number" id="trapAltura"></p>
+        <button onclick="areaTrapecio()">Calcular área</button>
+        <div id="resTrapecio"></div>
+    `;
+}
+
+function mostrarRomboide() {
+    document.getElementById("contenedor").innerHTML = `
+        <h2>Romboide</h2>
+        <img src="img/romboide.png" alt="Romboide" width="150">
+        <p>Base: <input type="number" id="romboideBase"> Altura: <input type="number" id="romboideAltura"></p>
+        <button onclick="areaRomboide()">Calcular área</button>
+        <div id="resRomboide"></div>
+    `;
+}
+
+function mostrarPoligono() {
+    document.getElementById("contenedor").innerHTML = `
+        <h2>Polígono regular</h2>
+        <img src="img/poligono_regular.png" alt="Polígono regular" width="150">
+        <p>Perímetro: <input type="number" id="poliPerimetro"> Apotema: <input type="number" id="poliApotema"></p>
+        <button onclick="areaPoligono()">Calcular área</button>
+        <div id="resPoligono"></div>
+    `;
+}
+
+function mostrarCirculo() {
+    document.getElementById("contenedor").innerHTML = `
+        <h2>Círculo</h2>
+        <img src="img/circulo.png" alt="Círculo" width="150">
+        <p>Radio: <input type="number" id="circRadio"></p>
+        <button onclick="areaCirculo()">Calcular área</button>
+        <div id="resCirculo"></div>
+    `;
+}
+
+// Borra el contenido del contenedor
+function borrar() {
+    document.getElementById("contenedor").innerHTML = "";
+}
+
+// Funciones de cálculo
+// área del rectángulo = base * altura
+function areaRectangulo() {
+    let b = parseFloat(document.getElementById("rectBase").value);
+    let h = parseFloat(document.getElementById("rectAltura").value);
+    let area = b * h;
+    document.getElementById("resRectangulo").innerHTML = "Área = " + area.toFixed(2);
+}
+
+// área del triángulo = base * altura / 2
+function areaTriangulo() {
+    let b = parseFloat(document.getElementById("triBase").value);
+    let h = parseFloat(document.getElementById("triAltura").value);
+    let area = b * h / 2;
+    document.getElementById("resTriangulo").innerHTML = "Área = " + area.toFixed(2);
+}
+
+// área del rombo = diagonal mayor * diagonal menor / 2
+function areaRombo() {
+    let D = parseFloat(document.getElementById("romboD").value);
+    let d = parseFloat(document.getElementById("rombod").value);
+    let area = D * d / 2;
+    document.getElementById("resRombo").innerHTML = "Área = " + area.toFixed(2);
+}
+
+// área del cuadrado = lado * lado
+function areaCuadrado() {
+    let l = parseFloat(document.getElementById("cuadLado").value);
+    let area = l * l;
+    document.getElementById("resCuadrado").innerHTML = "Área = " + area.toFixed(2);
+}
+
+// área del paralelogramo = base * altura
+function areaParalelogramo() {
+    let b = parseFloat(document.getElementById("paraBase").value);
+    let h = parseFloat(document.getElementById("paraAltura").value);
+    let area = b * h;
+    document.getElementById("resParalelogramo").innerHTML = "Área = " + area.toFixed(2);
+}
+
+// área del trapecio = (base mayor + base menor) * altura / 2
+function areaTrapecio() {
+    let B = parseFloat(document.getElementById("trapB").value);
+    let b = parseFloat(document.getElementById("trapb").value);
+    let h = parseFloat(document.getElementById("trapAltura").value);
+    let area = (B + b) * h / 2;
+    document.getElementById("resTrapecio").innerHTML = "Área = " + area.toFixed(2);
+}
+
+// área del romboide = base * altura
+function areaRomboide() {
+    let b = parseFloat(document.getElementById("romboideBase").value);
+    let h = parseFloat(document.getElementById("romboideAltura").value);
+    let area = b * h;
+    document.getElementById("resRomboide").innerHTML = "Área = " + area.toFixed(2);
+}
+
+// área del polígono regular = perímetro * apotema / 2
+function areaPoligono() {
+    let p = parseFloat(document.getElementById("poliPerimetro").value);
+    let a = parseFloat(document.getElementById("poliApotema").value);
+    let area = p * a / 2;
+    document.getElementById("resPoligono").innerHTML = "Área = " + area.toFixed(2);
+}
+
+// área del círculo = pi * radio * radio
+function areaCirculo() {
+    let r = parseFloat(document.getElementById("circRadio").value);
+    let area = Math.PI * r * r;
+    document.getElementById("resCirculo").innerHTML = "Área = " + area.toFixed(2);
+}
+</script>
+
+</body>
+</html>

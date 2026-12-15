@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Naufragio · El diario del náufrago</title>
+    <link rel="stylesheet" href="css/fuentes.css">
+    <link rel="stylesheet" href="css/estilo.css">
+    <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+    <script src="js/escenas.js" defer></script>
+    <script src="js/grafo.js" defer></script>
+    <script src="js/juego.js" defer></script>
+</head>
+<body class="escena" data-pagina="diario" data-total="40" data-amb="cueva" data-gana="diario">
+<div class="hud" role="banner">
+  <a class="logo" href="index.html" title="Volver a la portada">NAUFRAGIO</a>
+  <span class="hud-hueco"></span>
+  <div class="hud-botones">
+    <div class="desplegable-mochila">
+      <button type="button" class="hud-btn" data-abrir="mochila" aria-expanded="false" title="Mochila (tecla M)">&#127890;<span>Mochila</span><b class="hud-contador" data-mochila-hud>0/7</b></button>
+      <div class="panel-mochila" hidden><h3>Mochila</h3><div class="mochila" aria-label="Objetos de la mochila"></div></div>
+    </div>
+    <button type="button" class="hud-btn" data-abrir="bloc" title="Bloc de notas (tecla N)">&#128221;<span>Bloc</span></button>
+    <button type="button" class="hud-btn" data-partidas title="Partidas guardadas (tecla G)">&#128190;<span>Partidas</span></button>
+    <button type="button" class="hud-btn" data-sonido title="Sonido ambiente (tecla S)">&#128263;<span>Sonido</span></button>
+    <div class="desplegable-menu">
+      <button type="button" class="hud-btn hud-menu" data-abrir="menu" aria-expanded="false" aria-label="Menú" title="Menú">&#9776;</button>
+      <nav class="panel-menu" aria-label="Menú" hidden></nav>
+    </div>
+  </div>
+</div>
+<div class="flash" aria-hidden="true"></div>
+<header class="hero">
+  <div class="hero-marco"><img class="hero-img" src="img/diario.jpg" alt="Un cuaderno viejo abierto, con páginas escritas a mano y un mapa dibujado"><button type="button" class="punto-interes" data-i="0" data-titulo="El cuaderno" data-texto="Algunas páginas no están rotas por la humedad: están arrancadas con cuidado. Alguien las quitó a propósito." data-objeto="" style="left:16%;top:26%;width:48%;height:45%" aria-label="Examinar: El cuaderno"></button><button type="button" class="punto-interes" data-i="1" data-titulo="La lata" data-texto="La lata donde Elías guardó su diario, envuelto en lona encerada para que no se mojara." data-objeto="" style="left:69%;top:25%;width:14%;height:26%" aria-label="Examinar: La lata"></button><span class="explora-vineta">&#128269; Pasa el ratón por la viñeta: hay cosas que examinar</span></div>
+  <div class="hero-texto"><p class="etiqueta">Cueva</p><h1>El diario del náufrago</h1></div>
+</header>
+<main class="relato">
+<p class="parrafo">Dentro de la lata, envuelto en un trozo de lona encerada, hay un <b>cuaderno</b> de tapas hinchadas por la humedad. Lo abres con manos temblorosas. La letra es apretada y está escrita a lápiz.</p>
+<div class="diario-papel"><div class="hoja"><b>Día 3.</b> Me llamo Elías Montero. Si alguien encuentra esto, es que yo ya no estoy en la isla, para bien o para mal. Mi barco, el <i>Gaviota</i>, se hundió al sur de aquí en septiembre de 1998.<br><br><b>Día 40.</b> He recorrido la isla entera. Al norte hay un faro abandonado y, cerca, un <b>búnker militar</b> con una puerta de acero. Tiene un candado de cuatro números. Los militares se fueron hace mucho, pero dejaron su marca por todas partes: <b>el mismo año que está grabado en la campana del faro</b> lo encontré escrito en las paredes del búnker. Seguro que no es casualidad.<br><br><b>Día 158.</b> ¡Dentro del búnker hay una radio! Funciona a manivela. Por las noches escucho voces. Hay una frecuencia en la que siempre contesta alguien muy deprisa, demasiado deprisa. <b>No me fío.</b> La única segura es la frecuencia de socorro marítimo; la grabé en la tapa de mi cantimplora para no olvidarla.<br><br><i>[Aquí faltan varias hojas: alguien las arrancó con mucho cuidado.]</i><br><br><b>Día 211.</b> He perdido la cantimplora en la <b>laguna</b> del sur, se me resbaló al bañarme. El agua es muy profunda. Mañana lo intentaré con la radio de memoria. He arrancado las hojas importantes y las he escondido: <b>una en lo alto del faro, otra en la cabaña del fondo del poblado y la última, con lo que más me importa, en el búnker</b>. Si los de la lancha encuentran este cuaderno, no sabrán nada. Te dejo mi mapa en la otra página. Suerte, quienquiera que seas.<br><br><i>— E. M.</i></div></div>
+<p class="parrafo">Cierras el diario. Así que hubo otro náufrago antes que tú. ¿Consiguió salir? En la última página hay un <b>mapa de la isla</b> dibujado a mano.</p>
+<nav class="decisiones" aria-label="Decisiones">
+<h2>¿Qué haces?</h2>
+<ol>
+  <li><a class="decision" href="mapa-isla.html"><span class="tecla">1</span><span class="texto">Estudiar el mapa del diario</span><span class="flecha" aria-hidden="true">&#10148;</span></a></li>
+  <li><a class="decision" href="poblado.html"><span class="tecla">2</span><span class="texto">Guardar el diario y buscar el poblado del este</span><span class="flecha" aria-hidden="true">&#10148;</span></a></li>
+</ol>
+</nav>
+</main>
+<footer class="pie"><a href="index.html">Portada</a><span>Naufragio · Versión IA · Práctica 03 de Lenguaje de Marcas</span></footer>
+<dialog class="cuaderno" aria-label="Viajar por la isla"></dialog>
+<aside class="bloc" aria-label="Bloc de notas" hidden>
+  <header><h2>Bloc de notas</h2><span class="nota-previa"></span><button type="button" class="cerrar-bloc" aria-label="Plegar el bloc">&#8211;</button></header>
+  <div class="minimapa" hidden>
+    <button type="button" class="mm-marco" title="Tu mapa: pulsa para viajar a los lugares descubiertos"><img src="img/mapa-isla.jpg" alt="Tu mapa de la isla"><svg class="niebla" viewBox="0 0 640 360" aria-hidden="true"></svg></button>
+    <p class="mm-leyenda"></p>
+  </div>
+  <nav class="pestanas"><button type="button" data-tab="notas" class="activa">Mis notas</button><button type="button" data-tab="diario">Diario de Elías</button><button type="button" data-tab="mochila">Mochila</button></nav>
+  <div class="tab" data-tab="notas"><textarea aria-label="Tus notas" placeholder="Apunta aquí lo que creas importante: números, nombres, horas, lugares…"></textarea>
+    <p class="ayuda">Truco: selecciona una frase de la historia y pulsa <b>Apuntar</b>. Nadie va a apuntar las pistas por ti.</p>
+    <button type="button" class="borrar-notas">Borrar notas</button></div>
+  <div class="tab" data-tab="diario" hidden></div>
+  <div class="tab" data-tab="mochila" hidden></div>
+</aside>
+<button type="button" class="apuntar" hidden>&#9998; Apuntar</button>
+<div class="avisos" aria-live="polite"></div>
+</body>
+</html>

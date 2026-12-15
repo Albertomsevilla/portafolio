@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora de habilidad en videojuegos</title>
+    <style>
+        body {
+            background-color: #e8f0ff;
+            font-family: Arial, sans-serif;
+        }
+        h1 {
+            color: #2a3d8f;
+        }
+        table {
+            border-collapse: collapse;
+            background-color: white;
+        }
+        td, th {
+            border: 1px solid #2a3d8f;
+            padding: 5px 10px;
+            text-align: center;
+        }
+        th {
+            background-color: #2a3d8f;
+            color: white;
+        }
+        #mensaje {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Calculadora de habilidad en videojuegos</h1>
+
+    <p>
+        Nombre del juego:
+        <input type="text" id="cajaJuego">
+    </p>
+    <p>
+        Puntuación obtenida (0 a 100):
+        <input type="text" id="cajaPuntuacion">
+    </p>
+    <p>
+        Peso (si lo dejas vacío vale 1):
+        <input type="text" id="cajaPeso" size="5">
+    </p>
+
+    <button onclick="agregarPuntuacion()">Agregar puntuación</button>
+    <button onclick="eliminarUltima()">Eliminar última puntuación</button>
+    <button onclick="reiniciarTabla()">Reiniciar tabla</button>
+
+    <!-- Errores y avisos -->
+    <p id="mensaje"></p>
+
+    <hr>
+
+    <!-- Aquí se escribe la tabla -->
+    <div id="contenedor"></div>
+
+    <script>
+        // Variables globales
+        var sumaTotal = 0;
+        var numeroPuntuaciones = 0;
+        var variableFilas = "";   // HTML de las filas de la tabla
+        var sumaPonderada = 0;    // suma de puntuación x peso
+        var sumaPesos = 0;
+
+        function agregarPuntuacion() {
+            var nombre = document.getElementById("cajaJuego").value;
+            var textoPuntuacion = document.getElementById("cajaPuntuacion").value;
+            var textoPeso = document.getElementById("cajaPeso").value;
+
+            var puntuacion = Number(textoPuntuacion);
+
+            // La puntuación tiene que estar entre 0 y 100
+            if (textoPuntuacion == "" || isNaN(puntuacion) || puntuacion < 0 || puntuacion > 100) {
+                document.getElementById("mensaje").innerHTML = "Error: la puntuación tiene que ser un número entre 0 y 100.";
+                return;
+            }
+
+            if (nombre == "") {
+                document.getElementById("mensaje").innerHTML = "Error: escribe el nombre del juego.";
+                return;
+            }
+
+            // Compruebo si el juego ya está en la tabla
+            var buscado = "<td>" + nombre.toLowerCase() + "</td>";
+            if (variableFilas.toLowerCase().indexOf(buscado) != -1) {
+                document.getElementById("mensaje").innerHTML = "Aviso: " + nombre + " ya está en la tabla.";
+                return;
+            }
+
+            // Si no escriben peso, vale 1
+            var peso = 1;
+            if (textoPeso != "") {
+                peso = Number(textoPeso);
+                if (isNaN(peso) || peso <= 0) {
+                    document.getElementById("mensaje").innerHTML = "Error: el peso tiene que ser un número mayor que 0 (con punto, por ejemplo 0.7).";
+                    return;
+                }
+            }
+
+            sumaTotal = sumaTotal + puntuacion;
+            numeroPuntuaciones = numeroPuntuaciones + 1;
+            sumaPonderada = sumaPonderada + puntuacion * peso;
+            sumaPesos = sumaPesos + peso;
+
+            // Añado la fila nueva
+            variableFilas = variableFilas +
+                "<tr>" +
+                "<td><img src='img/" + imagenDelJuego(nombre) + "' width='60'></td>" +
+                "<td>" + nombre + "</td>" +
+                "<td>" + puntuacion + "</td>" +
+                "<td>" + peso + "</td>" +
+                "</tr>";
+
+            document.getElementById("mensaje").innerHTML = "";
+            vaciarCajas();
+            mostrarTabla();
+        }
+
+        // Imagen de cada juego (si no está, una genérica)
+        function imagenDelJuego(nombre) {
+            var imagen;
+
+            switch (nombre.toLowerCase()) {
+                case "minecraft":
+                    imagen = "minecraft.png";
+                    break;
+                case "fortnite":
+                    imagen = "fortnite.png";
+                    break;
+                case "fifa":
+                    imagen = "fifa.png";
+                    break;
+                case "mario kart":
+                    imagen = "mario-kart.png";
+                    break;
+                case "zelda":
+                    imagen = "zelda.png";
+                    break;
+                case "tetris":
+                    imagen = "tetris.png";
+                    break;
+                case "among us":
+                    imagen = "among-us.png";
+                    break;
+                case "gta":
+                    imagen = "gta.png";
+                    break;
+                case "pokemon":
+                    imagen = "pokemon.png";
+                    break;
+                case "clash royale":
+                    imagen = "clash-royale.png";
+                    break;
+                default:
+                    imagen = "generica.png";
+            }
+
+            return imagen;
+        }
+
+        function mostrarTabla() {
+            // Sin puntuaciones no hay tabla (y no se divide entre 0)
+            if (numeroPuntuaciones == 0) {
+                document.getElementById("contenedor").innerHTML = "";
+                return;
+            }
+
+            var media = sumaTotal / numeroPuntuaciones;
+            var mediaPonderada = sumaPonderada / sumaPesos;
+
+            // Nivel según la media ponderada
+            var imagenNivel;
+            var textoNivel;
+            if (mediaPonderada < 50) {
+                imagenNivel = "nivel-bajo.png";
+                textoNivel = "Nivel bajo";
+            } else if (mediaPonderada < 75) {
+                imagenNivel = "nivel-medio.png";
+                textoNivel = "Nivel medio";
+            } else {
+                imagenNivel = "nivel-alto.png";
+                textoNivel = "Nivel alto";
+            }
+
+            // Fila final con el resumen
+            var variableResumen =
+                "<tr>" +
+                "<td><img src='img/" + imagenNivel + "' width='80'></td>" +
+                "<td><b>" + textoNivel + "</b></td>" +
+                "<td>Media: <b>" + media.toFixed(2) + "</b></td>" +
+                "<td>Ponderada: <b>" + mediaPonderada.toFixed(2) + "</b></td>" +
+                "</tr>";
+
+            var cabecera = "<tr><th>Imagen</th><th>Juego</th><th>Puntuación</th><th>Peso</th></tr>";
+            var variableTabla = "<table>" + cabecera + variableFilas + variableResumen + "</table>";
+
+            // Los pesos tienen que sumar lo mismo que el número de juegos
+            if (sumaPesos.toFixed(2) != numeroPuntuaciones.toFixed(2)) {
+                variableTabla = variableTabla + "<p>Aviso: los pesos suman " + sumaPesos.toFixed(2) +
+                    " y deberían sumar " + numeroPuntuaciones + ".</p>";
+            }
+
+            document.getElementById("contenedor").innerHTML = variableTabla;
+        }
+
+        function eliminarUltima() {
+            if (numeroPuntuaciones == 0) {
+                document.getElementById("mensaje").innerHTML = "No hay puntuaciones que eliminar.";
+                return;
+            }
+
+            // Busco dónde empieza la última fila
+            var inicio = variableFilas.lastIndexOf("<tr>");
+            var ultimaFila = variableFilas.substring(inicio);
+
+            // El peso está en la última celda y la puntuación en la penúltima
+            var finPeso = ultimaFila.lastIndexOf("</td>");
+            var inicioPeso = ultimaFila.lastIndexOf("<td>") + 4;
+            var peso = Number(ultimaFila.substring(inicioPeso, finPeso));
+
+            var resto = ultimaFila.substring(0, inicioPeso - 4);
+            var finPuntos = resto.lastIndexOf("</td>");
+            var inicioPuntos = resto.lastIndexOf("<td>") + 4;
+            var puntuacion = Number(resto.substring(inicioPuntos, finPuntos));
+
+            sumaTotal = sumaTotal - puntuacion;
+            numeroPuntuaciones = numeroPuntuaciones - 1;
+            sumaPonderada = sumaPonderada - puntuacion * peso;
+            sumaPesos = sumaPesos - peso;
+
+            // Quito la última fila
+            variableFilas = variableFilas.substring(0, inicio);
+
+            document.getElementById("mensaje").innerHTML = "";
+            mostrarTabla();
+        }
+
+        function reiniciarTabla() {
+            sumaTotal = 0;
+            numeroPuntuaciones = 0;
+            variableFilas = "";
+            sumaPonderada = 0;
+            sumaPesos = 0;
+
+            document.getElementById("contenedor").innerHTML = "";
+            document.getElementById("mensaje").innerHTML = "";
+            vaciarCajas();
+        }
+
+        function vaciarCajas() {
+            document.getElementById("cajaJuego").value = "";
+            document.getElementById("cajaPuntuacion").value = "";
+            document.getElementById("cajaPeso").value = "";
+        }
+    </script>
+</body>
+</html>

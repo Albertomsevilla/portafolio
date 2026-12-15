@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Oráculo Estelar · Versión IA</title>
+    <!--
+        ============================================================
+        VERSIÓN IA
+        Código e imágenes generados íntegramente con IA (Claude, de Anthropic)
+        como entrega adicional para el apartado "Versión IA" del ejercicio.
+
+        Cumple el tramo 0-2 completo:
+          - Caja de texto + botón -> switch -> imagen + descripción (o error)
+          - Botón "Ver compatibilidades" oculto hasta que se muestra un signo
+          - Día + mes -> if / else if (sin objetos Date) -> signo
+        Y añade: mayúsculas/tildes, mes en texto, validación de días,
+        rueda zodiacal interactiva, test de afinidad, perfil con barras,
+        historial, signo aleatorio, carta 3D y cielo animado.
+        ============================================================
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --fondo: #070815;
+            --panel: rgba(18, 20, 46, 0.66);
+            --borde: rgba(212, 175, 95, 0.28);
+            --oro: #e3c27a;
+            --oro-oscuro: #b8862b;
+            --texto: #ece9f7;
+            --suave: #a7a3c4;
+            --fuego: #ff7a45;
+            --tierra: #8fd16a;
+            --aire: #6cc6ff;
+            --agua: #a98bff;
+            --acento: var(--oro);
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background:
+                radial-gradient(ellipse at 15% 0%, #21185a 0%, transparent 55%),
+                radial-gradient(ellipse at 90% 35%, #0e2a4d 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 100%, #2a0f3d 0%, transparent 55%),
+                var(--fondo);
+            color: var(--texto);
+            font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif;
+            line-height: 1.55;
+            overflow-x: hidden;
+        }
+
+        #cielo { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+        .pagina { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 0 18px 50px; }
+
+        /* ---------- Cabecera ---------- */
+        header { text-align: center; padding: 46px 0 28px; }
+        .sello {
+            display: inline-block; font-size: 11px; letter-spacing: 4px; color: var(--oro);
+            border: 1px solid var(--borde); padding: 5px 16px; border-radius: 30px; margin-bottom: 16px;
+            background: rgba(255, 255, 255, 0.03);
+        }
+        h1 {
+            font-family: Cinzel, Georgia, serif; font-size: clamp(36px, 6.5vw, 70px); margin: 0; letter-spacing: 8px;
+            background: linear-gradient(180deg, #fff6d8 0%, #e3c27a 55%, #9a6d22 100%);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+            filter: drop-shadow(0 0 30px rgba(227, 194, 122, 0.25));
+        }
+        header p { color: var(--suave); margin: 10px 0 0; font-size: 16px; }
+
+        /* ---------- Paneles ---------- */
+        .panel {
+            background: var(--panel); border: 1px solid var(--borde); border-radius: 22px; padding: 22px;
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+        .panel h2 {
+            font-family: Cinzel, Georgia, serif; font-size: 16px; letter-spacing: 2.5px; color: var(--oro);
+            margin: 0 0 14px; display: flex; align-items: center; gap: 12px;
+        }
+        .panel h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--borde), transparent); }
+
+        .principal { display: grid; grid-template-columns: 330px 1fr; gap: 24px; align-items: start; }
+        .columna { display: flex; flex-direction: column; gap: 24px; }
+
+        /* ---------- Formularios ---------- */
+        label { display: block; font-size: 13px; color: var(--suave); margin: 10px 0 6px; }
+        input, select {
+            width: 100%; padding: 11px 13px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(4, 5, 18, 0.6); color: var(--texto); font: inherit; font-size: 15px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        input::placeholder { color: #6f6b8f; }
+        input:focus, select:focus { outline: none; border-color: var(--oro); box-shadow: 0 0 0 3px rgba(227, 194, 122, 0.18); }
+        select option { background: #14163a; }
+        .fila { display: grid; grid-template-columns: 1fr 1.5fr; gap: 10px; }
+
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 16px;
+            border-radius: 12px; border: 1px solid transparent; font: inherit; font-weight: 600; font-size: 14px;
+            cursor: pointer; transition: transform 0.15s, box-shadow 0.25s, border-color 0.2s, color 0.2s, background 0.2s;
+        }
+        .btn:active { transform: scale(0.97); }
+        .btn-oro {
+            width: 100%; margin-top: 12px; color: #241808;
+            background: linear-gradient(135deg, #f6dc9c, #c99540);
+            box-shadow: 0 8px 24px rgba(212, 166, 74, 0.25);
+        }
+        .btn-oro:hover { box-shadow: 0 10px 34px rgba(212, 166, 74, 0.5); }
+        .btn-linea { background: rgba(255, 255, 255, 0.04); border-color: var(--borde); color: var(--texto); }
+        .btn-linea:hover { border-color: var(--acento); color: var(--acento); }
+        .btn-ancho { width: 100%; margin-top: 8px; }
+
+        /* El atributo hidden siempre gana a los estilos anteriores */
+        [hidden] { display: none !important; }
+
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+        .chip {
+            font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 30px; cursor: pointer;
+            border: 1px solid var(--borde); background: rgba(255, 255, 255, 0.04); color: var(--texto);
+        }
+        .chip:hover { border-color: var(--oro); color: var(--oro); }
+        .vacio { color: var(--suave); font-size: 13px; font-style: italic; margin: 0; }
+
+        /* ---------- Resultado y carta 3D ---------- */
+        .resultado { display: grid; grid-template-columns: 260px 1fr; gap: 30px; align-items: start; }
+        .escenario { perspective: 1400px; }
+        .carta3d {
+            position: relative; width: 100%; aspect-ratio: 640 / 920;
+            transform-style: preserve-3d; transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .carta3d.girada { transform: rotateY(180deg); }
+        .cara { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 18px; overflow: hidden; }
+        .reverso {
+            border: 2px solid var(--oro-oscuro); color: var(--oro);
+            background:
+                repeating-conic-gradient(from 0deg, rgba(227, 194, 122, 0.07) 0 10deg, transparent 10deg 20deg),
+                radial-gradient(circle at 50% 50%, #2b2275, #0b0c24 72%);
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+            font-family: Cinzel, Georgia, serif; letter-spacing: 3px; font-size: 13px;
+        }
+        .reverso .ojo { font-size: 70px; line-height: 1; text-shadow: 0 0 28px rgba(227, 194, 122, 0.7); animation: latido 3s ease-in-out infinite; }
+        .anverso { transform: rotateY(180deg); box-shadow: 0 0 50px var(--brillo, rgba(227, 194, 122, 0.35)); }
+        .anverso img { width: 100%; height: 100%; display: block; }
+
+        @keyframes latido { 50% { opacity: 0.55; transform: scale(0.92); } }
+        .temblor { animation: temblor 0.5s; }
+        @keyframes temblor {
+            20%, 60% { transform: rotateY(180deg) translateX(-10px); }
+            40%, 80% { transform: rotateY(180deg) translateX(10px); }
+        }
+
+        .info h3 { font-family: Cinzel, Georgia, serif; font-size: 42px; margin: 0; color: var(--acento); letter-spacing: 3px; line-height: 1.1; }
+        .fechas { color: var(--suave); margin: 6px 0 2px; }
+        .lema { color: var(--texto); font-style: italic; opacity: 0.85; margin: 0 0 14px; }
+        .etiquetas { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+        .etiquetas span {
+            font-size: 12px; padding: 4px 12px; border-radius: 30px; letter-spacing: 0.5px;
+            border: 1px solid var(--acento); color: var(--acento); background: rgba(255, 255, 255, 0.03);
+        }
+        .perfil { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 20px; margin: 18px 0 4px; }
+        .barra small { display: flex; justify-content: space-between; color: var(--suave); font-size: 12px; margin-bottom: 5px; }
+        .barra div { height: 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+        .barra i {
+            display: block; height: 100%; width: 0; border-radius: 6px;
+            background: linear-gradient(90deg, var(--acento), #ffffff);
+            transition: width 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .acciones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+        .bienvenida h3 { color: var(--oro); }
+        .bienvenida p { color: var(--suave); }
+        .error-texto h3 { color: #ff8a8a; }
+
+        .extra {
+            margin-top: 18px; padding: 16px 18px; border-radius: 14px;
+            background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08);
+            border-left: 3px solid var(--acento); animation: aparecer 0.45s ease;
+        }
+        .extra h4 { margin: 0 0 6px; font-family: Cinzel, Georgia, serif; letter-spacing: 1px; color: var(--acento); }
+        .extra p { margin: 0; }
+        .parejas { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+        .parejas button { flex: 1; min-width: 140px; }
+        @keyframes aparecer { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+        /* ---------- Rueda y afinidad ---------- */
+        .inferior { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; margin-top: 24px; }
+        #rueda { width: 100%; max-width: 460px; display: block; margin: 0 auto; overflow: visible; }
+        .sector { cursor: pointer; }
+        .sector path { transition: fill-opacity 0.25s; }
+        .sector:hover path { fill-opacity: 0.35; }
+        .sector.activo path { fill-opacity: 0.6; }
+        .sector text { pointer-events: none; }
+        .ayuda { color: var(--suave); font-size: 13px; text-align: center; margin: 10px 0 0; }
+
+        .medidor { display: flex; align-items: center; gap: 22px; margin-top: 18px; flex-wrap: wrap; }
+        .medidor svg { width: 140px; height: 140px; flex-shrink: 0; }
+        .medidor .arco { transition: stroke-dashoffset 1.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+        .medidor .texto { flex: 1; min-width: 180px; }
+        .medidor h4 { margin: 0 0 6px; font-family: Cinzel, Georgia, serif; color: var(--oro); font-size: 20px; }
+        .medidor p { margin: 0; color: var(--suave); }
+
+        footer { text-align: center; color: var(--suave); font-size: 12px; padding-top: 34px; letter-spacing: 1px; }
+
+        .aviso-copiado {
+            position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 20px); opacity: 0;
+            background: #f3d58f; color: #241808; font-weight: 600; padding: 10px 18px; border-radius: 30px;
+            transition: opacity 0.3s, transform 0.3s; z-index: 5; pointer-events: none;
+        }
+        .aviso-copiado.visible { opacity: 1; transform: translate(-50%, 0); }
+
+        @media (max-width: 960px) {
+            .principal, .inferior { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            .resultado { grid-template-columns: 1fr; }
+            .escenario { max-width: 230px; margin: 0 auto; width: 100%; }
+            .perfil { grid-template-columns: 1fr; }
+            .info h3 { font-size: 34px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="cielo"></canvas>
+
+    <div class="pagina">
+
+        <header>
+            <span class="sello">✦ VERSIÓN IA ✦</span>
+            <h1>ORÁCULO ESTELAR</h1>
+            <p>Descubre tu signo, explora la rueda del zodiaco y pon a prueba tu afinidad</p>
+        </header>
+
+        <div class="principal">
+
+            <!-- ===================== COLUMNA DE CONSULTAS ===================== -->
+            <div class="columna">
+
+                <!-- TRAMO 0-5: caja de texto + botón -->
+                <section class="panel">
+                    <h2>Por nombre</h2>
+                    <label for="nombreSigno">Escribe tu signo</label>
+                    <input type="text" id="nombreSigno" list="listaSignos" placeholder="Escorpio, LEO, géminis..." autocomplete="off">
+                    <datalist id="listaSignos"></datalist>
+                    <button class="btn btn-oro" onclick="consultarPorNombre()">✦ Revelar carta</button>
+                    <button class="btn btn-linea btn-ancho" onclick="signoAleatorio()">🎲 Signo aleatorio</button>
+                </section>
+
+                <!-- TRAMO 0-2: día + mes -->
+                <section class="panel">
+                    <h2>Por fecha</h2>
+                    <div class="fila">
+                        <div>
+                            <label for="diaNacimiento">Día</label>
+                            <input type="text" id="diaNacimiento" placeholder="14" inputmode="numeric">
+                        </div>
+                        <div>
+                            <label for="mesNacimiento">Mes</label>
+                            <input type="text" id="mesNacimiento" placeholder="2 o febrero">
+                        </div>
+                    </div>
+                    <button class="btn btn-oro" onclick="consultarPorFecha()">✦ Calcular signo</button>
+                </section>
+
+                <!-- EXTRA: historial -->
+                <section class="panel">
+                    <h2>Historial</h2>
+                    <div id="historial" class="chips">
+                        <p class="vacio">Aún no has consultado ningún signo.</p>
+                    </div>
+                </section>
+            </div>
+
+            <!-- ===================== RESULTADO ===================== -->
+            <section class="panel" id="panelResultado">
+                <h2>Tu carta</h2>
+                <div class="resultado">
+                    <div class="escenario">
+                        <div class="carta3d" id="carta3d">
+                            <div class="cara reverso">
+                                <span class="ojo">✦</span>
+                                <span>ORÁCULO</span>
+                            </div>
+                            <!-- La imagen del signo se escribe aquí con innerHTML -->
+                            <div class="cara anverso" id="anverso"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <!-- Nombre, descripción y perfil del signo (innerHTML) -->
+                        <div class="info" id="info">
+                            <div class="bienvenida">
+                                <h3>La carta está boca abajo…</h3>
+                                <p>Escribe un signo, introduce tu fecha de nacimiento o haz clic en la rueda del zodiaco para darle la vuelta.</p>
+                            </div>
+                        </div>
+
+                        <!-- TRAMO 0-3: estos botones NO se ven hasta que hay un signo válido -->
+                        <div class="acciones" id="acciones" hidden>
+                            <button class="btn btn-linea" onclick="verCompatibilidades()">♥ Ver compatibilidades</button>
+                            <button class="btn btn-linea" onclick="verElemento()">◈ Elemento</button>
+                            <button class="btn btn-linea" onclick="verCuriosidad()">✧ Curiosidad</button>
+                            <button class="btn btn-linea" onclick="copiarCarta()">⧉ Copiar carta</button>
+                        </div>
+
+                        <!-- Información extra (compatibilidades, elemento, curiosidad) -->
+                        <div id="masInfo"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="inferior">
+            <!-- ===================== EXTRA: RUEDA DEL ZODIACO ===================== -->
+            <section class="panel">
+                <h2>Rueda del zodiaco</h2>
+                <svg id="rueda" viewBox="-10 -10 420 420" role="img" aria-label="Rueda del zodiaco interactiva"></svg>
+                <p class="ayuda">Haz clic en cualquier signo para revelar su carta. Colores: fuego, tierra, aire y agua.</p>
+            </section>
+
+            <!-- ===================== EXTRA: TEST DE AFINIDAD ===================== -->
+            <section class="panel">
+                <h2>Test de afinidad</h2>
+                <div class="fila" style="grid-template-columns: 1fr 1fr;">
+                    <div>
+                        <label for="signoA">Tu signo</label>
+                        <select id="signoA"></select>
+                    </div>
+                    <div>
+                        <label for="signoB">Su signo</label>
+                        <select id="signoB"></select>
+                    </div>
+                </div>
+                <button class="btn btn-oro" onclick="calcularAfinidad()">♥ Calcular afinidad</button>
+                <div id="resultadoAfinidad"></div>
+            </section>
+        </div>
+
+        <footer>ORÁCULO ESTELAR · Versión IA · código e imágenes generados con IA</footer>
+    </div>
+
+    <div class="aviso-copiado" id="avisoCopiado">Carta copiada al portapapeles</div>
+
+
+    <script>
+        // =====================================================================
+        // DATOS
+        // =====================================================================
+
+        // Orden de los signos en la rueda (empezando por Aries)
+        const ORDEN = ["aries", "tauro", "geminis", "cancer", "leo", "virgo",
+                       "libra", "escorpio", "sagitario", "capricornio", "acuario", "piscis"];
+
+        // Signo que hay ahora mismo en pantalla (null si no hay ninguno)
+        let claveActual = null;
+        let historial = [];
+
+
+        // ---------------------------------------------------------------------
+        // obtenerSigno(clave)  ->  SWITCH principal del ejercicio
+        // Devuelve un objeto con todos los datos del signo, o null si no existe.
+        // Las compatibilidades van dentro del mismo switch (el enunciado lo permite).
+        // ---------------------------------------------------------------------
+        function obtenerSigno(clave) {
+            switch (clave) {
+                case "aries":
+                    return { nombre: "Aries", simbolo: "♈", fechas: "21 de marzo – 19 de abril", elemento: "fuego", modalidad: "Cardinal", planeta: "Marte", lema: "«Yo soy»",
+                        descripcion: "Pionero, valiente e impulsivo. Aries vive con el acelerador pisado: le encantan los retos, toma la iniciativa sin pensarlo dos veces y contagia su energía, aunque la paciencia no es su punto fuerte.",
+                        perfil: [95, 40, 55, 75], compatibles: ["leo", "sagitario"],
+                        curiosidad: "Abre la rueda del zodiaco: el año astrológico comienza con él, en el equinoccio de primavera." };
+                case "tauro":
+                    return { nombre: "Tauro", simbolo: "♉", fechas: "20 de abril – 20 de mayo", elemento: "tierra", modalidad: "Fijo", planeta: "Venus", lema: "«Yo tengo»",
+                        descripcion: "Tranquilo, constante y leal. Tauro disfruta de los placeres sencillos —buena comida, música, naturaleza— y cuando se propone algo, no hay quien lo mueva.",
+                        perfil: [60, 50, 70, 55], compatibles: ["virgo", "capricornio"],
+                        curiosidad: "En su constelación brillan las Pléyades, uno de los cúmulos de estrellas más fáciles de ver a simple vista." };
+                case "geminis":
+                    return { nombre: "Géminis", simbolo: "♊", fechas: "21 de mayo – 20 de junio", elemento: "aire", modalidad: "Mutable", planeta: "Mercurio", lema: "«Yo pienso»",
+                        descripcion: "Curioso, hablador y de mente rapidísima. Géminis se aburre con la rutina, aprende un poco de todo y siempre tiene una conversación interesante preparada.",
+                        perfil: [60, 55, 85, 95], compatibles: ["libra", "acuario"],
+                        curiosidad: "Sus dos estrellas más brillantes se llaman Cástor y Pólux, como los gemelos de la mitología griega." };
+                case "cancer":
+                    return { nombre: "Cáncer", simbolo: "♋", fechas: "21 de junio – 22 de julio", elemento: "agua", modalidad: "Cardinal", planeta: "Luna", lema: "«Yo siento»",
+                        descripcion: "Sensible, protector y profundamente familiar. Cáncer cuida de los suyos como nadie, recuerda cada detalle y necesita sentirse en casa para estar en paz.",
+                        perfil: [70, 95, 45, 60], compatibles: ["escorpio", "piscis"],
+                        curiosidad: "Es la constelación más tenue de todo el zodiaco: sin un cielo muy oscuro cuesta encontrarla." };
+                case "leo":
+                    return { nombre: "Leo", simbolo: "♌", fechas: "23 de julio – 22 de agosto", elemento: "fuego", modalidad: "Fijo", planeta: "Sol", lema: "«Yo quiero»",
+                        descripcion: "Carismático, generoso y con alma de protagonista. Leo brilla en cualquier grupo, defiende a los suyos con orgullo y disfruta cuando se reconoce su esfuerzo.",
+                        perfil: [90, 50, 55, 95], compatibles: ["aries", "sagitario"],
+                        curiosidad: "Es el único signo regido por el Sol, la estrella que da vida a nuestro sistema." };
+                case "virgo":
+                    return { nombre: "Virgo", simbolo: "♍", fechas: "23 de agosto – 22 de septiembre", elemento: "tierra", modalidad: "Mutable", planeta: "Mercurio", lema: "«Yo analizo»",
+                        descripcion: "Observador, ordenado y perfeccionista. Virgo ve los detalles que nadie ve, le gusta ser útil y siempre encuentra la forma de hacer las cosas un poco mejor.",
+                        perfil: [45, 60, 95, 50], compatibles: ["tauro", "capricornio"],
+                        curiosidad: "Virgo es la constelación más grande del zodiaco y la segunda más grande de todo el cielo." };
+                case "libra":
+                    return { nombre: "Libra", simbolo: "♎", fechas: "23 de septiembre – 22 de octubre", elemento: "aire", modalidad: "Cardinal", planeta: "Venus", lema: "«Yo equilibro»",
+                        descripcion: "Diplomático, elegante y amante de la armonía. Libra busca siempre lo justo y lo bello, aunque eso le haga dudar mucho antes de tomar una decisión.",
+                        perfil: [60, 65, 70, 95], compatibles: ["geminis", "acuario"],
+                        curiosidad: "Es el único signo representado por un objeto —una balanza— y no por un ser vivo." };
+                case "escorpio":
+                    return { nombre: "Escorpio", simbolo: "♏", fechas: "23 de octubre – 21 de noviembre", elemento: "agua", modalidad: "Fijo", planeta: "Plutón y Marte", lema: "«Yo deseo»",
+                        descripcion: "Intenso, apasionado y magnético. Escorpio lo siente todo a lo grande, es leal hasta el final y tiene un olfato especial para descubrir lo que otros esconden.",
+                        perfil: [95, 95, 60, 40], compatibles: ["cancer", "piscis"],
+                        curiosidad: "Según el mito, un escorpión venció al cazador Orión; por eso sus constelaciones nunca coinciden en el cielo." };
+                case "sagitario":
+                    return { nombre: "Sagitario", simbolo: "♐", fechas: "22 de noviembre – 21 de diciembre", elemento: "fuego", modalidad: "Mutable", planeta: "Júpiter", lema: "«Yo veo»",
+                        descripcion: "Aventurero, optimista y espontáneo. Sagitario necesita libertad, adora viajar y aprender, y suele decir las cosas tal y como las piensa.",
+                        perfil: [85, 60, 65, 90], compatibles: ["aries", "leo"],
+                        curiosidad: "Mirando hacia Sagitario se encuentra el centro de nuestra galaxia, la Vía Láctea." };
+                case "capricornio":
+                    return { nombre: "Capricornio", simbolo: "♑", fechas: "22 de diciembre – 19 de enero", elemento: "tierra", modalidad: "Cardinal", planeta: "Saturno", lema: "«Yo uso»",
+                        descripcion: "Responsable, disciplinado y ambicioso. Capricornio sube paso a paso hacia sus metas, con paciencia y esfuerzo, y casi nunca se rinde.",
+                        perfil: [55, 50, 90, 45], compatibles: ["tauro", "virgo"],
+                        curiosidad: "Su símbolo es una criatura mitológica: mitad cabra y mitad pez." };
+                case "acuario":
+                    return { nombre: "Acuario", simbolo: "♒", fechas: "20 de enero – 18 de febrero", elemento: "aire", modalidad: "Fijo", planeta: "Urano y Saturno", lema: "«Yo sé»",
+                        descripcion: "Original, independiente y con la mirada puesta en el futuro. Acuario piensa diferente, defiende causas justas y valora su libertad por encima de todo.",
+                        perfil: [55, 75, 90, 70], compatibles: ["geminis", "libra"],
+                        curiosidad: "Aunque es un signo de aire, su símbolo es un aguador que vierte agua." };
+                case "piscis":
+                    return { nombre: "Piscis", simbolo: "♓", fechas: "19 de febrero – 20 de marzo", elemento: "agua", modalidad: "Mutable", planeta: "Neptuno y Júpiter", lema: "«Yo creo»",
+                        descripcion: "Soñador, empático y creativo. Piscis se pone en la piel de los demás con facilidad, tiene una imaginación enorme y una sensibilidad artística especial.",
+                        perfil: [70, 100, 40, 65], compatibles: ["cancer", "escorpio"],
+                        curiosidad: "Cierra la rueda del zodiaco. Sus dos peces unidos por una cuerda representan a Afrodita y Eros." };
+                default:
+                    return null;
+            }
+        }
+
+        // Color de cada elemento (lo usan la carta, la rueda y las etiquetas)
+        function colorElemento(elemento) {
+            switch (elemento) {
+                case "fuego":  return "#ff7a45";
+                case "tierra": return "#8fd16a";
+                case "aire":   return "#6cc6ff";
+                case "agua":   return "#a98bff";
+                default:       return "#e3c27a";
+            }
+        }
+
+        // Pasa a minúsculas, quita espacios y elimina tildes: "  GÉMINIS " -> "geminis"
+        function limpiarTexto(texto) {
+            return texto.toLowerCase().trim().normalize("NFD").replace(/[̀-ͯ]/g, "");
+        }
+
+        // Evita que el texto escrito por el usuario se interprete como HTML
+        function escaparHTML(texto) {
+            return texto.replace(/[&<>"']/g, function (c) {
+                return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+            });
+        }
+
+
+        // =====================================================================
+        // CARTA 3D
+        // =====================================================================
+        let temporizadorCarta = null;
+
+        function girarCarta(htmlImagen, brillo, conError) {
+            const carta = document.getElementById("carta3d");
+            const anverso = document.getElementById("anverso");
+            const yaGirada = carta.classList.contains("girada");
+
+            clearTimeout(temporizadorCarta);
+            carta.classList.remove("temblor");
+
+            function mostrar() {
+                anverso.innerHTML = htmlImagen;
+                anverso.style.setProperty("--brillo", brillo);
+                carta.classList.add("girada");
+                if (conError) {
+                    temporizadorCarta = setTimeout(function () { carta.classList.add("temblor"); }, 850);
+                }
+            }
+
+            if (yaGirada) {
+                // Primero se da la vuelta boca abajo y a mitad de giro se cambia la imagen
+                carta.classList.remove("girada");
+                temporizadorCarta = setTimeout(mostrar, 450);
+            } else {
+                mostrar();
+            }
+        }
+
+        document.getElementById("carta3d").addEventListener("animationend", function () {
+            this.classList.remove("temblor");
+        });
+
+
+        // =====================================================================
+        // MOSTRAR UN SIGNO (o el error)
+        // =====================================================================
+        function revelarSigno(clave, textoUsuario) {
+            const signo = obtenerSigno(clave);
+            const info = document.getElementById("info");
+            const acciones = document.getElementById("acciones");
+
+            document.getElementById("masInfo").innerHTML = "";
+
+            // ----- Signo inexistente: mensaje de error + imagen de error -----
+            if (signo === null) {
+                claveActual = null;
+                acciones.hidden = true;
+                marcarEnRueda(null);
+                document.getElementById("panelResultado").style.setProperty("--acento", "#ff8a8a");
+                girarCarta("<img src='img/error.png' alt='Signo desconocido'>", "rgba(255, 90, 90, 0.45)", true);
+                info.innerHTML =
+                    "<div class='error-texto'>" +
+                        "<h3>Signo desconocido</h3>" +
+                        "<p class='fechas'>«" + escaparHTML(textoUsuario) + "» no aparece en las estrellas.</p>" +
+                        "<p>Prueba con: " + ORDEN.map(function (c) { return obtenerSigno(c).nombre; }).join(", ") + ".</p>" +
+                    "</div>";
+                return;
+            }
+
+            // ----- Signo válido -----
+            claveActual = clave;
+            const color = colorElemento(signo.elemento);
+            document.getElementById("panelResultado").style.setProperty("--acento", color);
+            girarCarta("<img src='img/" + clave + ".png' alt='Carta de " + signo.nombre + "'>", color + "88", false);
+
+            const nombresPerfil = ["Pasión", "Intuición", "Lógica", "Sociabilidad"];
+            let barras = "";
+            for (let i = 0; i < 4; i++) {
+                barras +=
+                    "<div class='barra'>" +
+                        "<small><span>" + nombresPerfil[i] + "</span><span>" + signo.perfil[i] + "%</span></small>" +
+                        "<div><i data-valor='" + signo.perfil[i] + "'></i></div>" +
+                    "</div>";
+            }
+
+            info.innerHTML =
+                "<h3>" + signo.simbolo + "︎ " + signo.nombre + "</h3>" +
+                "<p class='fechas'>" + signo.fechas + "</p>" +
+                "<p class='lema'>" + signo.lema + "</p>" +
+                "<div class='etiquetas'>" +
+                    "<span>Elemento: " + signo.elemento + "</span>" +
+                    "<span>Modalidad: " + signo.modalidad + "</span>" +
+                    "<span>Regente: " + signo.planeta + "</span>" +
+                "</div>" +
+                "<p>" + signo.descripcion + "</p>" +
+                "<div class='perfil'>" + barras + "</div>";
+
+            // Las barras empiezan en 0 y crecen hasta su valor (animación CSS)
+            setTimeout(function () {
+                document.querySelectorAll(".barra i").forEach(function (b) {
+                    b.style.width = b.dataset.valor + "%";
+                });
+            }, 80);
+
+            acciones.hidden = false;
+            marcarEnRueda(clave);
+            añadirAlHistorial(clave);
+        }
+
+
+        // =====================================================================
+        // TRAMO 0-5: consulta por nombre
+        // =====================================================================
+        function consultarPorNombre() {
+            const texto = document.getElementById("nombreSigno").value;
+            if (texto.trim() === "") {
+                revelarSigno("", "(vacío)");
+                return;
+            }
+            revelarSigno(limpiarTexto(texto), texto.trim());
+        }
+
+        function signoAleatorio() {
+            let clave;
+            do {
+                clave = ORDEN[Math.floor(Math.random() * ORDEN.length)];
+            } while (clave === claveActual);
+            document.getElementById("nombreSigno").value = obtenerSigno(clave).nombre;
+            revelarSigno(clave, clave);
+        }
+
+
+        // =====================================================================
+        // TRAMO 0-3: compatibilidades (solo con un signo en pantalla)
+        // =====================================================================
+        function verCompatibilidades() {
+            if (claveActual === null) return;
+            const signo = obtenerSigno(claveActual);
+            const a = obtenerSigno(signo.compatibles[0]);
+            const b = obtenerSigno(signo.compatibles[1]);
+
+            document.getElementById("masInfo").innerHTML =
+                "<div class='extra'>" +
+                    "<h4>♥ Compatibilidades de " + signo.nombre + "</h4>" +
+                    "<p>Los dos signos con los que mejor conecta son:</p>" +
+                    "<div class='parejas'>" +
+                        "<button class='btn btn-linea' onclick=\"revelarSigno('" + signo.compatibles[0] + "', '')\">" + a.simbolo + "︎ " + a.nombre + "</button>" +
+                        "<button class='btn btn-linea' onclick=\"revelarSigno('" + signo.compatibles[1] + "', '')\">" + b.simbolo + "︎ " + b.nombre + "</button>" +
+                    "</div>" +
+                "</div>";
+        }
+
+
+        // =====================================================================
+        // EXTRA: elemento y curiosidad
+        // =====================================================================
+        function verElemento() {
+            if (claveActual === null) return;
+            const elemento = obtenerSigno(claveActual).elemento;
+            let titulo = "";
+            let texto = "";
+
+            switch (elemento) {
+                case "fuego":
+                    titulo = "🔥 Fuego · Aries, Leo y Sagitario";
+                    texto = "Pasión, energía y valentía. Los signos de fuego actúan primero y piensan después, y contagian entusiasmo allá donde van.";
+                    break;
+                case "tierra":
+                    titulo = "🌱 Tierra · Tauro, Virgo y Capricornio";
+                    texto = "Estabilidad, constancia y sentido práctico. Los signos de tierra construyen cosas sólidas y son de total confianza.";
+                    break;
+                case "aire":
+                    titulo = "💨 Aire · Géminis, Libra y Acuario";
+                    texto = "Ideas, comunicación y vida social. Los signos de aire viven de las conversaciones, la curiosidad y las relaciones.";
+                    break;
+                case "agua":
+                    titulo = "💧 Agua · Cáncer, Escorpio y Piscis";
+                    texto = "Emoción, intuición y sensibilidad. Los signos de agua perciben lo que sienten los demás y se guían por el corazón.";
+                    break;
+            }
+
+            document.getElementById("masInfo").innerHTML =
+                "<div class='extra'><h4>" + titulo + "</h4><p>" + texto + "</p></div>";
+        }
+
+        function verCuriosidad() {
+            if (claveActual === null) return;
+            document.getElementById("masInfo").innerHTML =
+                "<div class='extra'><h4>✧ ¿Sabías que…?</h4><p>" + obtenerSigno(claveActual).curiosidad + "</p></div>";
+        }
+
+        function copiarCarta() {
+            if (claveActual === null) return;
+            const s = obtenerSigno(claveActual);
+            const texto = "Mi signo es " + s.nombre + " " + s.simbolo + " (" + s.fechas + "). " +
+                          "Elemento " + s.elemento + ", regido por " + s.planeta + ". " + s.descripcion;
+            const aviso = document.getElementById("avisoCopiado");
+
+            function avisar(mensaje) {
+                aviso.textContent = mensaje;
+                aviso.classList.add("visible");
+                setTimeout(function () { aviso.classList.remove("visible"); }, 1800);
+            }
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(texto)
+                    .then(function () { avisar("Carta copiada al portapapeles"); })
+                    .catch(function () { avisar("No se ha podido copiar"); });
+            } else {
+                avisar("Tu navegador no permite copiar");
+            }
+        }
+
+
+        // =====================================================================
+        // TRAMO 0-2: calcular el signo por fecha (sin objetos Date)
+        // =====================================================================
+
+        // Acepta el mes en número ("3") o en texto ("marzo", "MAR"). Devuelve 1-12 o 0.
+        function mesANumero(texto) {
+            const limpio = limpiarTexto(texto);
+            const numero = Number(limpio);
+            if (limpio !== "" && Number.isInteger(numero)) {
+                return (numero >= 1 && numero <= 12) ? numero : 0;
+            }
+            switch (limpio) {
+                case "enero":      case "ene": return 1;
+                case "febrero":    case "feb": return 2;
+                case "marzo":      case "mar": return 3;
+                case "abril":      case "abr": return 4;
+                case "mayo":       case "may": return 5;
+                case "junio":      case "jun": return 6;
+                case "julio":      case "jul": return 7;
+                case "agosto":     case "ago": return 8;
+                case "septiembre": case "setiembre": case "sep": case "sept": return 9;
+                case "octubre":    case "oct": return 10;
+                case "noviembre":  case "nov": return 11;
+                case "diciembre":  case "dic": return 12;
+                default: return 0;
+            }
+        }
+
+        function consultarPorFecha() {
+            const textoDia = document.getElementById("diaNacimiento").value.trim();
+            const textoMes = document.getElementById("mesNacimiento").value;
+            const dia = Number(textoDia);
+            const mes = mesANumero(textoMes);
+
+            // Días máximos de cada mes (febrero con 29 por los años bisiestos)
+            let maxDias = 31;
+            if (mes === 2) {
+                maxDias = 29;
+            } else if (mes === 4 || mes === 6 || mes === 9 || mes === 11) {
+                maxDias = 30;
+            }
+
+            if (textoDia === "" || !Number.isInteger(dia) || mes === 0 || dia < 1 || dia > maxDias) {
+                revelarSigno("", textoDia + " / " + textoMes.trim());
+                document.getElementById("info").innerHTML =
+                    "<div class='error-texto'>" +
+                        "<h3>Fecha imposible</h3>" +
+                        "<p class='fechas'>Revisa el día y el mes.</p>" +
+                        "<p>El día tiene que existir en ese mes (no hay 31 de abril ni 30 de febrero) y el mes puede ir en número (1-12) o en texto (marzo, mar).</p>" +
+                    "</div>";
+                return;
+            }
+
+            let clave = "";
+            if ((mes === 3 && dia >= 21) || (mes === 4 && dia <= 19)) {
+                clave = "aries";
+            } else if ((mes === 4 && dia >= 20) || (mes === 5 && dia <= 20)) {
+                clave = "tauro";
+            } else if ((mes === 5 && dia >= 21) || (mes === 6 && dia <= 20)) {
+                clave = "geminis";
+            } else if ((mes === 6 && dia >= 21) || (mes === 7 && dia <= 22)) {
+                clave = "cancer";
+            } else if ((mes === 7 && dia >= 23) || (mes === 8 && dia <= 22)) {
+                clave = "leo";
+            } else if ((mes === 8 && dia >= 23) || (mes === 9 && dia <= 22)) {
+                clave = "virgo";
+            } else if ((mes === 9 && dia >= 23) || (mes === 10 && dia <= 22)) {
+                clave = "libra";
+            } else if ((mes === 10 && dia >= 23) || (mes === 11 && dia <= 21)) {
+                clave = "escorpio";
+            } else if ((mes === 11 && dia >= 22) || (mes === 12 && dia <= 21)) {
+                clave = "sagitario";
+            } else if ((mes === 12 && dia >= 22) || (mes === 1 && dia <= 19)) {
+                clave = "capricornio";
+            } else if ((mes === 1 && dia >= 20) || (mes === 2 && dia <= 18)) {
+                clave = "acuario";
+            } else {
+                clave = "piscis";
+            }
+
+            revelarSigno(clave, clave);
+        }
+
+
+        // =====================================================================
+        // EXTRA: historial de consultas
+        // =====================================================================
+        function añadirAlHistorial(clave) {
+            historial = historial.filter(function (c) { return c !== clave; });
+            historial.unshift(clave);
+            if (historial.length > 6) historial.pop();
+
+            const caja = document.getElementById("historial");
+            caja.innerHTML = "";
+            historial.forEach(function (c) {
+                const s = obtenerSigno(c);
+                const chip = document.createElement("button");
+                chip.className = "chip";
+                chip.textContent = s.simbolo + "︎ " + s.nombre;
+                chip.style.borderColor = colorElemento(s.elemento) + "77";
+                chip.onclick = function () { revelarSigno(c, c); };
+                caja.appendChild(chip);
+            });
+        }
+
+
+        // =====================================================================
+        // EXTRA: rueda del zodiaco (SVG generado con JavaScript)
+        // =====================================================================
+        function puntoEnCirculo(cx, cy, r, grados) {
+            const rad = (grados - 90) * Math.PI / 180;
+            return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)];
+        }
+
+        function dibujarRueda() {
+            const svg = document.getElementById("rueda");
+            const NS = "http://www.w3.org/2000/svg";
+            const cx = 200, cy = 200, rExt = 196, rInt = 114;
+            let html = "";
+
+            ORDEN.forEach(function (clave, i) {
+                const s = obtenerSigno(clave);
+                const color = colorElemento(s.elemento);
+                const ini = i * 30 - 15, fin = i * 30 + 15;
+                const p1 = puntoEnCirculo(cx, cy, rExt, ini), p2 = puntoEnCirculo(cx, cy, rExt, fin);
+                const p3 = puntoEnCirculo(cx, cy, rInt, fin), p4 = puntoEnCirculo(cx, cy, rInt, ini);
+                const g = puntoEnCirculo(cx, cy, 168, i * 30);
+                const n = puntoEnCirculo(cx, cy, 131, i * 30);
+                // El nombre se gira para seguir la curva; en la mitad de abajo se le da
+                // media vuelta más para que no quede cabeza abajo
+                let giro = i * 30;
+                if (giro > 90 && giro < 270) giro += 180;
+
+                html +=
+                    "<g class='sector' data-clave='" + clave + "'>" +
+                        "<title>" + s.nombre + " · " + s.fechas + "</title>" +
+                        "<path d='M" + p1 + " A" + rExt + " " + rExt + " 0 0 1 " + p2 +
+                            " L" + p3 + " A" + rInt + " " + rInt + " 0 0 0 " + p4 + " Z' " +
+                            "fill='" + color + "' fill-opacity='0.12' stroke='rgba(227,194,122,0.35)' stroke-width='1'/>" +
+                        "<text x='" + g[0] + "' y='" + g[1] + "' fill='" + color + "' font-size='30' text-anchor='middle' dominant-baseline='central'>" + s.simbolo + "︎</text>" +
+                        "<text x='" + n[0] + "' y='" + n[1] + "' transform='rotate(" + giro + " " + n[0] + " " + n[1] + ")' fill='#ece9f7' font-size='8.5' letter-spacing='1' text-anchor='middle' dominant-baseline='central' font-family='Inter, sans-serif'>" + s.nombre.toUpperCase() + "</text>" +
+                    "</g>";
+            });
+
+            html +=
+                "<circle cx='200' cy='200' r='" + (rInt - 6) + "' fill='rgba(5,6,20,0.75)' stroke='#e3c27a' stroke-width='1.5'/>" +
+                "<circle cx='200' cy='200' r='" + (rExt + 4) + "' fill='none' stroke='#e3c27a' stroke-opacity='0.5' stroke-width='1'/>" +
+                "<text id='centroSimbolo' x='200' y='188' fill='#e3c27a' font-size='54' text-anchor='middle' dominant-baseline='central'>✦</text>" +
+                "<text id='centroNombre' x='200' y='240' fill='#a7a3c4' font-size='12' letter-spacing='3' text-anchor='middle' font-family='Cinzel, serif'>ELIGE UN SIGNO</text>";
+
+            svg.innerHTML = html;
+
+            svg.querySelectorAll(".sector").forEach(function (sector) {
+                sector.addEventListener("click", function () {
+                    revelarSigno(sector.dataset.clave, sector.dataset.clave);
+                    document.getElementById("panelResultado").scrollIntoView({ behavior: "smooth", block: "start" });
+                });
+            });
+        }
+
+        function marcarEnRueda(clave) {
+            document.querySelectorAll(".sector").forEach(function (sector) {
+                sector.classList.toggle("activo", sector.dataset.clave === clave);
+            });
+            const simbolo = document.getElementById("centroSimbolo");
+            const nombre = document.getElementById("centroNombre");
+            if (!simbolo) return;
+            if (clave === null) {
+                simbolo.textContent = "✦";
+                simbolo.setAttribute("fill", "#e3c27a");
+                nombre.textContent = "ELIGE UN SIGNO";
+            } else {
+                const s = obtenerSigno(clave);
+                simbolo.textContent = s.simbolo + "︎";
+                simbolo.setAttribute("fill", colorElemento(s.elemento));
+                nombre.textContent = s.nombre.toUpperCase();
+            }
+        }
+
+
+        // =====================================================================
+        // EXTRA: test de afinidad entre dos signos
+        // =====================================================================
+        function calcularAfinidad() {
+            const claveA = document.getElementById("signoA").value;
+            const claveB = document.getElementById("signoB").value;
+            const a = obtenerSigno(claveA);
+            const b = obtenerSigno(claveB);
+
+            let porcentaje = 0;
+            let explicacion = "";
+
+            if (claveA === claveB) {
+                porcentaje = 80;
+                explicacion = "Dos " + a.nombre + " juntos se entienden sin hablar… aunque también comparten los mismos defectos.";
+            } else if (a.compatibles.indexOf(claveB) !== -1) {
+                porcentaje = 95;
+                explicacion = "Comparten el elemento " + a.elemento + ": misma forma de ver la vida y una conexión casi instantánea.";
+            } else {
+                // Combinamos los dos elementos en orden alfabético para que A-B y B-A den lo mismo
+                const pareja = [a.elemento, b.elemento].sort().join("-");
+                switch (pareja) {
+                    case "aire-fuego":
+                        porcentaje = 82;
+                        explicacion = "El aire aviva el fuego: ideas y pasión que se alimentan mutuamente.";
+                        break;
+                    case "agua-tierra":
+                        porcentaje = 80;
+                        explicacion = "El agua nutre la tierra: una relación estable, tierna y que crece con el tiempo.";
+                        break;
+                    case "fuego-tierra":
+                        porcentaje = 55;
+                        explicacion = "El fuego quiere correr y la tierra ir paso a paso. Con paciencia, se complementan.";
+                        break;
+                    case "agua-aire":
+                        porcentaje = 52;
+                        explicacion = "La cabeza (aire) y el corazón (agua) hablan idiomas distintos, pero pueden aprender el uno del otro.";
+                        break;
+                    case "aire-tierra":
+                        porcentaje = 48;
+                        explicacion = "La tierra pide hechos y el aire vive de ideas. Un reto interesante si ambos ceden.";
+                        break;
+                    case "agua-fuego":
+                        porcentaje = 42;
+                        explicacion = "Agua y fuego: mucha intensidad y alguna que otra tormenta. ¡Los opuestos se atraen!";
+                        break;
+                    default:
+                        porcentaje = 70;
+                        explicacion = "Mismo elemento, mismas energías.";
+                }
+            }
+
+            let titulo = "";
+            if (porcentaje >= 90) {
+                titulo = "Conexión cósmica";
+            } else if (porcentaje >= 75) {
+                titulo = "Gran sintonía";
+            } else if (porcentaje >= 50) {
+                titulo = "Hay que trabajarlo";
+            } else {
+                titulo = "Polos opuestos";
+            }
+
+            const radio = 58;
+            const circunferencia = 2 * Math.PI * radio;
+            const colorA = colorElemento(a.elemento);
+            const colorB = colorElemento(b.elemento);
+
+            document.getElementById("resultadoAfinidad").innerHTML =
+                "<div class='medidor extra' style='--acento:" + colorA + "'>" +
+                    "<svg viewBox='0 0 140 140'>" +
+                        "<defs><linearGradient id='degradado' x1='0' y1='0' x2='1' y2='1'>" +
+                            "<stop offset='0' stop-color='" + colorA + "'/><stop offset='1' stop-color='" + colorB + "'/>" +
+                        "</linearGradient></defs>" +
+                        "<circle cx='70' cy='70' r='" + radio + "' fill='none' stroke='rgba(255,255,255,0.08)' stroke-width='12'/>" +
+                        "<circle class='arco' cx='70' cy='70' r='" + radio + "' fill='none' stroke='url(#degradado)' stroke-width='12' stroke-linecap='round' " +
+                            "stroke-dasharray='" + circunferencia + "' stroke-dashoffset='" + circunferencia + "' transform='rotate(-90 70 70)'/>" +
+                        "<text x='70' y='66' fill='#ece9f7' font-size='28' font-weight='600' text-anchor='middle' dominant-baseline='central' id='numeroAfinidad'>0%</text>" +
+                        "<text x='70' y='94' fill='#a7a3c4' font-size='13' text-anchor='middle'>" + a.simbolo + "︎ + " + b.simbolo + "︎</text>" +
+                    "</svg>" +
+                    "<div class='texto'>" +
+                        "<h4>" + titulo + "</h4>" +
+                        "<p><b>" + a.nombre + "</b> y <b>" + b.nombre + "</b>: " + explicacion + "</p>" +
+                    "</div>" +
+                "</div>";
+
+            // Animación del anillo y del número
+            setTimeout(function () {
+                document.querySelector(".medidor .arco").style.strokeDashoffset = circunferencia * (1 - porcentaje / 100);
+            }, 60);
+            let actual = 0;
+            const contador = setInterval(function () {
+                actual += 2;
+                if (actual >= porcentaje) { actual = porcentaje; clearInterval(contador); }
+                const n = document.getElementById("numeroAfinidad");
+                if (n) n.textContent = actual + "%";
+            }, 22);
+        }
+
+
+        // =====================================================================
+        // EXTRA: cielo estrellado animado (canvas)
+        // =====================================================================
+        function iniciarCielo() {
+            const canvas = document.getElementById("cielo");
+            const ctx = canvas.getContext ? canvas.getContext("2d") : null;
+            if (!ctx) return;
+            const quieto = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            let estrellas = [];
+            let fugaz = null;
+
+            function ajustar() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                estrellas = [];
+                const cantidad = Math.floor(canvas.width * canvas.height / 5200);
+                for (let i = 0; i < cantidad; i++) {
+                    estrellas.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        r: Math.random() * 1.4 + 0.2,
+                        fase: Math.random() * Math.PI * 2,
+                        vel: Math.random() * 0.02 + 0.005
+                    });
+                }
+            }
+
+            function dibujar() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                estrellas.forEach(function (e) {
+                    e.fase += e.vel;
+                    ctx.globalAlpha = 0.35 + Math.abs(Math.sin(e.fase)) * 0.65;
+                    ctx.fillStyle = "#ffffff";
+                    ctx.beginPath();
+                    ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                if (!fugaz && Math.random() < 0.004) {
+                    fugaz = { x: Math.random() * canvas.width * 0.7, y: Math.random() * canvas.height * 0.4, vida: 1 };
+                }
+                if (fugaz) {
+                    const grad = ctx.createLinearGradient(fugaz.x, fugaz.y, fugaz.x - 120, fugaz.y - 50);
+                    grad.addColorStop(0, "rgba(255,246,216," + fugaz.vida + ")");
+                    grad.addColorStop(1, "rgba(255,246,216,0)");
+                    ctx.globalAlpha = 1;
+                    ctx.strokeStyle = grad;
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.moveTo(fugaz.x, fugaz.y);
+                    ctx.lineTo(fugaz.x - 120, fugaz.y - 50);
+                    ctx.stroke();
+                    fugaz.x += 9;
+                    fugaz.y += 3.75;
+                    fugaz.vida -= 0.02;
+                    if (fugaz.vida <= 0) fugaz = null;
+                }
+                ctx.globalAlpha = 1;
+                if (!quieto) requestAnimationFrame(dibujar);
+            }
+
+            ajustar();
+            dibujar();
+            window.addEventListener("resize", function () { ajustar(); if (quieto) dibujar(); });
+        }
+
+
+        // =====================================================================
+        // INICIO
+        // =====================================================================
+        function rellenarListas() {
+            const datalist = document.getElementById("listaSignos");
+            const selA = document.getElementById("signoA");
+            const selB = document.getElementById("signoB");
+            ORDEN.forEach(function (clave) {
+                const s = obtenerSigno(clave);
+                datalist.innerHTML += "<option value='" + s.nombre + "'>";
+                selA.innerHTML += "<option value='" + clave + "'>" + s.simbolo + "︎ " + s.nombre + "</option>";
+                selB.innerHTML += "<option value='" + clave + "'>" + s.simbolo + "︎ " + s.nombre + "</option>";
+            });
+            selB.value = "libra";
+        }
+
+        function enterHace(id, funcion) {
+            document.getElementById(id).addEventListener("keydown", function (e) {
+                if (e.key === "Enter") funcion();
+            });
+        }
+
+        rellenarListas();
+        dibujarRueda();
+        iniciarCielo();
+        enterHace("nombreSigno", consultarPorNombre);
+        enterHace("diaNacimiento", consultarPorFecha);
+        enterHace("mesNacimiento", consultarPorFecha);
+    </script>
+
+</body>
+</html>

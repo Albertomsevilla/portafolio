@@ -1,0 +1,1641 @@
+/* ===== Base ===== */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;              /* nunca hay scroll */
+}
+
+body {
+  font-family: "Baloo 2", "Comic Sans MS", sans-serif;
+  color: #4a3b2f;
+  background: radial-gradient(circle at 50% 20%, #fff8e1 0%, #ffe0b2 55%, #ffcc80 100%);
+  user-select: none;
+}
+
+button { font-family: inherit; cursor: pointer; }
+
+.pantalla {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2vh 2vw;
+}
+.pantalla[hidden] { display: none; }
+
+.titulo {
+  margin: 0;
+  font-size: clamp(32px, 7vh, 72px);
+  font-weight: 800;
+  color: #e65100;
+  text-shadow: 0 4px 0 #ffb74d, 0 8px 14px rgba(0, 0, 0, .15);
+}
+
+.subtitulo {
+  margin: 0 0 3vh;
+  font-size: clamp(20px, 4vh, 40px);
+  font-weight: 700;
+}
+
+/* ===== Portada ===== */
+.pantalla-portada { position: relative; overflow: hidden; padding: 0; justify-content: flex-start; }
+.portada-fondo {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: saturate(1.1) brightness(.85) blur(2px);
+  transform: scale(1.04);
+  animation: portada-fondo 30s ease-in-out infinite alternate;
+}
+@keyframes portada-fondo { to { transform: scale(1.12) translate(-1.5%, 1%); } }
+.portada-titulo {
+  position: relative;
+  margin: 4vh 0 0;
+  font-size: clamp(30px, min(10vh, 5.6vw), 120px);
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  color: #ffd54f;
+  text-align: center;
+  -webkit-text-stroke: clamp(2px, .6vh, 6px) #5d4037;
+  paint-order: stroke fill;
+  text-shadow: 0 .8vh 0 #8d6e63, 0 1.6vh 2.5vh rgba(0, 0, 0, .45);
+  animation: portada-titulo 2.4s ease-in-out infinite alternate;
+}
+.portada-titulo span { color: #fff3e0; font-size: .7em; }
+@keyframes portada-titulo { to { transform: translateY(-1vh) rotate(-1deg); } }
+.portada-centro {
+  position: relative;
+  margin-top: 3vh;
+  height: 58vh;
+  display: flex; align-items: center; justify-content: center;
+}
+.portada-cofre {
+  height: 100%;
+  filter: drop-shadow(0 0 4vh #fff59d) drop-shadow(0 2vh 2vh rgba(0, 0, 0, .4));
+  animation: portada-cofre 3s ease-in-out infinite alternate;
+}
+@keyframes portada-cofre { to { transform: translateY(-1.5vh) scale(1.02); } }
+.boton.portada-jugar {
+  position: absolute;
+  left: 50%; top: 66%;
+  width: clamp(90px, 20vh, 180px); height: clamp(90px, 20vh, 180px);
+  margin: calc(clamp(90px, 20vh, 180px) / -2) 0 0 calc(clamp(90px, 20vh, 180px) / -2);
+  font-size: clamp(44px, 10vh, 90px);
+  padding-left: 1.5vh;
+  border: .8vh solid #fff;
+  box-shadow: 0 1vh 0 rgba(0, 0, 0, .25), 0 0 5vh #b9f6ca;
+  animation: latido 1.2s ease-in-out infinite;
+}
+.portada-elsa, .portada-paquito {
+  position: absolute;
+  bottom: 0;
+  height: 62vh;
+  filter: drop-shadow(0 1.5vh 1.2vh rgba(0, 0, 0, .4));
+}
+.portada-elsa { left: 2vw; animation: portada-entra-izq .9s cubic-bezier(.2, 1.4, .4, 1) both; }
+.portada-paquito { right: 2vw; height: 50vh; animation: portada-entra-der .9s .3s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes portada-entra-izq { from { transform: translateX(-120%) rotate(-15deg); } }
+@keyframes portada-entra-der { from { transform: translateX(120%) rotate(15deg); } }
+
+/* ===== Botones redondos grandes ===== */
+.boton {
+  width: clamp(56px, 10vh, 96px);
+  height: clamp(56px, 10vh, 96px);
+  border: none;
+  border-radius: 50%;
+  font-size: clamp(26px, 5vh, 46px);
+  color: white;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, .2);
+  transition: transform .1s;
+}
+.boton:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0, 0, 0, .2); }
+.boton:hover  { transform: scale(1.07); }
+.boton-si   { background: #43a047; }
+.boton-no   { background: #e53935; }
+.boton-azar { background: #8e24aa; }
+
+/* ===== Pantalla de perfiles ===== */
+.lista-perfiles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3vh;
+  max-width: 92vw;
+}
+
+.tarjeta-perfil {
+  width: clamp(120px, 22vh, 210px);
+  height: clamp(170px, 34vh, 320px);
+  border: 6px solid white;
+  border-radius: 28px;
+  background: #b3e5fc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 1vh;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, .15);
+  transition: transform .15s;
+}
+.tarjeta-perfil:hover { transform: translateY(-6px) rotate(-2deg); }
+.tarjeta-perfil canvas { height: 82%; width: auto; }
+.tarjeta-perfil span {
+  font-size: clamp(16px, 3vh, 28px);
+  font-weight: 800;
+  color: #01579b;
+}
+
+.tarjeta-nueva {
+  background: rgba(255, 255, 255, .5);
+  border-style: dashed;
+  border-color: #ffa726;
+  justify-content: center;
+}
+.tarjeta-nueva .mas { font-size: clamp(60px, 14vh, 130px); color: #fb8c00; line-height: 1; }
+
+/* ===== Creador de avatar ===== */
+.creador {
+  display: flex;
+  align-items: center;
+  gap: 4vw;
+  height: 94vh;
+}
+
+.creador-vista {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5vh;
+}
+
+#avatar-grande {
+  height: 78vh;
+  width: auto;
+  filter: drop-shadow(0 12px 10px rgba(0, 0, 0, .18));
+}
+
+.nombre {
+  width: 100%;
+  max-width: 300px;
+  font-family: inherit;
+  font-size: clamp(18px, 3.5vh, 32px);
+  font-weight: 700;
+  text-align: center;
+  padding: .3vh 1vw;
+  border: 4px solid #ffb74d;
+  border-radius: 18px;
+  color: #4a3b2f;
+}
+
+.creador-panel {
+  width: min(56vw, 760px);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2vh;
+}
+
+.pestanas { display: flex; gap: 1vw; justify-content: center; }
+
+.pestana {
+  flex: 1;
+  height: clamp(50px, 10vh, 90px);
+  font-size: clamp(26px, 5.5vh, 50px);
+  border: none;
+  border-radius: 20px 20px 8px 8px;
+  background: rgba(255, 255, 255, .55);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, .1);
+}
+.pestana.activa { background: white; transform: translateY(-6px); box-shadow: 0 6px 0 #ffb74d; }
+
+.opciones {
+  background: white;
+  border-radius: 26px;
+  padding: 2.5vh;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2vh;
+  justify-content: center;
+  align-content: center;
+  min-height: 46vh;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, .1);
+}
+
+.opcion {
+  width: clamp(80px, 17vh, 150px);
+  border: 5px solid #ffe0b2;
+  border-radius: 22px;
+  background: #e3f2fd;
+  padding: 4px;
+  transition: transform .1s;
+}
+.opcion canvas { width: 100%; height: auto; display: block; }
+.opcion:hover { transform: scale(1.06); }
+.opcion.elegida { border-color: #43a047; box-shadow: 0 0 0 4px #a5d6a7; }
+
+/* «nada»: una raya roja cruzada para que se entienda sin leer */
+.opcion-nada { position: relative; }
+.opcion-nada::after {
+  content: "";
+  position: absolute;
+  inset: 14%;
+  border: 5px solid rgba(229, 57, 53, .6);
+  border-radius: 50%;
+  background: linear-gradient(45deg, transparent 46%, rgba(229, 57, 53, .6) 46%, rgba(229, 57, 53, .6) 54%, transparent 54%);
+}
+
+/* premio del avatar aún sin ganar */
+.opcion-bloqueada { position: relative; cursor: not-allowed; }
+.opcion-bloqueada canvas { filter: grayscale(1) brightness(.75); opacity: .55; }
+.opcion-bloqueada .candado {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .2em;
+  font-size: clamp(22px, 5vh, 44px);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, .4);
+}
+.opcion-bloqueada .candado span { font-size: .8em; }
+.opcion.no { animation: no-img .45s; }
+
+/* ventana del premio nuevo para el avatar */
+.premio-avatar { position: relative; animation: aparece .45s ease-out; }
+.premio-avatar canvas { width: clamp(140px, 34vh, 300px); height: auto; display: block; margin: 0 auto;
+  border-radius: 50%; background: radial-gradient(circle, #fff9c4, #ffe082); box-shadow: 0 0 4vh #fff59d; }
+/* un traje: el muñeco entero, en un óvalo */
+.premio-avatar canvas.entero { width: auto; height: clamp(200px, 50vh, 460px); border-radius: 40%; }
+.premio-avatar-regalo { position: absolute; top: -5vh; left: -3vh; font-size: clamp(40px, 10vh, 90px); transform: rotate(-12deg); }
+.premio-avatar-botones { display: flex; gap: 3vw; justify-content: center; margin-top: 2vh; }
+
+.opcion-color { height: clamp(80px, 17vh, 150px); border-radius: 50%; }
+
+.creador-botones { display: flex; gap: 2vw; justify-content: center; }
+.creador-botones .boton[hidden], .creador-botones[hidden] { display: none; }
+
+/* ===== Mapa ===== */
+.pantalla-mapa { padding: 0; background: #8fd3f4; position: relative; }
+/* los lados que sobran se rellenan con el mismo mapa difuminado */
+.pantalla-mapa::before {
+  content: "";
+  position: absolute;
+  inset: -40px;
+  background: url("../img/mapa.jpg") center / cover;
+  filter: blur(18px) brightness(.85);
+}
+
+/* el mapa ocupa todo lo que puede sin deformarse ni salirse de la pantalla */
+.mapa {
+  position: relative;
+  aspect-ratio: 2720 / 1530;
+  width: min(100vw, calc(100vh * 2720 / 1530));
+}
+.mapa img { width: 100%; height: 100%; display: block; }
+
+/* el hechizo gris del mapa: la misma imagen en gris encima, con un «agujero»
+   de color difuminado por cada zona liberada (la máscara la monta mapa.js) */
+@property --z0 { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
+@property --z1 { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
+@property --z2 { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
+@property --z3 { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
+@property --z4 { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
+@property --pulso-mapa { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
+.mapa img.mapa-hechizo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  filter: grayscale(1) brightness(.9) contrast(.92);
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
+  transition: --z0 2.5s ease-out, --z1 2.5s ease-out, --z2 2.5s ease-out,
+              --z3 2.5s ease-out, --z4 2.5s ease-out, opacity 2.5s ease-out;
+  animation: hechizo-mapa-respira 3.5s ease-in-out infinite alternate;
+}
+/* ----- La vida del mapa (debajo del hechizo: solo se ve donde hay color) ----- */
+.mapa-vida { position: absolute; inset: 0; overflow: hidden; pointer-events: none; container-type: size; }
+.mapa-vida > * { position: absolute; }
+.mapa .mapa-vida img { display: block; }
+.mapa-vida .vida-molino { overflow: visible; }
+.mapa-vida .vida-aspas { animation: vida-gira 8s linear infinite; }
+.vida-molino .pala rect { fill: #f6e8d6; stroke: #3b2a22; stroke-width: 2.6; }
+.vida-molino .pala path { fill: none; stroke: #6b5446; stroke-width: 1.4; }
+/* animalitos: respiran, pastan, mueven la cabeza… y saltan si los tocas */
+.mapa-vida .vida-animal { transform-origin: 50% 92%; pointer-events: auto; cursor: pointer; }
+.vida-animal.vaca  { animation: vida-pasta 5s ease-in-out infinite; }
+.vida-animal.vaca.otra { animation-duration: 6.5s; animation-delay: -2.5s; }
+.vida-animal.cerdo { animation: vida-cerdo 3.2s ease-in-out infinite; }
+.vida-animal.oveja { animation: vida-oveja 4s ease-in-out infinite; }
+@keyframes vida-pasta {
+  0%, 30%, 100% { transform: rotate(0) scaleY(1); }
+  40%, 60% { transform: rotate(4deg) scaleY(.97); }   /* baja la cabeza a comer hierba */
+  45%, 55% { transform: rotate(3deg) scaleY(.98); }
+  75% { transform: rotate(-1.5deg) scaleY(1.02); }
+}
+@keyframes vida-cerdo {
+  0%, 50%, 100% { transform: translateY(0) scale(1, 1); }
+  60% { transform: translateY(0) scale(1.06, .92); }
+  72% { transform: translateY(-18%) scale(.96, 1.06); }  /* saltito */
+  84% { transform: translateY(0) scale(1.05, .94); }
+  92% { transform: translateY(0) scale(1, 1); }
+}
+@keyframes vida-oveja {
+  0%, 100% { transform: rotate(-2.5deg) scale(1, 1); }
+  50% { transform: rotate(2.5deg) scale(1.03, .98); }
+}
+.mapa-vida .vida-animal.salta { animation: vida-salta .8s cubic-bezier(.3, 1.6, .5, 1) 2; }
+@keyframes vida-salta {
+  0% { transform: translateY(0) scale(1.1, .85); }
+  40% { transform: translateY(-45%) scale(.92, 1.1) rotate(-6deg); }
+  75% { transform: translateY(0) scale(1.1, .88); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+.vida-corazon {
+  font-size: 1.6cqw; line-height: 1; margin: -1cqw 0 0 -.8cqw;
+  animation: vida-corazon 1.2s ease-out forwards;
+}
+@keyframes vida-corazon { from { transform: translateY(0) scale(.4); opacity: 1; } to { transform: translateY(-7cqh) scale(1.3); opacity: 0; } }
+.mapa-lluvia { z-index: 1; }
+.mapa-lluvia.parada-lluvia { display: none; }
+@keyframes vida-gira { to { transform: rotate(360deg); } }
+.mapa-vida .vida-fantasma { animation: vida-fantasma 4.5s ease-in-out infinite alternate; }
+@keyframes vida-fantasma {
+  0%   { transform: translate(0, 0) rotate(-3deg); opacity: .95; }
+  50%  { transform: translate(-.6cqw, -1.6cqh) rotate(2deg); opacity: .75; }
+  100% { transform: translate(.4cqw, -3cqh) rotate(-1deg); opacity: .95; }
+}
+/* copos de nieve sobre la Aldea de Papá Noel */
+.vida-copo {
+  width: .45cqw; aspect-ratio: 1; border-radius: 50%;
+  background: #fff; box-shadow: 0 0 .3cqw rgba(255, 255, 255, .9);
+  animation: vida-nieva linear infinite;
+}
+@keyframes vida-nieva {
+  0%   { transform: translate(0, -6cqh); opacity: 0; }
+  10%  { opacity: 1; }
+  50%  { transform: translate(1.2cqw, 20cqh); }
+  90%  { opacity: 1; }
+  100% { transform: translate(-.5cqw, 46cqh); opacity: 0; }
+}
+/* hojas que caen en el bosque de Halloween */
+.vida-hoja { font-size: 1.5cqw; line-height: 1; animation: vida-hoja linear infinite; }
+@keyframes vida-hoja {
+  0%   { transform: translate(0, -4cqh) rotate(0); opacity: 0; }
+  10%  { opacity: 1; }
+  35%  { transform: translate(-2cqw, 10cqh) rotate(120deg); }
+  65%  { transform: translate(1cqw, 22cqh) rotate(220deg); }
+  90%  { opacity: 1; }
+  100% { transform: translate(-1.5cqw, 34cqh) rotate(360deg); opacity: 0; }
+}
+/* humo de las chimeneas */
+.vida-humo {
+  width: 1.3cqw; aspect-ratio: 1; border-radius: 50%;
+  margin: -.65cqw 0 0 -.65cqw;
+  background: radial-gradient(circle, rgba(255, 255, 255, .85), rgba(240, 240, 240, 0) 70%);
+  animation: vida-humo 4s ease-out infinite;
+}
+@keyframes vida-humo {
+  0%   { transform: translate(0, 0) scale(.5); opacity: 0; }
+  15%  { opacity: .9; }
+  100% { transform: translate(1.8cqw, -9cqh) scale(2.6); opacity: 0; }
+}
+/* lucecitas: estrella del árbol, farolas, calabazas */
+.vida-luz {
+  width: 3cqw; aspect-ratio: 1; border-radius: 50%;
+  margin: -1.5cqw 0 0 -1.5cqw;
+  background: radial-gradient(circle, rgba(255, 236, 150, .9), rgba(255, 200, 60, .35) 40%, rgba(255, 180, 0, 0) 70%);
+  mix-blend-mode: screen;
+  animation: vida-luz 2.2s ease-in-out infinite alternate;
+}
+.vida-luz.calabaza { width: 5cqw; margin: -2.5cqw 0 0 -2.5cqw; background: radial-gradient(circle, rgba(255, 170, 40, .8), rgba(255, 120, 0, .3) 45%, rgba(255, 100, 0, 0) 70%); animation-duration: .9s; }
+.vida-luz.estrella { width: 5cqw; margin: -2.5cqw 0 0 -2.5cqw; animation-duration: 1.4s; }
+@keyframes vida-luz { from { opacity: .25; transform: scale(.85); } to { opacity: 1; transform: scale(1.1); } }
+/* destellos en el agua */
+.vida-destello {
+  width: 1.2cqw; aspect-ratio: 1; margin: -.6cqw 0 0 -.6cqw;
+  background: #fff;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  animation: vida-destello 3s ease-in-out infinite;
+}
+@keyframes vida-destello { 0%, 60%, 100% { transform: scale(0) rotate(0); opacity: 0; } 75% { transform: scale(1) rotate(45deg); opacity: 1; } }
+/* mariposas por la granja y el árbol */
+.vida-mariposa { font-size: 1.6cqw; line-height: 1; animation: vida-mariposa ease-in-out infinite; }
+.vida-mariposa span { display: inline-block; animation: vida-aletea .25s ease-in-out infinite alternate; }
+@keyframes vida-aletea { to { transform: scaleX(.35); } }
+@keyframes vida-mariposa {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(4cqw, -3cqh); }
+  50%  { transform: translate(7cqw, 1cqh); }
+  75%  { transform: translate(3cqw, 4cqh); }
+  100% { transform: translate(0, 0); }
+}
+/* pájaros que cruzan el cielo */
+.vida-pajaro { font-size: 1.3cqw; line-height: 1; color: #4e342e; animation: vida-vuela linear infinite; }
+.vida-pajaro span { display: inline-block; animation: vida-aletea-p .35s ease-in-out infinite alternate; }
+@keyframes vida-aletea-p { to { transform: scaleY(-.6); } }
+@keyframes vida-vuela {
+  0%   { transform: translate(-10cqw, 0); }
+  50%  { transform: translate(55cqw, -3cqh); }
+  100% { transform: translate(115cqw, 1cqh); }
+}
+/* gotitas de la nube de Paquito sobre su torre */
+.vida-gota {
+  width: .2cqw; height: 1.6cqh; border-radius: .1cqw;
+  background: rgba(120, 150, 200, .8);
+  animation: vida-gota .9s linear infinite;
+}
+@keyframes vida-gota { from { transform: translateY(0); opacity: .9; } to { transform: translateY(9cqh); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .mapa-vida * { animation: none !important; } .mapa-vida .vida-copo, .mapa-vida .vida-hoja, .mapa-vida .vida-pajaro, .mapa-vida .vida-gota, .mapa-vida .vida-humo { display: none; } }
+
+.mapa img.mapa-hechizo.sin-transicion { transition: none; }
+.mapa img.mapa-hechizo.roto { opacity: 0; }
+@keyframes hechizo-mapa-respira { from { --pulso-mapa: -1.5%; } to { --pulso-mapa: 2%; } }
+
+.parada {
+  position: absolute;
+  width: 9.5%;
+  aspect-ratio: 2 / 1;
+  transform: translate(-50%, -50%);
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+}
+.parada::after {                       /* candado o ✔ encima de la plataforma */
+  content: attr(data-marca);
+  position: absolute;
+  left: 50%;
+  top: -10%;
+  transform: translateX(-50%);
+  font-size: clamp(16px, 3.2vh, 34px);
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .4));
+}
+.parada.superada::after { color: #2e7d32; font-weight: 800; background: white; border-radius: 50%; padding: 0 .35em; }
+.parada.actual { animation: brillo 1.4s ease-in-out infinite; }
+.parada:hover { background: rgba(255, 255, 255, .25); }
+.parada.temblor { animation: temblor .4s; }
+/* nivel 2: la medalla ganada, sin el circulito blanco del ✔ */
+/* la medalla de su mundo encima de la plataforma */
+.mapa .parada img.medalla-parada { position: absolute; inset: auto; left: 50%; bottom: 45%; top: auto; width: auto; height: 260%;
+  max-width: none; transform: translateX(-50%); animation: medalla-flota 2.4s ease-in-out infinite alternate;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .45)); pointer-events: none; }
+@keyframes medalla-flota { to { transform: translateX(-50%) translateY(-8%) rotate(4deg); } }
+.parada.salto { animation: salto-parada .7s; }
+@keyframes salto-parada { 40% { transform: translate(-50%, -80%) scale(1.25); } }
+
+@keyframes brillo {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 235, 59, .9); }
+  50%      { box-shadow: 0 0 22px 10px rgba(255, 235, 59, .9); }
+}
+@keyframes temblor {
+  0%, 100% { transform: translate(-50%, -50%); }
+  25% { transform: translate(-58%, -50%); }
+  75% { transform: translate(-42%, -50%); }
+}
+
+/* el avatar: sus pies sobre el punto (left/top) */
+.avatar-mapa {
+  position: absolute;
+  height: 28%;
+  width: auto;
+  transform: translate(-50%, -92%) scaleX(var(--giro, 1));
+  pointer-events: none;
+  filter: drop-shadow(0 6px 4px rgba(0, 0, 0, .35));
+}
+/* Elsa asomando por la izquierda del mapa (debajo de la barra de arriba) */
+.mapa img.mapa-elsa[hidden] { display: none; }
+.mapa img.mapa-elsa {
+  position: absolute;
+  left: .5%;
+  top: 13%;
+  height: 38%;
+  width: auto;
+  pointer-events: none;
+  z-index: 6;
+  filter: drop-shadow(0 6px 4px rgba(0, 0, 0, .35));
+  animation: elsa-mapa-entra .6s cubic-bezier(.2, 1.4, .4, 1) both;
+}
+.mapa img.mapa-elsa.sale { animation: elsa-mapa-sale .5s ease-in both; }
+@keyframes elsa-mapa-entra { from { transform: translateX(-110%) rotate(-12deg); } }
+@keyframes elsa-mapa-sale { to { transform: translateX(-110%) rotate(-12deg); } }
+
+/* Paquito asomando junto a su torre: sus pies sobre el punto
+   (.mapa img pone todas las imágenes del mapa a tamaño completo: aquí no) */
+.mapa img.mapa-paquito[hidden] { display: none; }
+.mapa img.mapa-paquito {
+  position: absolute;
+  left: 91.5%;
+  top: 47%;
+  height: 30%;
+  width: auto;
+  transform: translate(-50%, -100%);
+  transform-origin: 50% 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 4px rgba(0, 0, 0, .35));
+  animation: paquito-entra .55s cubic-bezier(.2, 1.6, .4, 1) both, paquito-rabia .35s .6s ease-in-out infinite alternate;
+}
+.mapa img.mapa-paquito.susto { animation: paquito-entra .55s cubic-bezier(.2, 1.6, .4, 1) both, paquito-tiembla .12s .6s linear infinite alternate; }
+.mapa img.mapa-paquito.sale { animation: paquito-sale .45s ease-in both; }
+@keyframes paquito-entra { from { transform: translate(-50%, -100%) scale(0) rotate(-20deg); } }
+@keyframes paquito-rabia { to { transform: translate(-50%, -103%) rotate(-4deg) scale(1.03); } }
+@keyframes paquito-tiembla { from { transform: translate(-51%, -100%); } to { transform: translate(-49%, -100%); } }
+@keyframes paquito-sale { to { transform: translate(-50%, -60%) scale(0) rotate(25deg); opacity: 0; } }
+
+.avatar-mapa.andando { animation: saltito .32s ease-in-out infinite alternate; }
+@keyframes saltito {
+  from { transform: translate(-50%, -92%) scaleX(var(--giro, 1)); }
+  to   { transform: translate(-50%, -98%) scaleX(var(--giro, 1)) rotate(3deg); }
+}
+
+.hud {
+  position: absolute;
+  top: 1.5vh;
+  left: 1.5vh;
+  display: flex;
+  align-items: center;
+  gap: 1vh;
+  background: rgba(255, 255, 255, .85);
+  border-radius: 999px;
+  padding: .6vh 1.2vh .6vh .6vh;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, .15);
+}
+#avatar-hud { width: clamp(40px, 8vh, 72px); height: auto; border-radius: 50%; background: #b3e5fc; }
+#nombre-hud { font-size: clamp(16px, 3.4vh, 30px); font-weight: 800; color: #01579b; padding-right: .5vh; }
+.boton-peque { width: clamp(40px, 7vh, 64px); height: clamp(40px, 7vh, 64px); font-size: clamp(18px, 3.4vh, 30px); }
+
+/* ===== Ventanas encima del mapa ===== */
+.capa {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, .45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.capa[hidden] { display: none; }
+.ventana {
+  background: #fffdf5;
+  border: 8px solid #ffb74d;
+  border-radius: 34px;
+  padding: 3vh 4vw;
+  text-align: center;
+  box-shadow: 0 14px 0 rgba(0, 0, 0, .2);
+}
+.ventana h2 { margin: 0 0 1vh; font-size: clamp(24px, 5vh, 48px); color: #e65100; }
+.mundo-icono { font-size: clamp(50px, 13vh, 120px); line-height: 1.1; }
+.aviso { margin: 0 0 2vh; font-size: clamp(16px, 3vh, 28px); }
+
+.boton-modo { background: #1e88e5; }
+
+/* ===== Escena de un mundo (16:9, sin deformar, sin scroll) ===== */
+.pantalla-escena { padding: 0; background: #7cc576; }
+.escena {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: min(100vw, calc(100vh * 16 / 9));
+  container-type: size;          /* las medidas cqh/cqw son relativas a la escena */
+  overflow: hidden;
+}
+.escena-fondo { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* ----- El hechizo gris de Paquito, comiéndose el mundo -----
+   .hechizo es el mismo fondo en gris, encima del de color, con un agujero
+   en el centro (máscara) por donde se ve el color.
+   --claro = tamaño del agujero de color (crece con cada acierto);
+   --pulso = el borde del gris avanza y retrocede despacio («respira»);
+   --gris  = lo fuerte que está el hechizo: los guardianes NO se vuelven grises,
+             resisten con un brillo cálido que se apaga cuando vuelve el color. */
+@property --claro { syntax: "<percentage>"; inherits: true; initial-value: 150%; }
+@property --pulso { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
+.escena { transition: --claro 1.8s ease-out; }
+.escena.sin-transicion { transition: none; }
+.hechizo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: grayscale(1) brightness(.9) contrast(.92);
+  -webkit-mask-image: radial-gradient(ellipse 75% 85% at 50% 55%,
+      transparent calc(var(--claro) + var(--pulso)),
+      rgba(0, 0, 0, .75) calc(var(--claro) + var(--pulso) + 14%),
+      #000 calc(var(--claro) + var(--pulso) + 30%));
+          mask-image: radial-gradient(ellipse 75% 85% at 50% 55%,
+      transparent calc(var(--claro) + var(--pulso)),
+      rgba(0, 0, 0, .75) calc(var(--claro) + var(--pulso) + 14%),
+      #000 calc(var(--claro) + var(--pulso) + 30%));
+  animation: hechizo-respira 3.5s ease-in-out infinite alternate;
+}
+@keyframes hechizo-respira { from { --pulso: -5%; } to { --pulso: 6%; } }
+.susana img { filter: drop-shadow(0 0 1.6cqh rgba(255, 228, 130, calc(var(--gris, 0) * 1.2))); transition: filter 1.4s ease-out; }
+.sin-transicion .susana img,
+.sin-transicion .raton-personaje, .sin-transicion .noel-personaje,
+.sin-transicion .perico { transition: none; }
+/* destello de color al acertar */
+.destello-color {
+  position: absolute;
+  inset: 0;
+  z-index: 140;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 55%, rgba(255, 250, 200, .75), rgba(255, 235, 150, .25) 45%, transparent 70%);
+  animation: destello 1.2s ease-out forwards;
+}
+@keyframes destello { from { opacity: 0; transform: scale(.6); } 25% { opacity: 1; } to { opacity: 0; transform: scale(1.3); } }
+
+/* ----- El avatar del niño dentro de cada mundo ----- */
+.avatar-mundo {
+  position: absolute;
+  height: 30cqh;
+  aspect-ratio: 340 / 640;
+  left: 1.5cqh;
+  bottom: 1cqh;
+  z-index: 160;
+  pointer-events: none;
+  transform-origin: bottom center;
+  filter: drop-shadow(0 .8cqh .6cqh rgba(0, 0, 0, .35));
+}
+#pantalla-raton .avatar-mundo { height: 24cqh; left: calc(94cqh - 6.4cqh); bottom: .5cqh; }
+#pantalla-noel .avatar-mundo { left: auto; right: 2cqh; bottom: 2cqh; }
+#pantalla-halloween .avatar-mundo { height: 28cqh; left: 2cqh; bottom: 4cqh; filter: drop-shadow(0 0 1.5cqh rgba(255, 255, 255, .35)); }
+.avatar-mundo.saluda { animation: avatar-saluda 1s ease-in-out; }
+.avatar-mundo.celebra { animation: avatar-celebra .5s ease-out 3; }
+.avatar-mundo.duda { animation: avatar-duda 1.2s ease-in-out; }
+@keyframes avatar-saluda { from { transform: scale(.3); opacity: 0; } 50% { transform: scale(1.08); opacity: 1; } 70% { transform: rotate(-5deg); } 85% { transform: rotate(5deg); } }
+@keyframes avatar-celebra { 40% { transform: translateY(-18%) scale(1.05, .95); } 60% { transform: translateY(-18%) scale(.97, 1.04); } }
+@keyframes avatar-duda { 30%, 70% { transform: rotate(-7deg); } }
+
+/* ----- Animales ----- */
+.prado { position: absolute; inset: 0; }
+.animal {
+  position: absolute;
+  height: calc(24cqh * var(--tam, 1));
+  aspect-ratio: 1;
+  transform: translate(-50%, -100%);   /* el punto es donde pisa */
+  border: none;
+  background: none;
+  padding: 0;
+  filter: drop-shadow(0 .8cqh .6cqh rgba(0, 0, 0, .3));
+}
+.animal img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; transition: transform .15s; }
+.animal.mira-izquierda img { transform: scaleX(-1); }
+.animal:hover img { transform: scale(1.08); }
+.animal.mira-izquierda:hover img { transform: scaleX(-1) scale(1.08); }
+.animal.salto { animation: salto-animal .7s ease-out 2; }
+.animal.no    { animation: no-animal .45s; }
+@keyframes salto-animal {
+  0%, 100% { transform: translate(-50%, -100%); }
+  40%      { transform: translate(-50%, -135%) rotate(-6deg); }
+}
+@keyframes no-animal {
+  0%, 100% { transform: translate(-50%, -100%); }
+  25% { transform: translate(-58%, -100%) rotate(-5deg); }
+  75% { transform: translate(-42%, -100%) rotate(5deg); }
+}
+
+/* ----- Barra de arriba con la adivinanza ----- */
+.barra-adivinanza {
+  position: absolute;
+  top: 2.5cqh;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 1.5cqw;
+  z-index: 200;
+}
+.adivinanza {
+  background: rgba(255, 253, 245, .95);
+  border: .8cqh solid #ffb74d;
+  border-radius: 4cqh;
+  padding: 1.5cqh 2cqw;
+  display: flex;
+  align-items: center;
+  gap: 1.5cqw;
+  box-shadow: 0 1cqh 0 rgba(0, 0, 0, .15);
+}
+.pista {
+  width: 17cqh;
+  height: 17cqh;
+  background: #e3f2fd;
+  border-radius: 2.5cqh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pista[hidden] { display: none; }
+.pista img { max-width: 85%; max-height: 85%; }
+.pista.salto { animation: salto-pista .5s ease-out 2; }
+@keyframes salto-pista { 50% { transform: translateY(-2cqh) scale(1.12); background: #fff59d; } }
+.pista-signo { font-size: 13cqh; font-weight: 800; color: #e65100; line-height: 1; padding: 0 .5cqw; }
+
+.verso { display: flex; flex-direction: column; font-size: 4.2cqh; font-weight: 700; line-height: 1.15; text-align: center; }
+.verso span { white-space: nowrap; }
+.verso span:last-child { color: #e65100; font-weight: 800; margin-top: .6cqh; }
+.ayudas { display: flex; gap: 1cqw; }
+.ayudas .pista { width: 13cqh; height: 13cqh; }
+/* nivel 2 de la granja: el altavoz con el ruido del animal */
+.pista-sonido { width: auto; min-width: 17cqh; border: none; cursor: pointer; font-size: 10cqh; gap: 1.5cqw;
+  padding: 0 2cqh; font-family: inherit; animation: altavoz 1.6s ease-in-out infinite; }
+.pista-sonido span { font-size: 4.2cqh; font-weight: 800; color: #5d4037; white-space: nowrap; }
+@keyframes altavoz { 50% { transform: scale(1.06); } }
+
+/* ----- Estrellas ----- */
+.estrellas {
+  position: absolute;
+  top: 3cqh;
+  right: 2cqw;
+  z-index: 200;
+  display: flex;
+  gap: .5cqw;
+  font-size: 8cqh;
+  line-height: 1;
+}
+.estrella { color: rgba(255, 255, 255, .7); text-shadow: 0 .4cqh 0 rgba(0, 0, 0, .25); }
+.estrella.llena { color: #ffd54f; text-shadow: 0 0 2cqh #fff59d, 0 .4cqh 0 #f9a825; }
+.estrella { display: inline-block; }
+.estrella.salto { animation: salto-estrella .6s ease-out 2; }
+/* Brilla la silueta de la estrella (color y resplandor del texto), sin fondo */
+@keyframes salto-estrella {
+  50% {
+    transform: translateY(-2cqh) scale(1.12);
+    color: #fff59d;
+    text-shadow: 0 0 3cqh #fff59d, 0 0 1.5cqh #ffeb3b, 0 .4cqh 0 #f9a825;
+  }
+}
+
+/* ----- Premio ----- */
+.escena .capa { z-index: 300; }
+.premio { display: flex; flex-direction: column; align-items: center; gap: 3cqh; }
+.premio img {
+  height: 50cqh;
+  filter: drop-shadow(0 0 4cqh #fff59d) drop-shadow(0 0 2cqh #ffd54f);
+  animation: premio-entra 1.2s cubic-bezier(.2, 1.6, .4, 1) both, premio-flota 2s 1.2s ease-in-out infinite alternate;
+}
+@keyframes premio-entra { from { transform: scale(0) rotate(-200deg); } to { transform: scale(1) rotate(0); } }
+@keyframes premio-flota { to { transform: translateY(-2cqh) rotate(4deg); } }
+
+/* ===== MUNDO 2: El Ratoncito Pérez (parejas) ===== */
+.raton-salir { position: absolute; top: 3cqh; left: 2cqh; z-index: 200; }
+
+.raton-personaje {
+  position: absolute;
+  left: 1.5cqh;
+  bottom: 5cqh;
+  height: 50cqh;
+  z-index: 100;
+  filter: drop-shadow(0 0 1.6cqh rgba(255, 228, 130, calc(var(--gris, 0) * 1.2))) drop-shadow(0 1cqh .5cqh rgba(0, 0, 0, .3));
+  transition: filter 1.4s ease-out;
+}
+.raton-personaje.salto { animation: salto-raton .6s ease-out; }
+@keyframes salto-raton { 40% { transform: translateY(-4cqh) scale(1.05); } }
+
+/* Rejilla de 4 x 3 cartas, a la derecha del Ratoncito */
+.tablero {
+  position: absolute;
+  left: 45cqh;
+  top: 4cqh;
+  display: grid;
+  grid-template-columns: repeat(4, 23cqh);
+  grid-template-rows: repeat(3, 23cqh);
+  gap: 2.2cqh;
+}
+.carta {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  perspective: 80cqh;
+}
+.carta { transition: transform .15s; }
+.carta:hover { transform: scale(1.04); }
+.carta-giro {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform .45s;
+  transform-style: preserve-3d;
+}
+.carta.boca-arriba .carta-giro { transform: rotateY(180deg); }
+.carta-cara {
+  position: absolute;
+  inset: 0;
+  border-radius: 2.5cqh;
+  backface-visibility: hidden;
+  box-shadow: 0 .8cqh 0 rgba(0, 0, 0, .25);
+  overflow: hidden;
+}
+.carta-dorso img { width: 100%; height: 100%; display: block; }
+.carta-frente {
+  transform: rotateY(180deg);
+  background: #fffdf5;
+  border: .7cqh solid #90caf9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.carta-frente img { max-width: 78%; max-height: 78%; }
+.carta-palabra { display: none; font-size: 3.4cqh; font-weight: 800; color: #5d4037; letter-spacing: .1cqh; }
+.con-palabras .carta-frente img { max-height: 62%; }
+.con-palabras .carta-palabra { display: block; margin-top: .6cqh; }
+.carta.pareja { cursor: default; }
+.carta.pareja .carta-frente { border-color: #66bb6a; background: #f1f8e9; animation: brillo-carta 1s ease-out; }
+@keyframes brillo-carta { 40% { box-shadow: 0 0 4cqh #fff59d, 0 0 2cqh #c5e1a5; transform: scale(1.06); } }
+
+/* Columna de la derecha: un hueco por pareja encontrada */
+.huecos {
+  position: absolute;
+  right: 3cqh;
+  top: 10cqh;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6cqh;
+}
+.hueco {
+  width: 12cqh;
+  height: 12cqh;
+  border-radius: 50%;
+  background: rgba(255, 253, 245, .35);
+  border: .5cqh dashed rgba(255, 253, 245, .8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hueco img { max-width: 70%; max-height: 70%; }
+.hueco.lleno { background: #fffdf5; border: .5cqh solid #ffd54f; animation: salto-pista .6s ease-out; }
+/* nivel 2 del Ratoncito: 16 cartas (4 x 4) y 8 huecos en dos columnas */
+.tablero.nivel2 { grid-template-columns: repeat(4, 17cqh); grid-template-rows: repeat(4, 17cqh); gap: 1.5cqh; top: 2cqh; left: 58cqh; }
+.tablero.nivel2 .carta-palabra { font-size: 2.5cqh; }
+.huecos.nivel2 { display: grid; grid-template-columns: repeat(2, 10.5cqh); gap: 1.4cqh; }
+.huecos.nivel2 .hueco { width: 10.5cqh; height: 10.5cqh; }
+
+/* ----- Explicación al entrar en un mundo, con botón ▶ ----- */
+.intro { display: flex; flex-direction: column; align-items: center; gap: 2cqh; padding: 4cqh 5cqw; }
+.intro-dibujo { font-size: 12cqh; line-height: 1.1; }
+.intro-texto { margin: 0; font-size: 4.5cqh; font-weight: 700; max-width: 60cqw; }
+.intro-texto[hidden] { display: none; }
+.boton-play { width: 20cqh; height: 20cqh; border-radius: 50%; font-size: 10cqh; padding-left: 1.5cqh; animation: latido 1.2s ease-in-out infinite; }
+@keyframes latido { 50% { transform: scale(1.08); } }
+.adivinanza:empty { display: none; }   /* antes de empezar no hay adivinanza */
+
+/* ===== MUNDO 3: La Aldea de Papá Noel (formas) ===== */
+.noel-personaje {
+  position: absolute;
+  left: 1cqh;
+  bottom: 4cqh;
+  height: 46cqh;
+  z-index: 100;
+  filter: drop-shadow(0 0 1.6cqh rgba(255, 228, 130, calc(var(--gris, 0) * 1.2))) drop-shadow(0 1cqh .5cqh rgba(0, 0, 0, .3));
+  transition: filter 1.4s ease-out;
+}
+.noel-personaje.salto { animation: salto-raton .6s ease-out; }
+
+/* El Taller de Juguetes: el juguete roto en la mesa (en gris, con los huecos)
+   y las piezas sueltas alrededor. Todo en % del juguete (noel.js). */
+.taller-juguete { position: absolute; z-index: 50; cursor: pointer; }
+.taller-juguete > img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.taller-juguete .fantasma { filter: grayscale(1) brightness(1.15) opacity(.45); }
+.taller-juguete .completo { opacity: 0; filter: drop-shadow(0 1cqh .6cqh rgba(0, 0, 0, .3)); }
+.hueco-taller { position: absolute; }
+.hueco-taller img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* el hueco: la silueta de la pieza, hundida y con borde dorado */
+.hueco-taller .silueta {
+  filter: brightness(0) invert(.3) sepia(1) saturate(2.2) brightness(.55) opacity(.85) drop-shadow(0 0 .2cqh #ffd54f) drop-shadow(0 0 .3cqh #ffd54f);
+}
+.hueco-taller.lleno .silueta { visibility: hidden; }
+.hueco-taller .puesto { animation: encaja .35s ease-out; }
+.hueco-taller.brilla { animation: brilla-hueco .5s ease-in-out 3; }
+/* arreglado: el dibujo entero a color tapa las piezas, con un destello */
+.taller-juguete.arreglado .completo { opacity: 1; transition: opacity .5s; animation: destello-juguete .9s ease-out; }
+.taller-juguete.arreglado .hueco-taller { visibility: hidden; transition: visibility 0s .5s; }
+@keyframes destello-juguete {
+  0% { filter: brightness(2.2) drop-shadow(0 0 4cqh #fff59d); transform: scale(1.1); }
+  100% { filter: brightness(1) drop-shadow(0 1cqh .6cqh rgba(0, 0, 0, .3)); transform: scale(1); }
+}
+/* y cobra vida */
+.taller-juguete.vive-tren { animation: tren-se-va 3s ease-in forwards; }
+@keyframes tren-se-va {
+  0% { translate: 0 0; rotate: 0deg; }
+  12% { translate: 2cqh -1cqh; rotate: -2deg; }
+  24% { translate: 5cqh 0; rotate: 1.5deg; }
+  36% { translate: 10cqh -.5cqh; rotate: -1deg; }
+  100% { translate: 120cqh 0; rotate: 0deg; }
+}
+}
+.taller-juguete.vive-tren::after {               /* humo por la chimenea */
+  content: "💨"; position: absolute; left: 6%; top: -12%; font-size: 9cqh;
+  transform: scaleX(-1); animation: humo .8s ease-out infinite;
+}
+@keyframes humo { from { opacity: 1; translate: 0 0; } to { opacity: 0; translate: -4cqh -6cqh; } }
+.taller-juguete.vive-casita .completo { animation: luces 1s ease-in-out 3; }
+@keyframes luces { 50% { filter: brightness(1.25) drop-shadow(0 0 4cqh #ffeb3b) drop-shadow(0 0 1.5cqh #fff59d); } }
+.taller-juguete.vive-casita::after {             /* la ventana se enciende */
+  content: ""; position: absolute; left: 37.6%; top: 39.7%; width: 24.8%; height: 17.6%;
+  border-radius: 50%; background: radial-gradient(circle, #fffde7 0%, #ffeb3b 55%, rgba(255, 235, 59, 0) 75%);
+  animation: ventana-luz 1s ease-in-out infinite alternate;
+}
+@keyframes ventana-luz { from { opacity: .4; } to { opacity: 1; } }
+.taller-juguete.vive-cohete { animation: despega 3.4s ease-in forwards; }
+@keyframes despega {
+  0% { translate: 0 0; } 8% { translate: -.6cqh 0; } 16% { translate: .6cqh 0; } 24% { translate: -.6cqh 0; }
+  32% { translate: .6cqh 0; } 40% { translate: 0 -2cqh; } 100% { translate: 0 -120cqh; }
+}
+.taller-juguete.vive-cohete::after {             /* el fuego del cohete */
+  content: "🔥"; position: absolute; left: 50%; top: 92%; font-size: 10cqh;
+  transform: translateX(-50%) rotate(180deg); animation: fuego .25s ease-in-out infinite alternate;
+}
+@keyframes fuego { to { scale: 1.25; } }
+.taller-juguete.entra { animation: entra-juguete .6s ease-out; }
+@keyframes entra-juguete { from { translate: 0 -60cqh; opacity: 0; } 70% { translate: 0 2cqh; opacity: 1; } }
+
+/* Las piezas sueltas */
+.taller-piezas { position: absolute; inset: 0; pointer-events: none; z-index: 150; }
+.pieza-taller {
+  position: absolute;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  transition: transform .35s ease-out, rotate .35s;
+}
+.pieza-taller img { width: 100%; height: 100%; display: block; filter: drop-shadow(0 .8cqh .4cqh rgba(0, 0, 0, .35)); }
+.pieza-taller.cogida { transition: rotate .2s; cursor: grabbing; z-index: 10; }
+.pieza-taller.elegida img { animation: latido .8s ease-in-out infinite; filter: drop-shadow(0 0 1.5cqh #fff59d) drop-shadow(0 0 .8cqh #ffeb3b); }
+.pieza-taller.no img { animation: no-img .45s; }
+.pieza-taller.puesta { pointer-events: none; z-index: 10; }
+.pieza-palabra {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  font-size: 2.4cqh;
+  font-weight: 800;
+  color: #fffde7;
+  white-space: nowrap;
+  text-shadow: 0 .3cqh 0 #5d3a0b;
+}
+.con-palabras .pieza-palabra { display: block; }
+.pieza-taller.puesta .pieza-palabra { display: none; }
+
+.intro-formas { display: inline-flex; gap: 1.5cqw; vertical-align: middle; }
+.intro-formas svg { width: 10cqh; height: 10cqh; overflow: visible; }
+.intro-formas svg:not(.bola-svg) * { fill: #ffca28; stroke: #e65100; stroke-width: 5; }
+.intro-signo { font-size: 10cqh; font-weight: 800; color: #e65100; line-height: 1; }
+
+/* ===== MUNDO 4: El Bosque de Halloween (emociones) ===== */
+.hall-leer { position: absolute; top: 3cqh; left: 12cqh; z-index: 200; }
+
+/* Perico flota en el centro del claro */
+.perico {
+  position: absolute;
+  left: calc(50% - 21cqh);
+  top: 5cqh;
+  height: 44cqh;
+  z-index: 100;
+  filter: drop-shadow(0 0 1.6cqh rgba(255, 228, 130, calc(var(--gris, 0) * 1.2))) drop-shadow(0 0 2cqh rgba(255, 255, 255, .35));
+  transition: filter 1.4s ease-out;
+  animation: flotar 2.6s ease-in-out infinite alternate;
+}
+.perico.aparece { animation: aparece .45s ease-out, flotar 2.6s .45s ease-in-out infinite alternate; }
+@keyframes flotar { to { transform: translateY(-2.5cqh); } }
+@keyframes aparece { from { transform: scale(.6); opacity: .3; } }
+
+/* Lo que dice Perico (solo en modo letras) */
+.bocadillo {
+  position: absolute;
+  left: calc(50% + 22cqh);
+  top: 9cqh;
+  max-width: 58cqh;
+  background: #fffdf5;
+  border: .7cqh solid #ab47bc;
+  border-radius: 4cqh;
+  padding: 2cqh 3cqh;
+  font-size: 4cqh;
+  font-weight: 700;
+  line-height: 1.25;
+  z-index: 120;
+  box-shadow: 0 1cqh 0 rgba(0, 0, 0, .2);
+}
+.bocadillo[hidden] { display: none; }
+.bocadillo strong { color: #e65100; font-weight: 800; }
+.bocadillo::before {               /* el piquito del bocadillo, hacia Perico */
+  content: "";
+  position: absolute;
+  left: -3.4cqh;
+  top: 4cqh;
+  border: 1.8cqh solid transparent;
+  border-right: 2.4cqh solid #ab47bc;
+}
+
+/* Las 5 calabazas en fila sobre el suelo */
+.calabazas { position: absolute; inset: 0; pointer-events: none; z-index: 150; }
+.calabaza {
+  position: absolute;
+  top: 70cqh;
+  width: 23cqh;
+  height: 23cqh;
+  margin-left: -11.5cqh;          /* left = centro de la calabaza */
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.calabaza img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 1cqh .6cqh rgba(0, 0, 0, .4)); transition: filter .4s; }
+.calabaza:hover img { transform: scale(1.05); }
+.calabaza.encendida img { filter: brightness(1.15) drop-shadow(0 0 2.5cqh #ffb300) drop-shadow(0 0 1.2cqh #ffe082); }
+.calabaza.salto img { animation: salto-img .7s ease-out 2; }
+.calabaza.no img { animation: no-img .45s; }
+
+/* dibujos de la explicación: en UNA fila, todos en una caja del mismo tamaño
+   y con el mismo hueco alrededor de cada flecha (antes el cofre bajaba de línea) */
+.intro-imagenes {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2.4cqh;
+}
+.intro-imagenes img { width: 14cqh; height: 14cqh; object-fit: contain; }
+
+/* saltito y "no" para imágenes sueltas (sin el desplazamiento de los animales) */
+@keyframes salto-img { 40% { transform: translateY(-25%) rotate(-6deg); } }
+@keyframes no-img { 25% { transform: translateX(-8%) rotate(-5deg); } 75% { transform: translateX(8%) rotate(5deg); } }
+
+/* Susana Horia, la granjera, de pie en la hierba junto al estanque */
+.susana {
+  position: absolute;
+  left: 93%;
+  top: 72%;                       /* donde pisa */
+  height: 33cqh;
+  transform: translate(-50%, -100%);
+  z-index: 5;
+  pointer-events: none;
+}
+.susana::before {                 /* sombra en el suelo, para que no flote */
+  content: "";
+  position: absolute;
+  left: 15%; right: 15%;
+  bottom: -1.2cqh;
+  height: 3cqh;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0, 0, 0, .35), transparent 70%);
+}
+.susana img { position: relative; height: 100%; display: block; transform-origin: bottom center; }
+.susana img.aparece { animation: susana-aparece .35s ease-out; }
+@keyframes susana-aparece { from { transform: scale(.9); } }
+
+/* ===== PARADA FINAL: El Gran Cofre ===== */
+.gran-cofre {
+  position: absolute;
+  top: 12cqh;
+  left: calc(50% - 37.45cqh);
+  width: 74.9cqh;                 /* 60cqh de alto con la proporción del cofre */
+  height: 60cqh;
+  z-index: 20;
+  isolation: isolate;
+}
+.gran-cofre > img {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  height: 100%;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 1.2cqh 1cqh rgba(0, 0, 0, .35));
+}
+.gran-cofre.salto { animation: salto-img .5s ease-out; }
+.gran-cofre.tiembla { animation: tiembla .1s linear 9; }
+@keyframes tiembla { 25% { transform: translateX(-1cqh) rotate(-1deg); } 75% { transform: translateX(1cqh) rotate(1deg); } }
+
+/* rayos de luz detrás del cofre al abrirse */
+.rayos {
+  position: absolute;
+  left: 50%; top: 45%;
+  width: 170cqh; height: 170cqh;
+  margin: -85cqh 0 0 -85cqh;
+  border-radius: 50%;
+  background: repeating-conic-gradient(rgba(255, 236, 150, .35) 0 8deg, transparent 8deg 18deg);
+  -webkit-mask: radial-gradient(circle, #000 10%, transparent 45%);
+          mask: radial-gradient(circle, #000 10%, transparent 45%);
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 1s;
+}
+.gran-cofre.abierto .rayos { opacity: 1; animation: girar 14s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+
+/* los 4 huecos: la silueta de cada tesoro, hundida en la placa con borde dorado */
+.huecos-cofre { position: absolute; inset: 0; }
+.hueco-cofre {
+  position: absolute;
+  width: 7.6cqh;
+  height: 7.6cqh;
+  margin: -3.8cqh 0 0 -3.8cqh;
+  cursor: pointer;
+}
+.hueco-cofre img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.hueco-cofre .silueta {
+  opacity: .9;
+  /* luz abajo y sombra arriba = hundido; y un filo dorado alrededor */
+  filter: drop-shadow(0 .25cqh 0 #fff3c4) drop-shadow(0 -.2cqh 0 #7a5a12) drop-shadow(0 0 .35cqh #ffd54f);
+}
+.hueco-cofre.lleno .silueta { visibility: hidden; }
+.hueco-cofre .puesto { filter: drop-shadow(0 .3cqh .3cqh rgba(0, 0, 0, .45)); animation: encaja .35s ease-out; }
+@keyframes encaja { 50% { transform: scale(1.15); } }
+.hueco-cofre.brilla { animation: brilla-hueco .5s ease-in-out 3; }
+@keyframes brilla-hueco {
+  50% { transform: scale(1.25); filter: drop-shadow(0 0 1cqh #fff59d) drop-shadow(0 0 2cqh #ffeb3b); }
+}
+.gran-cofre.abierto .hueco-cofre { cursor: default; }
+
+/* la mochila */
+.mochila {
+  position: absolute;
+  left: 5cqh;
+  bottom: 4cqh;
+  height: 32cqh;
+  z-index: 30;
+  cursor: pointer;
+  filter: drop-shadow(0 1cqh .8cqh rgba(0, 0, 0, .35));
+  transform-origin: bottom center;
+}
+.mochila.llama { animation: llama 1.2s ease-in-out infinite; }
+@keyframes llama { 50% { transform: scale(1.08) rotate(-3deg); filter: drop-shadow(0 0 2.5cqh #fff59d); } }
+.mochila.abierta { cursor: default; }
+
+/* los tesoros que salen de la mochila */
+.tesoros { position: absolute; inset: 0; pointer-events: none; z-index: 40; }
+.tesoro {
+  position: absolute;
+  top: 76cqh;
+  width: 15cqh;
+  height: 15cqh;
+  margin-left: -7.5cqh;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  transition: transform .25s;
+}
+.tesoro img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 1.5cqh #fff59d); }
+.tesoro.sale { animation: sale-mochila .7s cubic-bezier(.2, 1.4, .4, 1) backwards; }
+@keyframes sale-mochila { from { transform: translate(-40cqh, -10cqh) scale(.2); opacity: 0; } }
+.tesoro.cogido { transition: none; cursor: grabbing; z-index: 50; }
+.tesoro.elegido img { filter: drop-shadow(0 0 1cqh #fff) drop-shadow(0 0 2.5cqh #ffeb3b); }
+.tesoro.elegido { animation: latido 1s ease-in-out infinite; }
+.tesoro.no img { animation: no-img .45s; }
+.tesoro.dentro { transition: transform .5s ease-in; pointer-events: none; }
+.tesoros .tesoro.dentro .tesoro-palabra { display: none; }
+.tesoro-palabra {
+  display: none;
+  position: absolute;
+  left: 50%; top: 100%;
+  transform: translateX(-50%);
+  font-size: 2.6cqh;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 .3cqh .4cqh rgba(0, 0, 0, .7);
+  white-space: nowrap;
+}
+.tesoros.con-palabras .tesoro-palabra { display: block; }
+
+/* los personajes que salen a felicitar */
+.cofre-personaje {
+  position: absolute;
+  bottom: 4cqh;
+  height: 42cqh;
+  z-index: 25;
+  filter: drop-shadow(0 1cqh .8cqh rgba(0, 0, 0, .35));
+  animation: sale-personaje .6s cubic-bezier(.2, 1.6, .4, 1) backwards;
+}
+.cofre-personaje.atras { height: 36cqh; bottom: 14cqh; z-index: 24; }
+.cofre-personaje.izq { left: 3cqh; }
+.cofre-personaje.izq.atras { left: 26cqh; }
+.cofre-personaje.der { right: 3cqh; }
+.cofre-personaje.der.atras { right: 26cqh; }
+@keyframes sale-personaje { from { transform: translateY(30cqh) scale(.3); opacity: 0; } }
+
+/* ---- el final: la llave mágica y la burbuja de Paquito ---- */
+.cofre-personaje.se-va { transition: transform .6s ease-in, opacity .6s; transform: translateY(40cqh) scale(.5); opacity: 0; }
+.cofre-final { position: absolute; inset: 0; z-index: 60; pointer-events: none; }
+.cofre-final[hidden] { display: none; }
+.final-elsa {
+  position: absolute;
+  left: 1cqh; bottom: 0;
+  height: 56cqh;
+  filter: drop-shadow(0 1cqh .8cqh rgba(0, 0, 0, .35));
+  animation: sale-personaje .6s cubic-bezier(.2, 1.6, .4, 1) backwards;
+}
+.final-paquito {
+  position: absolute;
+  right: 12cqh; bottom: 8cqh;
+  width: 44cqh; height: 50cqh;
+  display: flex; align-items: flex-end; justify-content: center;
+  animation: paquito-llega .7s cubic-bezier(.2, 1.5, .4, 1) backwards;
+}
+.final-paquito img { height: 100%; filter: drop-shadow(0 1cqh .8cqh rgba(0, 0, 0, .35)); }
+.final-paquito.tiembla img { animation: paquito-final-tiembla .12s linear infinite alternate; }
+@keyframes paquito-llega { from { transform: translateX(60cqh) rotate(20deg); } }
+@keyframes paquito-final-tiembla { from { transform: translateX(-.5cqh); } to { transform: translateX(.5cqh); } }
+/* la burbuja: crece alrededor de Paquito y luego flota con él dentro */
+.final-paquito .burbuja {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 56cqh; height: 56cqh;
+  margin: -28cqh 0 0 -28cqh;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255, 255, 255, .95) 0 3%, rgba(255, 255, 255, 0) 9%),
+    radial-gradient(circle at 50% 50%, rgba(180, 230, 255, .05) 55%, rgba(140, 200, 255, .35) 68%, rgba(255, 170, 240, .55) 71%, rgba(255, 255, 255, 0) 72%);
+  box-shadow: inset 0 0 4cqh rgba(255, 255, 255, .5);
+  transform: scale(0);
+  opacity: 0;
+  pointer-events: none;
+}
+.final-paquito.atrapado { animation: burbuja-flota 2.4s ease-in-out infinite alternate; }
+.final-paquito.atrapado .burbuja { animation: burbuja-crece .8s cubic-bezier(.2, 1.5, .4, 1) forwards; }
+.final-paquito.atrapado img { transition: transform .8s; transform: scale(.82); }
+@keyframes burbuja-crece { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes burbuja-flota { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-5cqh) rotate(2deg); } }
+/* la llave: sale del cofre y espera, brillando, a que la arrastren */
+.final-llave {
+  position: absolute;
+  left: 50%; top: 72cqh;
+  width: 30cqh;
+  margin-left: -15cqh;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  filter: drop-shadow(0 0 1.5cqh #fff59d) drop-shadow(0 0 3cqh #ffeb3b);
+  animation: llave-sale 1.2s cubic-bezier(.2, 1.3, .4, 1) backwards, llave-flota 1.4s 1.2s ease-in-out infinite alternate;
+}
+.final-llave.cogida { animation: none; cursor: grabbing; }
+.final-llave.vuela { animation: none; transition: transform .6s ease-in; pointer-events: none; }
+.final-llave.vuelve { animation: none; transition: transform .35s; }
+@keyframes llave-sale { from { transform: translateY(-40cqh) scale(.2) rotate(-90deg); opacity: 0; } 60% { transform: translateY(-48cqh) scale(.9) rotate(20deg); opacity: 1; } }
+@keyframes llave-flota { to { transform: translateY(-2cqh) rotate(6deg); } }
+/* la mano que enseña el gesto: de la llave a Paquito */
+.final-mano {
+  position: absolute;
+  font-size: 9cqh;
+  left: var(--x0); top: var(--y0);
+  animation: mano-arrastra 2s ease-in-out infinite;
+  filter: drop-shadow(0 .5cqh .5cqh rgba(0, 0, 0, .4));
+}
+@keyframes mano-arrastra {
+  0%, 15% { left: var(--x0); top: var(--y0); opacity: 0; }
+  25% { opacity: 1; }
+  80% { left: var(--x1); top: var(--y1); opacity: 1; }
+  100% { left: var(--x1); top: var(--y1); opacity: 0; }
+}
+
+/* confeti */
+.confetis { position: absolute; inset: 0; pointer-events: none; z-index: 400; overflow: hidden; }
+.confeti {
+  position: absolute;
+  top: -4cqh;
+  width: 1.4cqh;
+  height: 2.2cqh;
+  border-radius: .3cqh;
+  animation: caer linear forwards;
+}
+@keyframes caer { to { transform: translateY(112cqh) rotate(var(--giro)); } }
+
+/* chico / chica (creador del muñeco y diploma) */
+.elegir-heroe { display: flex; gap: 1.2vw; justify-content: center; margin-top: 1vh; }
+.elegir-heroe[hidden] { display: none; }
+.boton-heroe {
+  display: flex; flex-direction: column; align-items: center;
+  font-family: inherit;
+  font-size: clamp(26px, 5vh, 46px);
+  line-height: 1;
+  padding: .6vh 1.4vw .4vh;
+  border: 4px solid #ffe0b2;
+  border-radius: 18px;
+  background: #fff;
+  cursor: pointer;
+  transition: transform .15s;
+}
+.boton-heroe span { font-size: clamp(13px, 2.1vh, 19px); font-weight: 800; color: #6d4c41; margin-top: .3vh; }
+.boton-heroe.elegido { border-color: #ff9800; background: #fff3e0; transform: scale(1.08); box-shadow: 0 0 0 3px #ffcc80; }
+.elegir-heroe.falta .boton-heroe { animation: no-img .45s; border-color: #ef5350; }
+.diploma-elegir .boton-heroe { font-size: 7cqh; }
+.diploma-elegir .boton-heroe span { font-size: 2.6cqh; }
+
+/* el diploma: sus medidas van en cqw del propio diploma, así sirve igual al imprimir */
+.capa-diploma { background: rgba(0, 0, 0, .35); }
+.diploma-zona { display: flex; flex-direction: column; align-items: center; gap: 2cqh; animation: premio-entra 1s cubic-bezier(.2, 1.4, .4, 1) both; }
+.diploma {
+  position: relative;
+  width: 125cqh;
+  aspect-ratio: 16 / 9;
+  container-type: inline-size;
+  box-shadow: 0 1.5cqh 4cqh rgba(0, 0, 0, .45);
+  border-radius: 1.5cqh;
+  overflow: hidden;
+  background: #fff;
+}
+.diploma-marco { position: absolute; inset: 0; width: 100%; height: 100%; }
+.diploma-contenido {
+  position: absolute;
+  inset: 11% 10% 11% 10%;
+  display: flex;
+  align-items: center;
+  gap: 4cqw;
+}
+.diploma-avatar { height: 34cqw; width: auto; flex-shrink: 0; }
+.diploma-textos { flex: 1; text-align: center; color: #4e342e; }
+.diploma-textos p { margin: 0; }
+.diploma-titulo { font-size: 4.2cqw; font-weight: 800; color: #e65100; letter-spacing: .3cqw; }
+.diploma-nombre { font-size: 7.5cqw; font-weight: 800; color: #6a1b9a; line-height: 1.1; margin: .8cqw 0 !important; }
+.diploma-heroe { font-size: 3.4cqw; font-weight: 800; color: #2e7d32; letter-spacing: .15cqw; margin-bottom: .6cqw !important; }
+.diploma-frase { font-size: 1.85cqw; font-weight: 600; white-space: nowrap; }
+.diploma-tesoros { display: flex; justify-content: center; gap: 2cqw; margin: 2cqw 0; }
+.diploma-tesoros img { height: 7cqw; filter: drop-shadow(0 0 .8cqw #ffe082); }
+.diploma-fecha { font-size: 2cqw; font-weight: 600; color: #8d6e63; }
+
+/* imprimir: solo el diploma, en una hoja apaisada */
+#zona-impresion { display: none; }
+@media print {
+  @page { size: A4 landscape; margin: 8mm; }
+  body { background: #fff !important; }
+  body > *:not(#zona-impresion) { display: none !important; }
+  #zona-impresion { display: block; }
+  #zona-impresion .diploma { width: 100%; box-shadow: none; border-radius: 0; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+#capa-premio-avatar { z-index: 500; }
+/* Elsa junto a la ventana del premio (abajo a la izquierda) */
+.mapa img.premio-elsa {
+  position: absolute;
+  left: 2%;
+  bottom: 0;
+  top: auto;
+  height: 52%;
+  width: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 4px rgba(0, 0, 0, .35));
+  animation: elsa-mapa-entra .6s cubic-bezier(.2, 1.4, .4, 1) both;
+}
+
+/* ===== La historia (vídeo de la intro) ===== */
+.pantalla-historia { padding: 0; background: #000; position: relative; }
+/* 16:9 tan grande como quepa */
+.historia-marco {
+  position: relative;
+  width: min(100vw, 177.78vh);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #000;
+}
+.historia-video, .historia-vineta {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.historia-video[hidden], .historia-vineta[hidden], .historia-avatar[hidden] { display: none; }
+/* viñeta fija mientras no hay vídeo: un zoom muy lento */
+.historia-vineta.zoom { animation: historia-zoom 14s ease-out forwards; }
+@keyframes historia-zoom { from { transform: scale(1); } to { transform: scale(1.12); } }
+/* escena 3b: el hechizo de Paquito vuelve gris el mapa */
+.historia-vineta.gris { animation: historia-zoom 14s ease-out forwards, historia-gris 4.5s 1s ease-in forwards; }
+@keyframes historia-gris {
+  from { filter: grayscale(0) brightness(1); }
+  to   { filter: grayscale(1) brightness(.8); }
+}
+/* escena 6: el avatar del niño, en el hueco del centro */
+.historia-avatar {
+  position: absolute;
+  left: 50%;
+  bottom: 12%;
+  height: 52%;
+  width: auto;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 0 1.2vh rgba(255, 236, 140, .95)) drop-shadow(0 1vh 1vh rgba(0, 0, 0, .3));
+}
+.historia-avatar.aparece { animation: historia-avatar 1s cubic-bezier(.3, 1.6, .5, 1) both, historia-brilla 2.4s 1s ease-in-out infinite; }
+@keyframes historia-avatar {
+  from { transform: translateX(-50%) scale(0); opacity: 0; }
+  to   { transform: translateX(-50%) scale(1); opacity: 1; }
+}
+@keyframes historia-brilla {
+  0%, 100% { filter: drop-shadow(0 0 1.2vh rgba(255, 236, 140, .95)) drop-shadow(0 1vh 1vh rgba(0, 0, 0, .3)); }
+  50%      { filter: drop-shadow(0 0 3vh rgba(255, 236, 140, 1)) drop-shadow(0 1vh 1vh rgba(0, 0, 0, .3)); }
+}
+/* fundido a negro entre escenas */
+.historia-fundido {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s;
+}
+.historia-fundido.negro { opacity: 1; }
+.historia-saltar {
+  position: absolute;
+  right: 2vh;
+  bottom: 2vh;
+  opacity: .8;
+}
+
+/* ===== Bienvenida de cada mundo: el personaje lo explica en persona ===== */
+.escena .capa-intro {
+  background: rgba(0, 0, 0, .22);
+  justify-content: flex-end;
+  padding-right: 5cqw;
+}
+.capa-intro .presentador {
+  position: absolute;
+  left: 3cqw;
+  bottom: 0;
+  height: 84cqh;
+  max-width: 40cqw;
+  object-fit: contain;
+  object-position: bottom;
+  filter: drop-shadow(0 0 1.6cqh rgba(255, 228, 130, calc(var(--gris, 0) * 1.2))) drop-shadow(0 1.5cqh 1cqh rgba(0, 0, 0, .35));
+  animation: presentador-entra .7s cubic-bezier(.2, 1.5, .4, 1) both;
+}
+/* Perico no pisa el suelo: flota */
+.capa-intro .presentador.flota {
+  bottom: 10cqh;
+  height: 66cqh;
+  animation: presentador-entra .7s cubic-bezier(.2, 1.5, .4, 1) both, flotar 2.6s .7s ease-in-out infinite alternate;
+}
+@keyframes presentador-entra { from { transform: translateX(-50cqh) scale(.6); opacity: 0; } }
+
+/* la ventana se convierte en su bocadillo, con el pico hacia él */
+.capa-intro .ventana {
+  position: relative;
+  max-width: 52cqw;
+  animation: bocadillo-entra .5s .35s cubic-bezier(.2, 1.5, .4, 1) both;
+}
+.capa-intro .ventana::before {
+  content: "";
+  position: absolute;
+  left: -3.6cqh;
+  top: 42%;
+  width: 6cqh;
+  height: 6cqh;
+  background: #fffdf5;
+  border-left: 8px solid #ffb74d;
+  border-bottom: 8px solid #ffb74d;
+  transform: rotate(45deg);
+}
+.capa-intro .intro-texto { max-width: 44cqw; }
+@keyframes bocadillo-entra { from { transform: scale(.3); opacity: 0; } }
+
+/* mientras explica delante, su copia pequeña de la escena se esconde */
+.escena:has(> .capa-intro:not([hidden])) :is(.susana, .raton-personaje, .noel-personaje, .perico, .avatar-mundo) { visibility: hidden; }
+
+/* ===== Papá Noel, nivel 2: el árbol de Navidad (arbol.js) ===== */
+.arbol {
+  position: absolute;
+  left: 58cqh;
+  top: 3cqh;
+  height: 94cqh;
+  aspect-ratio: 400 / 520;
+  z-index: 50;
+  cursor: pointer;
+}
+.arbol-svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 1.2cqh .6cqh rgba(0, 0, 0, .3)); }
+.arbol .arbol-estrella { fill: #bdbdbd; stroke: #757575; transition: fill .8s, stroke .8s; }
+.arbol .guirnalda { fill: none; stroke: #ffd54f; stroke-width: 3; stroke-dasharray: 2 5; stroke-linecap: round; }
+/* las guirnaldas que aún no tocan se ven apagadas */
+.arbol .fila.pendiente { opacity: .25; }
+.arbol .fila { transition: opacity .6s; }
+.arbol .bola > g, .arbol .hueco-bola > * { transform-box: fill-box; transform-origin: center; }
+.arbol .bola.salta > g { animation: bola-salta .45s ease-out; }
+@keyframes bola-salta { 40% { transform: translateY(-8px) scale(1.25); } }
+.arbol .fila.activa .hueco-bola:not(.lleno) circle { animation: hueco-brilla 1.2s ease-in-out infinite; }
+@keyframes hueco-brilla { 50% { fill: rgba(255, 245, 157, .9); } }
+.arbol .hueco-bola.salta > * { animation: bola-salta .5s ease-out; }
+.arbol .bola-puesta { animation: bola-llega .5s cubic-bezier(.2, 1.6, .4, 1); transform-box: fill-box; transform-origin: center; }
+@keyframes bola-llega { from { transform: scale(0); } }
+/* al final: estrella dorada y bolas que brillan una detrás de otra */
+.arbol.encendido .arbol-estrella { fill: #ffd54f; stroke: #c88a00; filter: drop-shadow(0 0 10px #fff59d); animation: estrella-brilla 1s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+@keyframes estrella-brilla { to { transform: scale(1.15); filter: drop-shadow(0 0 18px #fff59d); } }
+.arbol.encendido .bola > g, .arbol.encendido .bola-puesta { animation: bola-luz 1.1s ease-in-out infinite alternate; }
+.arbol.encendido .fila:nth-child(odd) .bola:nth-child(odd) > g { animation-delay: .5s; }
+.arbol.encendido .bola:nth-child(3n) > g { animation-delay: .25s; }
+@keyframes bola-luz { to { filter: brightness(1.45) drop-shadow(0 0 6px #fff59d); } }
+
+/* las 3 bolas para elegir, a la derecha */
+.arbol-opciones {
+  position: absolute;
+  right: 6cqh;
+  top: 4cqh;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6cqh;
+  z-index: 150;
+  padding: 2cqh 2.5cqh;
+  background: rgba(255, 253, 245, .9);
+  border: .7cqh solid #ef9a9a;
+  border-radius: 4cqh;
+  box-shadow: 0 1cqh 0 rgba(0, 0, 0, .15);
+}
+.arbol-opciones.entra { animation: aparece .45s ease-out; }
+.arbol-opciones:empty { display: none; }
+.opcion-bola { border: none; background: none; cursor: pointer; padding: 0; display: flex; flex-direction: column; align-items: center;
+  font-family: inherit; transition: transform .15s; }
+.opcion-bola:hover { transform: scale(1.08); }
+.opcion-bola .bola-svg { width: 12cqh; height: 13.5cqh; overflow: visible; filter: drop-shadow(0 .6cqh .3cqh rgba(0, 0, 0, .3)); }
+.opcion-bola.no { animation: no-img .45s; }
+.opcion-bola.usada { visibility: hidden; }
+.bola-palabra { display: none; font-size: 3.4cqh; font-weight: 800; color: #5d4037; }
+.con-palabras .bola-palabra { display: block; }
+.intro-formas .bola-svg { width: 9cqh; height: 10cqh; }
+
+/* ===== La fiesta de los guardianes (final del nivel 2, fiesta.js) ===== */
+.cofre-fiesta { position: absolute; inset: 0; z-index: 60; pointer-events: none; }
+.cofre-fiesta[hidden] { display: none; }
+.fiesta-centro {
+  position: absolute;
+  left: 50%; bottom: 2cqh;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center;
+  z-index: 30;
+}
+.fiesta-avatar {
+  height: 50cqh; width: auto;
+  filter: drop-shadow(0 1cqh .8cqh rgba(0, 0, 0, .35));
+  animation: sale-personaje .7s cubic-bezier(.2, 1.6, .4, 1) backwards;
+}
+.fiesta-avatar.salta { animation: fiesta-salto .5s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes fiesta-salto { 40% { transform: translateY(-6cqh) scale(1.04); } }
+/* el medallero encima del avatar: cada medalla aparece al hablar su guardián */
+.fiesta-medallas { display: flex; gap: 1.5cqh; height: 11cqh; margin-bottom: -1cqh; }
+.fiesta-medalla { height: 100%; opacity: 0; transform: scale(0); filter: drop-shadow(0 0 1.2cqh #ffe082); }
+.fiesta-medalla.puesta { animation: medalla-aparece .7s cubic-bezier(.2, 1.8, .4, 1) forwards; }
+@keyframes medalla-aparece { from { opacity: 0; transform: translateY(-8cqh) scale(.2) rotate(-90deg); } to { opacity: 1; transform: none; } }
+/* Paquito en su burbuja, flotando arriba a la derecha */
+.fiesta-paquito {
+  position: absolute;
+  right: 8cqh; top: 4cqh;
+  width: 26cqh; height: 30cqh;
+  display: flex; align-items: flex-end; justify-content: center;
+  animation: burbuja-flota 2.4s ease-in-out infinite alternate;
+  z-index: 26;
+}
+.fiesta-paquito[hidden] { display: none; }
+.fiesta-paquito img { height: 82%; filter: drop-shadow(0 .6cqh .5cqh rgba(0, 0, 0, .3)); }
+.fiesta-paquito .burbuja {
+  position: absolute; left: 50%; top: 50%;
+  width: 34cqh; height: 34cqh; margin: -17cqh 0 0 -17cqh;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255, 255, 255, .95) 0 3%, rgba(255, 255, 255, 0) 9%),
+    radial-gradient(circle at 50% 50%, rgba(180, 230, 255, .05) 55%, rgba(140, 200, 255, .35) 68%, rgba(255, 170, 240, .55) 71%, rgba(255, 255, 255, 0) 72%);
+  box-shadow: inset 0 0 3cqh rgba(255, 255, 255, .5);
+  animation: burbuja-crece .8s cubic-bezier(.2, 1.5, .4, 1) both;
+}
+/* Elsa llega volando arriba a la izquierda */
+.fiesta-elsa {
+  position: absolute;
+  left: 6cqh; top: 3cqh;
+  height: 34cqh;
+  z-index: 26;
+  filter: drop-shadow(0 1cqh .8cqh rgba(0, 0, 0, .35));
+  animation: fiesta-elsa-llega .8s cubic-bezier(.2, 1.5, .4, 1) backwards, burbuja-flota 2s ease-in-out .8s infinite alternate;
+}
+.fiesta-elsa[hidden] { display: none; }
+@keyframes fiesta-elsa-llega { from { transform: translate(-40cqh, -20cqh) rotate(-25deg); } }
+/* al final, ¡todos bailan! (cada uno con su ritmo) */
+.cofre-fiesta.bailan .fiesta-invitado { animation: fiesta-baile .55s ease-in-out infinite alternate; }
+.cofre-fiesta.bailan .fiesta-invitado:nth-child(2n) { animation-duration: .65s; animation-delay: .15s; }
+.cofre-fiesta.bailan .fiesta-avatar { animation: fiesta-baile .5s ease-in-out infinite alternate; }
+@keyframes fiesta-baile { from { transform: translateY(0) rotate(-4deg); } to { transform: translateY(-3cqh) rotate(4deg); } }
+
+/* el diploma de oro: marco dorado, letras doradas y un brillo que pasa */
+.diploma.oro .diploma-marco { filter: sepia(1) saturate(2.6) hue-rotate(-8deg) brightness(1.02); }
+.diploma.oro { box-shadow: 0 0 0 .8cqh #ffd54f, 0 0 5cqh #ffca28, 0 1.5cqh 4cqh rgba(0, 0, 0, .45); }
+.diploma.oro .diploma-titulo { color: #b26a00; }
+.diploma.oro .diploma-heroe { color: #a1740b; text-shadow: 0 .15cqw 0 #fff3c4; }
+.diploma.oro .diploma-nombre { color: #8d5a00; }
+.diploma.oro::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .55) 50%, transparent 65%);
+  transform: translateX(-100%);
+  animation: diploma-brillo 3.5s ease-in-out 1s infinite;
+  pointer-events: none;
+}
+@keyframes diploma-brillo { 60%, 100% { transform: translateX(100%); } }
+@media print { .diploma.oro::after { display: none; } }
+/* en el de oro los títulos son más largos: en una sola línea */
+.diploma.oro .diploma-titulo { font-size: 3.3cqw; white-space: nowrap; }
+.diploma.oro .diploma-heroe { font-size: 2.8cqw; white-space: nowrap; }

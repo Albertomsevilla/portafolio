@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>El Golpe · Abre la cámara acorazada</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Share+Tech+Mono&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+    <!-- ============ ESCENA DE FONDO (capas que se funden) ============ -->
+    <div id="escena" class="escena" aria-hidden="true">
+        <div class="fondo fondo-cerrada"></div>
+        <div class="fondo fondo-abierta"></div>
+        <div class="fondo fondo-alarma"></div>
+        <div class="vineta"></div>
+        <div class="luz-alarma"></div>
+        <div class="laseres"><span></span><span></span><span></span></div>
+        <canvas id="particulas"></canvas>
+    </div>
+
+    <!-- ============ BARRA SUPERIOR (HUD) ============ -->
+    <header class="hud">
+        <div class="hud-titulo">
+            <span class="hud-logo">EL GOLPE</span>
+            <span class="hud-sub">Operación Cámara Acorazada</span>
+        </div>
+        <div class="hud-datos">
+            <div class="dato dato-alias"><span class="etq">Ladrón</span><span id="alias">—</span></div>
+            <div class="dato"><span class="etq">Intento</span><span id="indicadorIntento">Intento 1 de 5</span></div>
+            <div class="dato dato-ruido" title="Ruido: atrae al guardia. Si la barra se llena, te descubre y pierdes. Baja sola con el tiempo.">
+                <span class="etq">Ruido</span>
+                <span class="medidor"><span id="barraRuido" class="medidor-relleno"></span></span>
+            </div>
+            <div class="dato dato-reloj" id="datoReloj">
+                <span class="etq">Turno de seguridad</span>
+                <span id="cuentaAtras">05:00</span>
+                <span id="penalizacion" class="penalizacion"></span>
+            </div>
+            <button id="botonAyuda" class="boton-icono" title="Cómo se juega: tutorial (H)">?</button>
+            <button id="botonMusica" class="boton-icono" title="Apagar la música (N)">🎵</button>
+            <button id="botonSonido" class="boton-icono" title="Activar o silenciar el sonido (M)">🔊</button>
+        </div>
+    </header>
+
+    <!-- ============ ZONA DE JUEGO ============ -->
+    <main class="juego">
+
+        <!-- Columna izquierda: radio, estado, herramientas y cuaderno -->
+        <section class="zona-puerta">
+            <div class="panel radio">
+                <div class="panel-cabecera"><span class="punto-vivo"></span> Radio · «El Cerebro»</div>
+                <p id="mensajeRadio" class="radio-texto"></p>
+            </div>
+
+            <div class="panel estado-panel">
+                <div class="panel-cabecera">Estado del golpe</div>
+                <p id="estado" class="estado">La cámara está cerrada.</p>
+                <button id="botonReiniciar" class="boton boton-oro" hidden>Reiniciar juego</button>
+            </div>
+
+            <div class="panel">
+                <div class="panel-cabecera">Herramientas <span class="cabecera-nota">cuestan tiempo y hacen ruido</span></div>
+                <div class="herramientas">
+                    <button class="herramienta" id="toolPolvo" data-tecla="K">
+                        <img src="img/kit_forense.png" alt="">
+                        <span class="h-nombre">Polvo</span>
+                        <span class="h-coste">−20 s · ruido bajo</span>
+                        <span class="barra"><span id="barraPolvo" class="barra-relleno"></span></span>
+                        <span class="h-estado" id="estadoPolvo">Tecla K</span>
+                    </button>
+                    <button class="herramienta" id="toolCamara" data-tecla="C">
+                        <img src="img/monitor_cctv.png" alt="">
+                        <span class="h-nombre">Cámara</span>
+                        <span class="h-coste">−45 s · ruido bajo</span>
+                        <span class="h-estado" id="estadoCamara">1 uso · Tecla C</span>
+                    </button>
+                    <button class="herramienta" id="toolEsteto" data-tecla="E">
+                        <img src="img/estetoscopio.png" alt="">
+                        <span class="h-nombre">Estetoscopio</span>
+                        <span class="h-coste">−30 s · ruido mínimo</span>
+                        <span class="h-estado" id="estadoEsteto">1 uso · Tecla E</span>
+                    </button>
+                    <button class="herramienta herramienta-riesgo" id="toolHacker" data-tecla="X">
+                        <img src="img/aparato_hacker.png" alt="">
+                        <span class="h-nombre">Bypass</span>
+                        <span class="h-coste">Todo o nada</span>
+                        <span class="h-estado" id="estadoHacker">Alarma si fallas · X</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="panel cuaderno">
+                <div class="panel-cabecera">Cuaderno del golpe</div>
+                <ul id="cuaderno" class="cuaderno-lista"></ul>
+            </div>
+        </section>
+
+        <!-- Columna central: dos formas de marcar el mismo código -->
+        <div class="centro">
+        <div class="pestanas" role="tablist" aria-label="Forma de abrir">
+            <button id="tabPanel" class="pestana activa" role="tab" aria-selected="true">⌨️ Panel digital</button>
+            <button id="tabRuleta" class="pestana" role="tab" aria-selected="false">🎛️ Ruleta tradicional <small>(R)</small></button>
+        </div>
+
+        <!-- Forma 1: el panel digital -->
+        <section class="dispositivo" id="dispositivo">
+            <span class="tornillo t1"></span><span class="tornillo t2"></span>
+            <span class="tornillo t3"></span><span class="tornillo t4"></span>
+
+            <div class="marca">
+                <span>SECURIBANK <small>KX-3</small></span>
+                <span class="puerto" id="puerto" title="Puerto de servicio"></span>
+                <span id="ledEstado" class="led led-rojo" title="Estado de la cerradura"></span>
+            </div>
+
+            <!-- Pantalla LCD con las tres cifras y sus flechas -->
+            <div class="pantalla">
+                <div id="lcdTexto" class="lcd-texto">INTRODUZCA CÓDIGO</div>
+                <div class="celdas">
+                    <div class="grupo">
+                        <button class="flecha" id="arriba1" data-pos="0" data-dir="1" title="Subir">▲</button>
+                        <button class="celda" id="celda1" data-pos="0">_</button>
+                        <button class="flecha" id="abajo1" data-pos="0" data-dir="-1" title="Bajar">▼</button>
+                    </div>
+                    <div class="grupo">
+                        <button class="flecha" id="arriba2" data-pos="1" data-dir="1" title="Subir">▲</button>
+                        <button class="celda" id="celda2" data-pos="1">_</button>
+                        <button class="flecha" id="abajo2" data-pos="1" data-dir="-1" title="Bajar">▼</button>
+                    </div>
+                    <div class="grupo">
+                        <button class="flecha" id="arriba3" data-pos="2" data-dir="1" title="Subir">▲</button>
+                        <button class="celda" id="celda3" data-pos="2">_</button>
+                        <button class="flecha" id="abajo3" data-pos="2" data-dir="-1" title="Bajar">▼</button>
+                    </div>
+                </div>
+                <!-- Área de mensajes: pistas y avisos -->
+                <div id="mensajes" class="lcd-pistas"></div>
+            </div>
+
+            <div class="leds-intentos" id="ledsIntentos" title="Intentos usados">
+                <span></span><span></span><span></span><span></span><span></span>
+            </div>
+
+            <!-- Teclado (encima va el lienzo donde cae el polvo) -->
+            <div class="teclado-zona" id="tecladoZona">
+                <div class="teclado" id="teclado"></div>
+                <canvas id="lienzoPolvo"></canvas>
+                <div id="brocha" class="brocha"></div>
+            </div>
+
+            <button id="botonProbar" class="boton boton-probar">Probar combinación</button>
+        </section>
+
+        <!-- Forma 2: la ruleta tradicional (imágenes de Gemini que giran) -->
+        <section class="ruleta-vista" id="ruletaVista" hidden>
+            <div class="ruleta-placa">
+                <div class="ruleta-casillas">
+                    <div class="r-casilla" id="rCasilla0"><small>1.ª ⟳</small><span>–</span></div>
+                    <div class="r-casilla" id="rCasilla1"><small>2.ª ⟲</small><span>–</span></div>
+                    <div class="r-casilla" id="rCasilla2"><small>3.ª ⟳</small><span>–</span></div>
+                </div>
+                <p id="ruletaInstruccion" class="ruleta-instruccion"></p>
+            </div>
+
+            <div class="ruleta-mecanismo">
+                <div class="ruleta" id="ruleta" title="Arrastra para girar (o usa ← →)">
+                    <img id="ruletaDisco" class="ruleta-disco" src="img/ruleta_disco.png" alt="Ruleta de la combinación" draggable="false">
+                    <img class="ruleta-aro" src="img/ruleta_aro.png" alt="" draggable="false">
+                    <span id="ruletaClac" class="ruleta-clac"></span>
+                </div>
+                <div class="manivela-zona">
+                    <img id="manivela" class="manivela" src="img/manivela.png" alt="Manivela: tira para probar el código" title="Tirar de la manivela" draggable="false">
+                    <span class="numero-ruleta">Marca: <strong id="ruletaNumero">0</strong></span>
+                </div>
+            </div>
+
+            <div class="ruleta-controles">
+                <button id="botonIzquierda" class="boton" title="Girar a la izquierda (←)">⟲ Izquierda</button>
+                <button id="botonMarcar" class="boton boton-oro" title="Marcar la cifra que está arriba (Intro)">Marcar cifra</button>
+                <button id="botonDerecha" class="boton" title="Girar a la derecha (→)">Derecha ⟳</button>
+            </div>
+            <div class="ruleta-controles">
+                <button id="botonDeshacer" class="boton boton-pequeno" title="Quitar la última cifra marcada (Retroceso)">Deshacer marca</button>
+                <button id="botonTirar" class="boton boton-tirar" title="Probar el código (Intro)">Tirar de la manivela</button>
+            </div>
+            <div id="ruletaPistas" class="lcd-pistas ruleta-pistas"></div>
+        </section>
+        </div>
+
+        <!-- Columna derecha: historial y comprobación -->
+        <aside class="panel registro">
+            <div class="panel-cabecera">Registro de accesos</div>
+            <div id="historial" class="historial">
+                <p class="vacio">Todavía no hay intentos.</p>
+            </div>
+            <div class="comprobacion">
+                <div class="panel-cabecera">Zona de comprobación</div>
+                <button id="botonMostrar" class="boton boton-pequeno">Mostrar combinación</button>
+                <p id="zonaCombinacion" class="zona-combinacion"></p>
+            </div>
+        </aside>
+    </main>
+
+    <!-- ============ PANTALLA DE INICIO ============ -->
+    <div id="pantallaInicio" class="capa capa-inicio">
+        <div class="tarjeta tarjeta-inicio">
+            <!-- Columna izquierda: título e instrucciones -->
+            <div class="inicio-izq">
+                <p class="clasificado">EXPEDIENTE CLASIFICADO</p>
+                <h1>EL GOLPE</h1>
+                <p class="subtitulo">Operación Cámara Acorazada</p>
+                <p>Esta noche entramos en el sótano del banco. La cámara se abre con un <strong>código de tres cifras</strong> (del 0 al 9) y tienes <strong>5 intentos</strong>: tras cada uno, el panel te dice si cada cifra es mayor, menor o correcta.</p>
+                <ul class="briefing">
+                    <li>⏱️ Corre una <strong>cuenta atrás</strong> hasta el cambio de turno. El tiempo que te sobre es el que tienes para cargar oro.</li>
+                    <li>🎛️ Dos formas de abrir: el <strong>panel digital</strong> o la <strong>ruleta tradicional</strong>, donde escuchas el «clac» del mecanismo.</li>
+                    <li>🧰 Las <strong>herramientas</strong> (polvo, cámara, estetoscopio y bypass) ayudan, pero <strong>gastan tiempo y hacen ruido</strong>.</li>
+                    <li>🔦 El ruido atrae al <strong>guardia</strong>: <strong>esquiva la luz de su linterna</strong> o te detiene. <strong>Si la barra de ruido se llena, pierdes.</strong></li>
+                </ul>
+            </div>
+            <!-- Columna derecha: preparar la partida -->
+            <div class="inicio-der">
+                <p class="inicio-paso">1. Elige la dificultad</p>
+                <div class="dificultades" role="radiogroup" aria-label="Dificultad">
+                    <label class="dif">
+                        <input type="radio" name="dificultad" value="facil">
+                        <span><strong>Fácil</strong><small>7 min · más polvo · guardia lento</small></span>
+                    </label>
+                    <label class="dif">
+                        <input type="radio" name="dificultad" value="normal" checked>
+                        <span><strong>Normal</strong><small>5 min · polvo justo · guardia normal</small></span>
+                    </label>
+                    <label class="dif">
+                        <input type="radio" name="dificultad" value="dificil">
+                        <span><strong>Difícil</strong><small>3:30 · poco polvo · guardia frecuente</small></span>
+                    </label>
+                </div>
+                <label class="campo"><span class="inicio-paso">2. Tu alias de ladrón</span>
+                    <input id="entradaAlias" type="text" maxlength="16" placeholder="El Profesor" autocomplete="off">
+                </label>
+                <label class="tuto-check"><input type="checkbox" id="checkTutorial"> Ver el tutorial al empezar (recomendado la primera vez)</label>
+                <button id="botonEmpezar" class="boton boton-oro boton-grande">Empezar el golpe</button>
+                <p id="records" class="records"></p>
+                <p class="atajos">Teclado: cifras · ← → ↑ ↓ · Retroceso · Intro · R ruleta · K polvo · C cámara · E estetoscopio · X bypass · ← → esquivar al guardia · H tutorial · N música · M sonido</p>
+                <p class="creditos">Música: «Hitman», Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ CÁMARA DE SEGURIDAD ============ -->
+    <div id="modalCamara" class="capa" hidden>
+        <div class="tarjeta tarjeta-cctv">
+            <div class="cctv-marco">
+                <canvas id="lienzoCctv" width="640" height="380"></canvas>
+            </div>
+            <p id="textoCctv" class="texto-cctv"></p>
+            <div class="botones-final">
+                <button id="botonRepetirCctv" class="boton">Volver a ver</button>
+                <button id="botonCerrarCctv" class="boton boton-oro">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ ESTETOSCOPIO ============ -->
+    <div id="modalEsteto" class="capa" hidden>
+        <div class="tarjeta tarjeta-esteto">
+            <img src="img/estetoscopio.png" alt="" class="esteto-imagen">
+            <h3>Estetoscopio</h3>
+            <div id="estetoElegir">
+                <p>Apoya el estetoscopio en la cerradura. ¿Qué cifra quieres escuchar?<br>
+                   <small>Te dirá si es <strong>alta (5 a 9)</strong> o <strong>baja (0 a 4)</strong>. Solo tienes un uso.</small></p>
+                <div class="botones-final">
+                    <button class="boton boton-oro boton-escuchar" data-cifra="0">1.ª cifra</button>
+                    <button class="boton boton-oro boton-escuchar" data-cifra="1">2.ª cifra</button>
+                    <button class="boton boton-oro boton-escuchar" data-cifra="2">3.ª cifra</button>
+                </div>
+                <div class="botones-final"><button id="botonCancelarEsteto" class="boton">Ahora no</button></div>
+            </div>
+            <div id="estetoResultado" hidden>
+                <p id="textoEsteto" class="texto-esteto"></p>
+                <p><small>Se ha apuntado en el cuaderno.</small></p>
+                <div class="botones-final"><button id="botonCerrarEsteto" class="boton boton-oro">Cerrar</button></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ APARATO DE BYPASS (puzle) ============ -->
+    <div id="modalHacker" class="capa" hidden>
+        <div class="tarjeta tarjeta-hacker">
+            <div id="hackerAviso">
+                <h2 class="titulo-riesgo">⚠ Todo o nada</h2>
+                <p>Vas a enchufar el aparato de bypass al puerto de servicio del panel. Tendrás que <strong>girar las piezas del circuito</strong> hasta llevar la corriente desde ⚡ hasta 🔒 antes de que acabe el tiempo.</p>
+                <p><strong>Si lo consigues</strong>, la cámara se abre al instante. <strong>Si fallas, salta la alarma</strong> y se acaba el golpe.</p>
+                <p class="nota-pequena">Una vez enchufado no hay vuelta atrás.</p>
+                <div class="botones-final">
+                    <button id="botonEnchufar" class="boton boton-peligro">Enchufar</button>
+                    <button id="botonNoEnchufar" class="boton">Mejor no</button>
+                </div>
+            </div>
+            <div id="hackerPuzle" hidden>
+                <div class="hacker-cabecera">
+                    <span>BYPASS · KX-3</span>
+                    <span id="hackerTiempo" class="hacker-tiempo">45</span>
+                </div>
+                <div class="barra barra-hacker"><span id="hackerBarra" class="barra-relleno"></span></div>
+                <div id="circuito" class="circuito"></div>
+                <p class="hacker-ayuda">Clic: girar a la derecha · Clic derecho: girar a la izquierda</p>
+                <p id="hackerMensaje" class="hacker-mensaje"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ GUARDIA DE RONDA ============ -->
+    <div id="capaGuardia" class="capa capa-guardia" hidden>
+        <div class="guardia-contenido">
+            <p id="guardiaTitulo" class="guardia-titulo">¡Se acerca el guardia!</p>
+            <p id="guardiaAyuda" class="guardia-ayuda"></p>
+            <!-- Minijuego: el pasillo, la luz de la linterna y tú -->
+            <div id="escondite" class="escondite">
+                <div id="linterna" class="linterna"></div>
+                <img id="ladron" class="ladron" src="img/ladron.png" alt="Tú, agachado en el pasillo" draggable="false">
+            </div>
+            <div class="guardia-medidores">
+                <span class="etq">Sospecha</span>
+                <span class="medidor medidor-sospecha"><span id="barraSospecha" class="medidor-relleno alto"></span></span>
+                <span class="etq">Ronda</span>
+                <span class="medidor medidor-ronda"><span id="barraRonda" class="medidor-relleno"></span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ TUTORIAL GUIADO ============ -->
+    <div id="tutorial" class="tutorial" hidden>
+        <div id="tutoHueco" class="tuto-hueco"></div>
+        <div id="tutoCaja" class="tuto-caja" role="dialog" aria-modal="true" aria-labelledby="tutoTitulo">
+            <p id="tutoPaso" class="tuto-paso"></p>
+            <h3 id="tutoTitulo" class="tuto-titulo"></h3>
+            <p id="tutoTexto" class="tuto-texto"></p>
+            <div class="tuto-botones">
+                <button id="tutoSaltar" class="boton boton-pequeno tuto-saltar">Saltar tutorial</button>
+                <button id="tutoAtras" class="boton">← Atrás</button>
+                <button id="tutoSiguiente" class="boton boton-oro">Siguiente →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ PANTALLA FINAL (ganar o perder) ============ -->
+    <div id="pantallaFinal" class="capa" hidden>
+        <!-- Portada del periódico del día siguiente (sale antes de la tarjeta) -->
+        <div id="periodico" class="periodico" title="Pulsa para ver los resultados">
+            <img class="periodico-papel" src="img/periodico.jpg" alt="">
+            <div class="peri-cabecera">El Heraldo Nocturno</div>
+            <div id="periFecha" class="peri-fecha"></div>
+            <div id="periTitular" class="peri-titular"></div>
+            <div id="periSubtitulo" class="peri-subtitulo"></div>
+            <img id="periFoto" class="peri-foto" src="img/boveda_abierta.jpg" alt="">
+            <button id="botonVerResultados" class="boton boton-oro peri-boton">Ver resultados</button>
+        </div>
+        <div class="tarjeta tarjeta-final" id="tarjetaFinal">
+            <img id="imagenFinal" class="imagen-final" src="img/boveda_abierta.jpg" alt="">
+            <h2 id="tituloFinal"></h2>
+            <p id="textoFinal" class="texto-final"></p>
+            <p id="valoracionFinal" class="valoracion"></p>
+            <div id="botinFinal" class="botin"></div>
+            <div id="estrellasFinal" class="estrellas"></div>
+            <div id="estadisticas" class="estadisticas"></div>
+            <div class="botones-final">
+                <button id="botonReiniciarFinal" class="boton boton-oro">Reiniciar juego</button>
+                <button id="botonVerEscena" class="boton">Ver la escena</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/caja.js"></script>
+</body>
+</html>

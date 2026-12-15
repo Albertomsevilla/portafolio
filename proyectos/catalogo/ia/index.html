@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mundo Escolar · Catálogo de material escolar</title>
+    <link rel="icon" type="image/svg+xml" href="img/favicon/index.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap">
+    <link rel="stylesheet" href="css/estilos.css">
+  </head>
+  <body class="portada" id="inicio">
+    <p class="aviso">Envío gratis en pedidos desde 30 € · Devoluciones gratuitas durante 30 días</p>
+    <header class="topbar">
+      <div class="contenedor topbar-in">
+        <a class="marca" href="index.html"><img src="img/favicon/index.svg" alt="" width="34" height="34"><span>Mundo<b>Escolar</b></span></a>
+        <nav class="menu">
+          <a href="paginas/escritura.html">Escritura</a>
+          <a href="paginas/cuadernos.html">Cuadernos</a>
+          <a href="paginas/geometria.html">Geometría</a>
+          <a href="paginas/mochilas.html">Mochilas</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="contenedor hero-in">
+        <p class="eyebrow">Vuelta al cole 2026-2027</p>
+        <h1>Todo para empezar el curso <span>con buen pie</span></h1>
+        <p class="lead">Doce productos esenciales, elegidos uno a uno y organizados en cuatro secciones:
+        escritura, cuadernos, geometría y mochilas. Explora el escritorio, entra en una sección o ve
+        directo al artículo que necesitas.</p>
+        <p class="hero-cta"><a class="btn btn-grande" href="#secciones">Ver secciones</a> <a class="btn btn-sec btn-grande" href="#productos">Todos los productos</a></p>
+        <ul class="hero-datos">
+          <li><strong>12</strong> productos</li>
+          <li><strong>4</strong> secciones</li>
+          <li><strong>24/48 h</strong> entrega</li>
+        </ul>
+      </div>
+      <div class="contenedor">
+        <div class="mapa-card" id="escritorio">
+          <div class="mapa-cabecera">
+            <h2>Explora el escritorio</h2>
+            <p>Haz clic en el cuaderno, el portalápices, la escuadra o la mochila para abrir su sección.</p>
+          </div>
+          <div class="mapa">
+            <img src="img/mapa/escritorio.svg" alt="Escritorio escolar con un cuaderno, un portalápices, una escuadra y una mochila" width="800" height="450" usemap="#mapa-escritorio">
+            <map name="mapa-escritorio">
+              <area shape="rect" coords="60,40,330,215" href="paginas/cuadernos.html" alt="Cuaderno abierto: sección Cuadernos y papelería" title="Cuadernos y papelería">
+              <area shape="circle" coords="600,120,85" href="paginas/escritura.html" alt="Portalápices: sección Escritura y subrayado" title="Escritura y subrayado">
+              <area shape="poly" coords="90,410,90,250,330,410" href="paginas/geometria.html" alt="Escuadra: sección Geometría y matemáticas" title="Geometría y matemáticas">
+              <area shape="poly" coords="545,262,575,236,663,236,693,262,693,430,545,430" href="paginas/mochilas.html" alt="Mochila: sección Mochilas y organización" title="Mochilas y organización">
+            </map>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <ul class="ventajas contenedor">
+        <li><svg class="icono" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7" cy="17.5" r="2" fill="currentColor"/><circle cx="17" cy="17.5" r="2" fill="currentColor"/></svg><div><strong>Envío gratis</strong><span>En pedidos desde 30 €</span></div></li>
+        <li><svg class="icono" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>30 días</strong><span>Devolución gratuita</span></div></li>
+        <li><svg class="icono" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="10" width="18" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg><div><strong>Pago seguro</strong><span>Tarjeta y Bizum</span></div></li>
+        <li><svg class="icono" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><div><strong>Calidad garantizada</strong><span>Material probado en aula</span></div></li>
+    </ul>
+
+    <main>
+      <section class="bloque contenedor" id="secciones">
+        <p class="eyebrow">Catálogo</p>
+        <h2 class="titulo-bloque">Compra por secciones</h2>
+        <div class="cat-grid">
+          <article class="cat-card escritura">
+            <a class="cat-img" href="paginas/escritura.html"><img src="img/secciones/escritura.svg" alt="Abrir la sección Escritura y subrayado" width="300" height="300"></a>
+            <div class="cat-body">
+              <p class="cat-num">01 · 3 productos</p>
+              <h3><a href="paginas/escritura.html">Escritura y subrayado</a></h3>
+              <ul>
+              <li><a href="paginas/escritura.html#lapices">Lápices de grafito Trazo Natural</a></li>
+              <li><a href="paginas/escritura.html#boligrafos">Bolígrafos de gel Fluido</a></li>
+              <li><a href="paginas/escritura.html#subrayadores">Subrayadores fluorescentes Brillo</a></li>
+              </ul>
+              <a class="cat-cta" href="paginas/escritura.html">Ver sección &rarr;</a>
+            </div>
+          </article>
+          <article class="cat-card cuadernos">
+            <a class="cat-img" href="paginas/cuadernos.html"><img src="img/secciones/cuadernos.svg" alt="Abrir la sección Cuadernos y papelería" width="300" height="300"></a>
+            <div class="cat-body">
+              <p class="cat-num">02 · 3 productos</p>
+              <h3><a href="paginas/cuadernos.html">Cuadernos y papelería</a></h3>
+              <ul>
+              <li><a href="paginas/cuadernos.html#cuaderno">Cuaderno de espiral A4 Cuadrícula</a></li>
+              <li><a href="paginas/cuadernos.html#bloc">Bloc de dibujo Lienzo Blanco</a></li>
+              <li><a href="paginas/cuadernos.html#agenda">Agenda escolar Menta 2026-2027</a></li>
+              </ul>
+              <a class="cat-cta" href="paginas/cuadernos.html">Ver sección &rarr;</a>
+            </div>
+          </article>
+          <article class="cat-card geometria">
+            <a class="cat-img" href="paginas/geometria.html"><img src="img/secciones/geometria.svg" alt="Abrir la sección Geometría y matemáticas" width="300" height="300"></a>
+            <div class="cat-body">
+              <p class="cat-num">03 · 3 productos</p>
+              <h3><a href="paginas/geometria.html">Geometría y matemáticas</a></h3>
+              <ul>
+              <li><a href="paginas/geometria.html#reglas">Juego de reglas Cristal</a></li>
+              <li><a href="paginas/geometria.html#compas">Compás de precisión Órbita</a></li>
+              <li><a href="paginas/geometria.html#calculadora">Calculadora de sobremesa Cifra-12</a></li>
+              </ul>
+              <a class="cat-cta" href="paginas/geometria.html">Ver sección &rarr;</a>
+            </div>
+          </article>
+          <article class="cat-card mochilas">
+            <a class="cat-img" href="paginas/mochilas.html"><img src="img/secciones/mochilas.svg" alt="Abrir la sección Mochilas y organización" width="300" height="300"></a>
+            <div class="cat-body">
+              <p class="cat-num">04 · 3 productos</p>
+              <h3><a href="paginas/mochilas.html">Mochilas y organización</a></h3>
+              <ul>
+              <li><a href="paginas/mochilas.html#mochila">Mochila ergonómica Ruta</a></li>
+              <li><a href="paginas/mochilas.html#estuche">Estuche de tres cremalleras Triple</a></li>
+              <li><a href="paginas/mochilas.html#carpeta">Carpeta de anillas Lila</a></li>
+              </ul>
+              <a class="cat-cta" href="paginas/mochilas.html">Ver sección &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="bloque contenedor" id="productos">
+        <p class="eyebrow">Selección 2026-2027</p>
+        <h2 class="titulo-bloque">Todos los productos</h2>
+        <ul class="prod-grid">
+          <li class="prod-card escritura">
+            <a class="prod-img" href="paginas/escritura.html#lapices"><span class="badge">Más vendido</span><img src="img/productos/lapices.jpg" alt="Lápices de grafito Trazo Natural" width="400" height="300"></a>
+            <p class="prod-cat">Escritura</p>
+            <h3><a href="paginas/escritura.html#lapices">Lápices de grafito Trazo Natural</a></h3>
+            <p class="prod-precio"><strong>4,95 €</strong></p>
+          </li>
+          <li class="prod-card escritura">
+            <a class="prod-img" href="paginas/escritura.html#boligrafos"><img src="img/productos/boligrafos.jpg" alt="Bolígrafos de gel Fluido" width="400" height="300"></a>
+            <p class="prod-cat">Escritura</p>
+            <h3><a href="paginas/escritura.html#boligrafos">Bolígrafos de gel Fluido</a></h3>
+            <p class="prod-precio"><strong>5,50 €</strong></p>
+          </li>
+          <li class="prod-card escritura">
+            <a class="prod-img" href="paginas/escritura.html#subrayadores"><span class="badge">−15 %</span><img src="img/productos/subrayadores.jpg" alt="Subrayadores fluorescentes Brillo" width="400" height="300"></a>
+            <p class="prod-cat">Escritura</p>
+            <h3><a href="paginas/escritura.html#subrayadores">Subrayadores fluorescentes Brillo</a></h3>
+            <p class="prod-precio"><span class="antes">7,30 €</span><strong>6,20 €</strong></p>
+          </li>
+          <li class="prod-card cuadernos">
+            <a class="prod-img" href="paginas/cuadernos.html#cuaderno"><img src="img/productos/cuaderno.jpg" alt="Cuaderno de espiral A4 Cuadrícula" width="400" height="300"></a>
+            <p class="prod-cat">Cuadernos</p>
+            <h3><a href="paginas/cuadernos.html#cuaderno">Cuaderno de espiral A4 Cuadrícula</a></h3>
+            <p class="prod-precio"><strong>3,40 €</strong></p>
+          </li>
+          <li class="prod-card cuadernos">
+            <a class="prod-img" href="paginas/cuadernos.html#bloc"><img src="img/productos/bloc.jpg" alt="Bloc de dibujo Lienzo Blanco" width="400" height="300"></a>
+            <p class="prod-cat">Cuadernos</p>
+            <h3><a href="paginas/cuadernos.html#bloc">Bloc de dibujo Lienzo Blanco</a></h3>
+            <p class="prod-precio"><strong>4,10 €</strong></p>
+          </li>
+          <li class="prod-card cuadernos">
+            <a class="prod-img" href="paginas/cuadernos.html#agenda"><span class="badge">Novedad</span><img src="img/productos/agenda.jpg" alt="Agenda escolar Menta 2026-2027" width="400" height="300"></a>
+            <p class="prod-cat">Cuadernos</p>
+            <h3><a href="paginas/cuadernos.html#agenda">Agenda escolar Menta 2026-2027</a></h3>
+            <p class="prod-precio"><strong>8,90 €</strong></p>
+          </li>
+          <li class="prod-card geometria">
+            <a class="prod-img" href="paginas/geometria.html#reglas"><img src="img/productos/reglas.jpg" alt="Juego de reglas Cristal" width="400" height="300"></a>
+            <p class="prod-cat">Geometría</p>
+            <h3><a href="paginas/geometria.html#reglas">Juego de reglas Cristal</a></h3>
+            <p class="prod-precio"><strong>3,80 €</strong></p>
+          </li>
+          <li class="prod-card geometria">
+            <a class="prod-img" href="paginas/geometria.html#compas"><span class="badge">Calidad pro</span><img src="img/productos/compas.jpg" alt="Compás de precisión Órbita" width="400" height="300"></a>
+            <p class="prod-cat">Geometría</p>
+            <h3><a href="paginas/geometria.html#compas">Compás de precisión Órbita</a></h3>
+            <p class="prod-precio"><strong>9,95 €</strong></p>
+          </li>
+          <li class="prod-card geometria">
+            <a class="prod-img" href="paginas/geometria.html#calculadora"><span class="badge">Pantalla XL</span><img src="img/productos/calculadora.jpg" alt="Calculadora de sobremesa Cifra-12" width="400" height="300"></a>
+            <p class="prod-cat">Geometría</p>
+            <h3><a href="paginas/geometria.html#calculadora">Calculadora de sobremesa Cifra-12</a></h3>
+            <p class="prod-precio"><strong>9,90 €</strong></p>
+          </li>
+          <li class="prod-card mochilas">
+            <a class="prod-img" href="paginas/mochilas.html#mochila"><span class="badge">Más vendido</span><img src="img/productos/mochila.jpg" alt="Mochila ergonómica Ruta" width="400" height="300"></a>
+            <p class="prod-cat">Mochilas</p>
+            <h3><a href="paginas/mochilas.html#mochila">Mochila ergonómica Ruta</a></h3>
+            <p class="prod-precio"><strong>34,90 €</strong></p>
+          </li>
+          <li class="prod-card mochilas">
+            <a class="prod-img" href="paginas/mochilas.html#estuche"><span class="badge">Kit completo</span><img src="img/productos/estuche.jpg" alt="Estuche de tres cremalleras Triple" width="400" height="300"></a>
+            <p class="prod-cat">Mochilas</p>
+            <h3><a href="paginas/mochilas.html#estuche">Estuche de tres cremalleras Triple</a></h3>
+            <p class="prod-precio"><strong>12,50 €</strong></p>
+          </li>
+          <li class="prod-card mochilas">
+            <a class="prod-img" href="paginas/mochilas.html#carpeta"><span class="badge">−10 %</span><img src="img/productos/carpeta.jpg" alt="Carpeta de anillas Lila" width="400" height="300"></a>
+            <p class="prod-cat">Mochilas</p>
+            <h3><a href="paginas/mochilas.html#carpeta">Carpeta de anillas Lila</a></h3>
+            <p class="prod-precio"><span class="antes">6,40 €</span><strong>5,75 €</strong></p>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="pie">
+      <div class="contenedor pie-in">
+        <div class="pie-marca">
+          <a class="marca marca-clara" href="index.html"><img src="img/favicon/index.svg" alt="" width="34" height="34"><span>Mundo<b>Escolar</b></span></a>
+          <p>Material escolar seleccionado para que cada curso empiece con buen pie: calidad, precio justo y envío rápido.</p>
+        </div>
+        <div>
+          <h4>Secciones</h4>
+          <ul>
+          <li><a href="paginas/escritura.html">Escritura y subrayado</a></li>
+          <li><a href="paginas/cuadernos.html">Cuadernos y papelería</a></li>
+          <li><a href="paginas/geometria.html">Geometría y matemáticas</a></li>
+          <li><a href="paginas/mochilas.html">Mochilas y organización</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Compra tranquilo</h4>
+          <ul class="pie-lista">
+            <li>Envío gratis desde 30 €</li>
+            <li>Entrega en 24/48 h</li>
+            <li>Devolución gratuita 30 días</li>
+            <li>Pago 100 % seguro</li>
+          </ul>
+        </div>
+      </div>
+      <p class="pie-legal contenedor">© 2026 Mundo Escolar · Versión IA del catálogo: textos, ilustraciones y código generados con inteligencia artificial (Claude).</p>
+    </footer>
+  </body>
+</html>

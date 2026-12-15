@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Abre la caja fuerte</title>
+    <!-- La imagen de la caja va de fondo y los números encima -->
+    <style>
+        #cajaFuerte {
+            background-image: url("img/caja_fuerte.png");
+            background-size: 100% 100%;
+            width: 500px;
+            height: 500px;
+            padding-top: 125px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+        #cajaFuerte table {
+            margin: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>Abre la caja fuerte</h1>
+    <p>Adivina la combinación secreta de tres números (del 0 al 9). Tienes 5 intentos.</p>
+
+    <h2>Introduce la combinación</h2>
+
+    <!-- Cada número se cambia con las flechas -->
+    <div id="cajaFuerte">
+        <table>
+            <tr>
+                <td><img id="arriba1" src="img/flecha_arriba.png" width="55" onclick="subir(1)"></td>
+                <td><img id="arriba2" src="img/flecha_arriba.png" width="55" onclick="subir(2)"></td>
+                <td><img id="arriba3" src="img/flecha_arriba.png" width="55" onclick="subir(3)"></td>
+            </tr>
+            <tr>
+                <td><img id="numero1" src="img/0.png" width="75"></td>
+                <td><img id="numero2" src="img/0.png" width="75"></td>
+                <td><img id="numero3" src="img/0.png" width="75"></td>
+            </tr>
+            <tr>
+                <td><img id="abajo1" src="img/flecha_abajo.png" width="55" onclick="bajar(1)"></td>
+                <td><img id="abajo2" src="img/flecha_abajo.png" width="55" onclick="bajar(2)"></td>
+                <td><img id="abajo3" src="img/flecha_abajo.png" width="55" onclick="bajar(3)"></td>
+            </tr>
+        </table>
+
+        <p><button id="botonProbar" onclick="probarCombinacion()">Probar combinación</button></p>
+    </div>
+
+    <!-- Pistas y avisos -->
+    <p id="mensajes"></p>
+
+    <hr>
+
+    <h2>Información del juego</h2>
+    <p id="indicadorIntento">Intento 1 de 5</p>
+    <p id="estado">La caja fuerte está cerrada.</p>
+
+    <!-- Ocultos hasta que acaba el juego -->
+    <p><img id="felicitacion" src="img/felicitacion.png" width="250" hidden></p>
+    <p><button id="botonReiniciar" onclick="reiniciarJuego()" hidden>Reiniciar juego</button></p>
+
+    <hr>
+
+    <h2>Historial de intentos</h2>
+    <div id="historial"></div>
+
+    <hr>
+
+    <h2>Comprobación del funcionamiento</h2>
+    <button onclick="mostrarCombinacion()">Mostrar combinación</button>
+    <p id="zonaCombinacion"></p>
+
+    <script>
+        // Combinación secreta
+        var secreto1 = 0;
+        var secreto2 = 0;
+        var secreto3 = 0;
+
+        // Lo que marca cada número de la caja
+        var valor1 = 0;
+        var valor2 = 0;
+        var valor3 = 0;
+
+        var intentos = 0;
+        var maximoIntentos = 5;
+
+        var filasHistorial = "";
+
+        // Combinaciones ya probadas, por ejemplo "[305][718]"
+        var combinacionesProbadas = "";
+
+        generarCombinacion();
+
+        // Tres números aleatorios del 0 al 9
+        function generarCombinacion() {
+            secreto1 = Math.floor(Math.random() * 10);
+            secreto2 = Math.floor(Math.random() * 10);
+            secreto3 = Math.floor(Math.random() * 10);
+        }
+
+        // Si pasa de 9 vuelve a 0
+        function subir(posicion) {
+            if (posicion == 1) {
+                valor1 = valor1 + 1;
+                if (valor1 > 9) {
+                    valor1 = 0;
+                }
+            } else if (posicion == 2) {
+                valor2 = valor2 + 1;
+                if (valor2 > 9) {
+                    valor2 = 0;
+                }
+            } else {
+                valor3 = valor3 + 1;
+                if (valor3 > 9) {
+                    valor3 = 0;
+                }
+            }
+            pintarNumeros();
+        }
+
+        // Si baja de 0 vuelve a 9
+        function bajar(posicion) {
+            if (posicion == 1) {
+                valor1 = valor1 - 1;
+                if (valor1 < 0) {
+                    valor1 = 9;
+                }
+            } else if (posicion == 2) {
+                valor2 = valor2 - 1;
+                if (valor2 < 0) {
+                    valor2 = 9;
+                }
+            } else {
+                valor3 = valor3 - 1;
+                if (valor3 < 0) {
+                    valor3 = 9;
+                }
+            }
+            pintarNumeros();
+        }
+
+        // Las imágenes se llaman 0.png, 1.png ... 9.png
+        function pintarNumeros() {
+            document.getElementById("numero1").src = "img/" + valor1 + ".png";
+            document.getElementById("numero2").src = "img/" + valor2 + ".png";
+            document.getElementById("numero3").src = "img/" + valor3 + ".png";
+        }
+
+        function probarCombinacion() {
+            // Si ya se ha probado, no cuenta como intento
+            var combinacion = "[" + valor1 + valor2 + valor3 + "]";
+            if (combinacionesProbadas.indexOf(combinacion) != -1) {
+                document.getElementById("mensajes").innerHTML = "Ya has probado esta combinación";
+                return;
+            }
+            combinacionesProbadas = combinacionesProbadas + combinacion;
+
+            intentos = intentos + 1;
+
+            var pista1 = comprobarNumero(1, valor1, secreto1);
+            var pista2 = comprobarNumero(2, valor2, secreto2);
+            var pista3 = comprobarNumero(3, valor3, secreto3);
+
+            document.getElementById("mensajes").innerHTML = pista1 + "<br>" + pista2 + "<br>" + pista3;
+
+            // Añado el intento al historial
+            filasHistorial = filasHistorial +
+                "<tr>" +
+                "<td>" + intentos + "</td>" +
+                "<td>" + valor1 + " - " + valor2 + " - " + valor3 + "</td>" +
+                "<td>" + pista1 + "<br>" + pista2 + "<br>" + pista3 + "</td>" +
+                "</tr>";
+
+            document.getElementById("historial").innerHTML =
+                "<table border='1'>" +
+                "<tr><th>Intento</th><th>Números</th><th>Resultado</th></tr>" +
+                filasHistorial +
+                "</table>";
+
+            document.getElementById("indicadorIntento").innerHTML = "Intento " + intentos + " de " + maximoIntentos;
+
+            if (valor1 == secreto1 && valor2 == secreto2 && valor3 == secreto3) {
+                var palabra = "intentos";
+                if (intentos == 1) {
+                    palabra = "intento";
+                }
+                document.getElementById("estado").innerHTML =
+                    "¡Enhorabuena! Has abierto la caja fuerte en " + intentos + " " + palabra + ". " + valoracion();
+                document.getElementById("felicitacion").hidden = false;
+                terminarJuego();
+            } else if (intentos == maximoIntentos) {
+                document.getElementById("estado").innerHTML =
+                    "Has gastado los " + maximoIntentos + " intentos. La caja fuerte sigue cerrada.";
+                terminarJuego();
+            } else {
+                document.getElementById("indicadorIntento").innerHTML = "Intento " + (intentos + 1) + " de " + maximoIntentos;
+            }
+        }
+
+        // Devuelve la pista y marca la flecha que hay que pulsar
+        function comprobarNumero(posicion, valor, secreto) {
+            var nombre = "";
+            if (posicion == 1) {
+                nombre = "primer";
+            } else if (posicion == 2) {
+                nombre = "segundo";
+            } else {
+                nombre = "tercer";
+            }
+
+            var flechaArriba = document.getElementById("arriba" + posicion);
+            var flechaAbajo = document.getElementById("abajo" + posicion);
+
+            flechaArriba.style.outline = "";
+            flechaAbajo.style.outline = "";
+
+            if (valor > secreto) {
+                flechaAbajo.style.outline = "5px solid yellow";
+                return "El " + nombre + " número es mayor";
+            } else if (valor < secreto) {
+                flechaArriba.style.outline = "5px solid yellow";
+                return "El " + nombre + " número es menor";
+            } else {
+                // Si acierta, sus flechas desaparecen
+                flechaArriba.style.visibility = "hidden";
+                flechaAbajo.style.visibility = "hidden";
+                return "El " + nombre + " número es correcto";
+            }
+        }
+
+        function valoracion() {
+            if (intentos == 1) {
+                return "Habilidad excelente";
+            } else if (intentos <= 3) {
+                return "Buena intuición";
+            } else {
+                return "Has necesitado esforzarte";
+            }
+        }
+
+        // Al acabar (ganando o perdiendo)
+        function terminarJuego() {
+            ocultarFlechas("hidden");
+            document.getElementById("botonProbar").disabled = true;
+            document.getElementById("botonReiniciar").hidden = false;
+        }
+
+        function ocultarFlechas(visibilidad) {
+            for (var i = 1; i <= 3; i++) {
+                document.getElementById("arriba" + i).style.visibility = visibilidad;
+                document.getElementById("abajo" + i).style.visibility = visibilidad;
+            }
+        }
+
+        // Vuelve a empezar sin recargar la página
+        function reiniciarJuego() {
+            generarCombinacion();
+            intentos = 0;
+
+            valor1 = 0;
+            valor2 = 0;
+            valor3 = 0;
+            pintarNumeros();
+
+            ocultarFlechas("visible");
+            for (var i = 1; i <= 3; i++) {
+                document.getElementById("arriba" + i).style.outline = "";
+                document.getElementById("abajo" + i).style.outline = "";
+            }
+
+            document.getElementById("mensajes").innerHTML = "";
+            document.getElementById("indicadorIntento").innerHTML = "Intento 1 de " + maximoIntentos;
+            document.getElementById("estado").innerHTML = "La caja fuerte está cerrada.";
+            document.getElementById("zonaCombinacion").innerHTML = "";
+            filasHistorial = "";
+            combinacionesProbadas = "";
+            document.getElementById("historial").innerHTML = "";
+
+            document.getElementById("botonProbar").disabled = false;
+            document.getElementById("felicitacion").hidden = true;
+            document.getElementById("botonReiniciar").hidden = true;
+        }
+
+        function mostrarCombinacion() {
+            document.getElementById("zonaCombinacion").innerHTML =
+                "Combinación actual: " + secreto1 + " - " + secreto2 + " - " + secreto3;
+        }
+    </script>
+</body>
+</html>

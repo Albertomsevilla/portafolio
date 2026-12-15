@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Naufragio · La radio</title>
+    <link rel="stylesheet" href="css/fuentes.css">
+    <link rel="stylesheet" href="css/estilo.css">
+    <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+    <script src="js/escenas.js" defer></script>
+    <script src="js/grafo.js" defer></script>
+    <script src="js/juego.js" defer></script>
+</head>
+<body class="escena" data-pagina="radio" data-total="40" data-amb="radio">
+<div class="hud" role="banner">
+  <a class="logo" href="index.html" title="Volver a la portada">NAUFRAGIO</a>
+  <span class="hud-hueco"></span>
+  <div class="hud-botones">
+    <div class="desplegable-mochila">
+      <button type="button" class="hud-btn" data-abrir="mochila" aria-expanded="false" title="Mochila (tecla M)">&#127890;<span>Mochila</span><b class="hud-contador" data-mochila-hud>0/7</b></button>
+      <div class="panel-mochila" hidden><h3>Mochila</h3><div class="mochila" aria-label="Objetos de la mochila"></div></div>
+    </div>
+    <button type="button" class="hud-btn" data-abrir="bloc" title="Bloc de notas (tecla N)">&#128221;<span>Bloc</span></button>
+    <button type="button" class="hud-btn" data-partidas title="Partidas guardadas (tecla G)">&#128190;<span>Partidas</span></button>
+    <button type="button" class="hud-btn" data-sonido title="Sonido ambiente (tecla S)">&#128263;<span>Sonido</span></button>
+    <div class="desplegable-menu">
+      <button type="button" class="hud-btn hud-menu" data-abrir="menu" aria-expanded="false" aria-label="Menú" title="Menú">&#9776;</button>
+      <nav class="panel-menu" aria-label="Menú" hidden></nav>
+    </div>
+  </div>
+</div>
+<div class="flash" aria-hidden="true"></div>
+<header class="hero">
+  <div class="hero-marco"><img class="hero-img" src="img/radio.jpg" alt="Una radio militar antigua con diales, botones y una luz roja encendida"><div class="particulas" data-tipo="polvo" aria-hidden="true"></div><span class="ono" aria-hidden="true">¡KSSSH!</span><button type="button" class="punto-interes" data-i="0" data-titulo="La radio" data-texto="Una radio militar de manivela. El dial va de 1600 a 3200 kHz." data-objeto="" style="left:44%;top:20%;width:44%;height:65%" aria-label="Examinar: La radio"></button><button type="button" class="punto-interes" data-i="1" data-titulo="Las literas" data-texto="Dos literas oxidadas. En el colchón de abajo, rayado con un clavo: «E. M. estuvo aquí»." data-objeto="" style="left:3%;top:7%;width:35%;height:58%" aria-label="Examinar: Las literas"></button><span class="explora-vineta">&#128269; Pasa el ratón por la viñeta: hay cosas que examinar</span><button type="button" class="wilson" data-wilson="radio" style="left:24%;top:71%;width:3.6%" aria-label="Una pelota de vóley con una cara pintada"><img src="img/wilson.png" alt=""></button></div>
+  <div class="hero-texto"><p class="etiqueta">Interior del búnker</p><h1>La radio</h1></div>
+</header>
+<main class="relato">
+<p class="parrafo">¡Clic! El candado se abre. La puerta chirría como si gritara y te recibe un olor a polvo y a metal. Dentro, a la luz de tu antorcha, hay una mesa, dos literas oxidadas y, al fondo, una <b>radio militar</b> enorme con una manivela a un lado.</p>
+<p class="parrafo">Giras la manivela con todas tus fuerzas. Al principio no pasa nada… y de pronto se enciende una lucecita roja y el altavoz escupe un chisporroteo. ¡Funciona! Por el ruido de fondo se cuelan voces lejanas, retazos de conversaciones en idiomas que no entiendes.</p>
+<p class="parrafo">En la pared, rayado sobre el cemento, alguien escribió: <i>«Solo la de socorro. Las demás, NO. — E. M.»</i> En el rincón más oscuro hay una <b>taquilla metálica</b> cerrada con un candado pequeño.</p>
+<nav class="decisiones" aria-label="Decisiones">
+<h2>¿Qué haces?</h2>
+<ol>
+  <li><a class="decision" href="frecuencia.html"><span class="tecla">1</span><span class="texto">Sintonizar una frecuencia</span><span class="flecha" aria-hidden="true">&#10148;</span></a></li>
+  <li><a class="decision" href="taquilla.html"><span class="tecla">2</span><span class="texto">Examinar la taquilla del rincón</span><span class="flecha" aria-hidden="true">&#10148;</span></a></li>
+  <li><a class="decision" href="mapa-isla.html"><span class="tecla">3</span><span class="texto">Volver al mapa de la isla</span><span class="flecha" aria-hidden="true">&#10148;</span></a></li>
+</ol>
+</nav>
+</main>
+<footer class="pie"><a href="index.html">Portada</a><span>Naufragio · Versión IA · Práctica 03 de Lenguaje de Marcas</span></footer>
+<dialog class="cuaderno" aria-label="Viajar por la isla"></dialog>
+<aside class="bloc" aria-label="Bloc de notas" hidden>
+  <header><h2>Bloc de notas</h2><span class="nota-previa"></span><button type="button" class="cerrar-bloc" aria-label="Plegar el bloc">&#8211;</button></header>
+  <div class="minimapa" hidden>
+    <button type="button" class="mm-marco" title="Tu mapa: pulsa para viajar a los lugares descubiertos"><img src="img/mapa-isla.jpg" alt="Tu mapa de la isla"><svg class="niebla" viewBox="0 0 640 360" aria-hidden="true"></svg></button>
+    <p class="mm-leyenda"></p>
+  </div>
+  <nav class="pestanas"><button type="button" data-tab="notas" class="activa">Mis notas</button><button type="button" data-tab="diario">Diario de Elías</button><button type="button" data-tab="mochila">Mochila</button></nav>
+  <div class="tab" data-tab="notas"><textarea aria-label="Tus notas" placeholder="Apunta aquí lo que creas importante: números, nombres, horas, lugares…"></textarea>
+    <p class="ayuda">Truco: selecciona una frase de la historia y pulsa <b>Apuntar</b>. Nadie va a apuntar las pistas por ti.</p>
+    <button type="button" class="borrar-notas">Borrar notas</button></div>
+  <div class="tab" data-tab="diario" hidden></div>
+  <div class="tab" data-tab="mochila" hidden></div>
+</aside>
+<button type="button" class="apuntar" hidden>&#9998; Apuntar</button>
+<div class="avisos" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Naufragio - El mapa de la isla</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div class="pagina">
+<div class="cabecera">
+<span class="marca">N A U F R A G I O</span>
+<span class="etiqueta">Día 2 - Mapa de E. M.</span>
+</div>
+<hr>
+<h1>El mapa de la isla</h1>
+<p>Despliegas la última página del diario. Elías dibujó la isla con todo detalle: la costa, la selva, el río... y cuatro lugares marcados con su letra apretada. Una pequeña <b>x</b> señala la cueva donde estás.</p>
+<div class="aviso"><b>Pulsa sobre el mapa</b> para elegir adónde vas: el faro, el búnker, el acantilado o la laguna.</div>
+<p class="ilustracion"><img src="img/mapa-isla.jpg" width="640" height="360" usemap="#isla" alt="Mapa de la isla dibujado por E. M."></p>
+<map name="isla">
+  <area shape="rect" coords="440,50,520,120" href="faro.html" alt="Faro">
+  <area shape="rect" coords="265,45,375,105" href="bunker.html" alt="Búnker">
+  <area shape="poly" coords="90,125,170,128,230,140,235,222,200,225,145,200,90,150" href="acantilado.html" alt="Acantilado">
+  <area shape="rect" coords="85,222,180,248" href="acantilado.html" alt="Acantilado">
+  <area shape="rect" coords="305,145,370,180" href="cueva.html" alt="Cueva">
+  <area shape="circle" coords="365,245,55" href="laguna.html" alt="Laguna">
+</map>
+<p><small>¿No puedes usar el mapa? Ve directamente al <a href="faro.html">faro</a>, al <a href="bunker.html">búnker</a>, al <a href="acantilado.html">acantilado</a> o a la <a href="laguna.html">laguna</a>.</small></p>
+
+<hr>
+<p class="volver"><a href="index.html">Volver a la portada</a></p>
+<p class="creditos">Naufragio - Elige tu propia aventura - Práctica 03 de Lenguaje de Marcas</p>
+</div>
+</body>
+</html>

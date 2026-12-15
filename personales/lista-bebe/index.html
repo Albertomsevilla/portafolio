@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La lista del bebé</title>
+<meta name="description" content="Lo que les hace falta para el bebé, ordenado por categorías.">
+<meta name="theme-color" content="#24345e">
+<link rel="icon" href="iconos/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="iconos/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Lista del bebé">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<script>
+  /* CONFIGURACIÓN: enlace CSV de la hoja de Google (Archivo → Compartir → Publicar en la web → CSV).
+     Vacío = usa el archivo lista-bebe.csv que va al lado. */
+  const SHEET_CSV_URL = "";
+  /* Enlace de la aplicación web de Apps Script que guarda las reservas (termina en /exec). */
+  /* DEMO PARA EL PORTAFOLIO: no se conecta a la hoja de Google real.
+     Las reservas se guardan solo en este navegador (localStorage). */
+  const RESERVAS_URL = "demo";
+  /* Sustituye al script de Google: responde igual que él, pero guarda en este navegador */
+  (function () {
+    const CLAVE = "demo-portafolio-reservas";
+    const LISTA_CSV = "Categoría,Artículo,Tienda,Precio,Enlace,Conseguido,Imagen\nPara dormir,Saco de dormir de terciopelo «Simba» (beige),Kiabi,\"32,00 €\",https://www.kiabi.es/saco-de-dormir-calido-de-terciopelo-simba-beige_P1328267C1328268,FALSE,img/saco.jpg\nPara dormir,Kit de colecho Tesori 120×60 cm de Cotinfant (beige),El Corte Inglés,\"86,99 €\",https://www.elcorteingles.es/bebes/A51156534-beige-pr-kit-colecho-tesori-120x60-cm-cotinfant/,FALSE,img/colecho.jpg\nPara dormir,Manta arrullo 2 en 1 de Mimuselina (gofre menta),Amazon,\"27,46 €\",https://www.amazon.es/dp/B093T4JDKW,FALSE,img/arrullo.jpg\nPara dormir,Manta de bebé Winnie the Pooh de OVS (blanco roto),Zalando,\"15,96 €\",https://www.zalando.es/ovs-off-blanket-with-winnie-the-pooh-print-manta-de-bebe-off-white-ov053r00g-a11.html,FALSE,img/manta-winnie.jpg\nPara dormir,Manta polar bebé con globos bordados,Zara Home,\"15,99 €\",https://www.zarahome.com/es/manta-polar-bebe-bordado-globos-l40610004?colorId=733,FALSE,img/manta-globos.jpg\nPara dormir,Luz de noche LED para bebé de Auxmir,Amazon,\"14,24 €\",https://www.amazon.es/dp/B0F6L9C7ZB,FALSE,img/luz.jpg\nSalud y cuidados,Termómetro infrarrojo sin contacto de Viproud,Amazon,\"14,99 €\",https://www.amazon.es/dp/B0GJD9K1DM,FALSE,img/termo-bebe.jpg\nSalud y cuidados,Termómetro digital de baño y habitación Philips Avent,Amazon,\"19,90 €\",https://www.amazon.es/dp/B07WKN8NQQ,FALSE,img/termo-hab.jpg\nSalud y cuidados,Lima de uñas eléctrica para bebé de Miniland,Amazon,\"16,91 €\",https://www.amazon.es/dp/B0CW6FGXB5,FALSE,img/lima.jpg\nSalud y cuidados,Set de cuidado e higiene Philips Avent (9 piezas),Primor,\"24,99 €\",https://www.primor.eu/es_es/philips-set-avent-cuidado-e-higiene-del-bebe-147806.html,FALSE,img/higiene.jpg\nBaño y cambio,Cojín reductor de bañera con jarra de Babybebloo (osito),Amazon,\"19,99 €\",https://www.amazon.es/dp/B0FTW5CCW1,FALSE,img/cojin.jpg\nBaño y cambio,Cambiador plastificado Bébé-Jou «Hello Little One» (72×44 cm),Amazon,\"35,95 €\",https://www.amazon.es/dp/B01NCQ7HH8,FALSE,img/cambiador.jpg\nBaño y cambio,\"Pañales, cremas, toallitas…\",Cualquier tienda,,,FALSE,\nEn el coche,Espejo de coche para el asiento trasero de Onco (360°),Amazon,\"14,99 €\",https://www.amazon.es/dp/B01FCMV5RM,FALSE,img/espejo.jpg\n";
+    const leer = () => { try { return JSON.parse(localStorage.getItem(CLAVE) || "{}"); } catch (e) { return {}; } };
+    const guardar = r => { try { localStorage.setItem(CLAVE, JSON.stringify(r)); } catch (e) {} };
+    const publico = r => Object.fromEntries(Object.entries(r).map(([id, v]) => [id, { nombres: v.nombres, compartido: false }]));
+    const respuesta = d => Promise.resolve(new Response(JSON.stringify(d), { headers: { "Content-Type": "application/json" } }));
+    const fetchReal = window.fetch.bind(window);
+    window.fetch = function (url, opciones) {
+      /* La lista de artículos va dentro de la página para que funcione también abriéndola como archivo */
+      if (url === "lista-bebe.csv") return Promise.resolve(new Response(LISTA_CSV));
+      if (typeof url !== "string" || !url.startsWith("demo")) return fetchReal(url, opciones);
+      const r = leer();
+      if (!opciones || opciones.method !== "POST") return respuesta({ reservas: publico(r) });
+      const p = JSON.parse(opciones.body);
+      if (p.accion === "reservar") {
+        if (r[p.id]) return respuesta({ ok: false, error: "ocupado", reservas: publico(r) });
+        const token = Math.random().toString(36).slice(2);
+        r[p.id] = { nombres: [p.nombre], token }; guardar(r);
+        return respuesta({ ok: true, token, reservas: publico(r) });
+      }
+      if (p.accion === "cancelar") {
+        if (!r[p.id] || r[p.id].token !== p.token) return respuesta({ ok: false, error: "no-es-tuya", reservas: publico(r) });
+        delete r[p.id]; guardar(r);
+        return respuesta({ ok: true, reservas: publico(r) });
+      }
+      return respuesta({ ok: false, reservas: publico(r) });
+    };
+  })();
+</script>
+<style>
+/* Concepto: una nana visual. Cabecera de cielo nocturno con móvil de cuna balanceándose;
+   debajo, tarjetas suaves agrupadas por momento del día del bebé, cada categoría con su color pastel. */
+:root {
+  --night: #24345e;
+  --night-2: #3a4f86;
+  --star: #ffe9a8;
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --ink: #26304a;
+  --muted: #6b7591;
+  --line: #e3e7f1;
+  --sleep: #8fa8e0;   --sleep-soft: #e8eefb;
+  --care: #ec9bb2;    --care-soft: #fcebf0;
+  --bath: #7fcbbb;    --bath-soft: #e4f5f1;
+  --car: #f0bf6c;     --car-soft: #fdf2de;
+  --done: #5fa77f;    --done-soft: #e3f3ea;
+  --display: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Nunito", "Segoe UI", system-ui, sans-serif;
+  /* Fondo: estampado suave (estrellas, lunas, nubes, corazones) + manchas de color difuminadas */
+  --pattern: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><g fill-opacity='.32'><polygon transform='translate(30 38)' fill='%23ec9bb2' points='0,-7 2,-2.2 7,-2.2 3,1 4.5,6.5 0,3.3 -4.5,6.5 -3,1 -7,-2.2 -2,-2.2'/><path transform='translate(150 40) rotate(-20)' fill='%23f0bf6c' d='M0,-8 a8,8 0 1,0 6,13 a6.5,6.5 0 1,1 -6,-13z'/><path transform='translate(120 160)' fill='%238fa8e0' d='M-10,4 a5,5 0 0,1 2,-9 a7,7 0 0,1 13,1 a5,5 0 0,1 5,8 z'/><path transform='translate(40 165) rotate(-12)' fill='%23ec9bb2' d='M0,5 C-7,0 -7,-6 -3.5,-6 C-1.5,-6 0,-4 0,-3 C0,-4 1.5,-6 3.5,-6 C7,-6 7,0 0,5z'/><polygon transform='translate(190 115) scale(.7)' fill='%237fcbbb' points='0,-7 2,-2.2 7,-2.2 3,1 4.5,6.5 0,3.3 -4.5,6.5 -3,1 -7,-2.2 -2,-2.2'/><circle cx='88' cy='92' r='2.2' fill='%238fa8e0'/><circle cx='205' cy='200' r='1.8' fill='%23f0bf6c'/><circle cx='72' cy='212' r='1.8' fill='%237fcbbb'/><circle cx='182' cy='14' r='1.6' fill='%23ec9bb2'/></g></svg>");
+  --blobs: radial-gradient(circle at 6% 28%, rgba(236, 155, 178, .20), transparent 30%),
+           radial-gradient(circle at 94% 52%, rgba(127, 203, 187, .20), transparent 30%),
+           radial-gradient(circle at 18% 88%, rgba(240, 191, 108, .18), transparent 28%);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --night: #121a33; --night-2: #23305a;
+    --bg: #161c2e; --surface: #1f2740; --ink: #e8ecf7; --muted: #a3acc6; --line: #2e3858;
+    --sleep-soft: #27325a; --care-soft: #3f2a3a; --bath-soft: #213d3d; --car-soft: #3d3423; --done-soft: #1f3a2d;
+    --pattern: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><g fill-opacity='.16'><polygon transform='translate(30 38)' fill='%23ec9bb2' points='0,-7 2,-2.2 7,-2.2 3,1 4.5,6.5 0,3.3 -4.5,6.5 -3,1 -7,-2.2 -2,-2.2'/><path transform='translate(150 40) rotate(-20)' fill='%23ffe9a8' d='M0,-8 a8,8 0 1,0 6,13 a6.5,6.5 0 1,1 -6,-13z'/><path transform='translate(120 160)' fill='%238fa8e0' d='M-10,4 a5,5 0 0,1 2,-9 a7,7 0 0,1 13,1 a5,5 0 0,1 5,8 z'/><path transform='translate(40 165) rotate(-12)' fill='%23ec9bb2' d='M0,5 C-7,0 -7,-6 -3.5,-6 C-1.5,-6 0,-4 0,-3 C0,-4 1.5,-6 3.5,-6 C7,-6 7,0 0,5z'/><polygon transform='translate(190 115) scale(.7)' fill='%237fcbbb' points='0,-7 2,-2.2 7,-2.2 3,1 4.5,6.5 0,3.3 -4.5,6.5 -3,1 -7,-2.2 -2,-2.2'/><circle cx='88' cy='92' r='2.2' fill='%23ffe9a8'/><circle cx='205' cy='200' r='1.8' fill='%23ffe9a8'/><circle cx='72' cy='212' r='1.8' fill='%237fcbbb'/><circle cx='182' cy='14' r='1.6' fill='%23ec9bb2'/></g></svg>");
+    --blobs: radial-gradient(circle at 6% 28%, rgba(236, 155, 178, .08), transparent 30%),
+             radial-gradient(circle at 94% 52%, rgba(127, 203, 187, .08), transparent 30%),
+             radial-gradient(circle at 18% 88%, rgba(240, 191, 108, .07), transparent 28%);
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background-color: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5;
+  background-image: var(--blobs), var(--pattern);
+  background-attachment: fixed, fixed, fixed, scroll; background-size: 100% 100%, 100% 100%, 100% 100%, 220px 220px;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat; }
+.gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.inner { max-width: 860px; margin: 0 auto; }
+
+/* ---------- Cabecera ---------- */
+.hero {
+  position: relative; overflow: hidden; color: #fff;
+  background: radial-gradient(120% 90% at 80% 0%, var(--night-2) 0%, var(--night) 60%);
+  padding-top: calc(env(safe-area-inset-top, 0px) + 28px); padding-bottom: 88px;
+}
+.hero .inner { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 12px 24px; }
+.hero-text { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding-top: 72px; }
+.eyebrow { font-weight: 800; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--star); }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(2.6rem, 10vw, 4.4rem); line-height: .95; margin: 0; text-wrap: balance; }
+.hero p { margin: 0; max-width: 46ch; color: #d9e0f5; font-size: 1.05rem; }
+.mobile { width: 170px; height: 200px; flex: none; }
+.mobile .sway { transform-origin: 85px 0; animation: sway 6s ease-in-out infinite; }
+.mobile .bob1 { animation: bob 4s ease-in-out infinite; }
+.mobile .bob2 { animation: bob 5s ease-in-out infinite .6s; }
+.mobile .bob3 { animation: bob 4.5s ease-in-out infinite 1.2s; }
+@keyframes sway { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+.stars span { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: var(--star); opacity: .8; animation: twinkle 3s ease-in-out infinite; }
+@keyframes twinkle { 0%,100% { opacity: .25; } 50% { opacity: .95; } }
+/* Borde ondulado de la cabecera: se recorta con una máscara para que debajo se vea el mismo fondo de la página */
+.hero {
+  --wave: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 70' preserveAspectRatio='none'><path d='M0 0 H1440 V30 C1200 64 1000 8 720 38 C420 70 240 0 0 40 Z'/></svg>");
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 69px) no-repeat, var(--wave) bottom / 100% 70px no-repeat;
+          mask: linear-gradient(#000 0 0) top / 100% calc(100% - 69px) no-repeat, var(--wave) bottom / 100% 70px no-repeat;
+}
+
+/* ---------- Resumen ---------- */
+.summary {
+  position: relative; margin-top: -56px; background: var(--surface); border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(36, 52, 94, .12); padding: 18px 20px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px;
+}
+.ring { --p: 0; width: 64px; height: 64px; border-radius: 50%; flex: none; display: grid; place-items: center;
+  background: conic-gradient(var(--done) calc(var(--p) * 1%), var(--line) 0); transition: --p .6s; }
+.ring::after { content: attr(data-label); width: 50px; height: 50px; border-radius: 50%; background: var(--surface);
+  display: grid; place-items: center; font-family: var(--display); font-weight: 600; font-size: .95rem; font-variant-numeric: tabular-nums; }
+.summary-text { flex: 1 1 200px; min-width: 0; }
+.summary-text strong { font-family: var(--display); font-size: 1.2rem; font-weight: 600; display: block; }
+.summary-text span { color: var(--muted); font-size: .92rem; }
+.filters { display: flex; gap: 6px; background: var(--bg); padding: 4px; border-radius: 99px; }
+.filters button { font: inherit; font-weight: 700; font-size: .88rem; border: 0; background: transparent; color: var(--muted);
+  padding: 7px 14px; border-radius: 99px; cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px rgba(36,52,94,.15); }
+.filters button:focus-visible, .card a:focus-visible { outline: 3px solid var(--sleep); outline-offset: 2px; }
+
+/* ---------- Categorías ---------- */
+main { padding-block: 36px 24px; }
+#list { display: flex; flex-direction: column; gap: 40px; }
+.cat { display: flex; flex-direction: column; gap: 16px; }
+.cat-head { display: flex; align-items: center; gap: 14px; }
+.cat-icon { width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center; flex: none; background: var(--soft); color: var(--tone); }
+.cat-icon svg { width: 26px; height: 26px; }
+.cat-head h2 { font-family: var(--display); font-weight: 600; font-size: 1.6rem; margin: 0; line-height: 1.1; }
+.cat-head small { display: block; font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 14px; }
+
+.card {
+  position: relative; background: var(--surface); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 12px;
+  border: 1px solid var(--line); border-top: 4px solid var(--tone); transition: transform .2s, box-shadow .2s;
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(36, 52, 94, .10); }
+.card .name { font-weight: 800; font-size: 1.05rem; line-height: 1.3; }
+.photo { margin: -18px -18px 0; aspect-ratio: 4 / 3; max-width: calc(100% + 36px); background: #fff; border-radius: 13px 13px 0 0;
+  overflow: hidden; display: grid; place-items: center; border-bottom: 1px solid var(--line); }
+.photo img { width: 100%; height: 100%; object-fit: contain; padding: 14px; display: block; }
+.photo.ph { background: var(--soft); color: var(--tone); }
+.photo.ph svg { width: 64px; height: 64px; opacity: .8; }
+.card.reserved .photo img { filter: grayscale(1); opacity: .55; }
+.undo { font: inherit; font-size: .85rem; font-weight: 700; align-self: flex-start; padding: 6px 12px; border-radius: 99px;
+  border: 1.5px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
+.undo.confirm { border-color: #c2416a; color: #c2416a; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+.tag { font-size: .8rem; font-weight: 700; padding: 3px 10px; border-radius: 99px; background: var(--soft); color: var(--ink); }
+.tag.price { font-variant-numeric: tabular-nums; background: transparent; border: 1.5px solid var(--line); }
+.card a.go {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; font-weight: 800; font-size: .92rem;
+  padding: 10px 14px; border-radius: 12px; background: var(--ink); color: var(--surface);
+}
+.card a.go:hover { background: var(--tone); color: #1d2440; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.actions a { flex: 1 1 120px; }
+.card a.pick { display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; font-weight: 800; font-size: .92rem;
+  padding: 10px 14px; border-radius: 12px; background: var(--soft); color: var(--ink); border: 1.5px solid var(--tone); }
+.card a.pick:hover { background: var(--tone); color: #1d2440; }
+.card a.pick svg { width: 18px; height: 18px; }
+.card a:focus-visible, .card button:focus-visible, .card input:focus-visible { outline: 3px solid var(--tone); outline-offset: 2px; }
+.card button { font: inherit; cursor: pointer; }
+.card button.pick { flex: 1 1 120px; font-weight: 800; font-size: .92rem; padding: 10px 14px; border-radius: 12px;
+  background: var(--soft); color: var(--ink); border: 1.5px solid var(--tone); }
+.card button.pick:hover { background: var(--tone); color: #1d2440; }
+.reserve { display: flex; flex-direction: column; gap: 8px; }
+.reserve label { font-size: .85rem; font-weight: 700; color: var(--muted); }
+.reserve input { font: inherit; font-size: 1rem; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--line);
+  background: var(--bg); color: var(--ink); width: 100%; }
+.reserve .row { display: flex; gap: 8px; }
+.reserve .ok { flex: 1; font-weight: 800; padding: 10px 14px; border-radius: 12px; border: 0; background: var(--ink); color: var(--surface); }
+.reserve .ok[disabled] { opacity: .6; cursor: default; }
+.reserve .cancel { font-weight: 700; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: transparent; color: var(--muted); }
+.reserve .err { font-size: .85rem; color: #c2416a; margin: 0; }
+.card.reserved { background: var(--soft); border-top-color: var(--line); }
+.card.reserved .name { color: var(--muted); }
+.locked { display: flex; align-items: center; gap: 8px; font-weight: 800; color: var(--ink); }
+.locked svg { width: 18px; height: 18px; flex: none; color: var(--tone); }
+.locked span { min-width: 0; overflow-wrap: anywhere; }
+.locked small { display: block; font-weight: 600; color: var(--muted); font-size: .8rem; }
+.reserve .hint { margin: -2px 0 2px; font-size: .8rem; color: var(--muted); }
+/* Celebración al reservar */
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 50; }
+.confetti span { position: absolute; top: -24px; left: var(--x); font-size: var(--s); color: var(--c); line-height: 1;
+  animation: caer var(--d) cubic-bezier(.25,.6,.4,1) var(--w) forwards; opacity: 0; }
+@keyframes caer {
+  0% { transform: translate(0, 0) rotate(0); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translate(var(--dx), 105vh) rotate(var(--r)); opacity: .9; }
+}
+.toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 24px); z-index: 60;
+  transform: translate(-50%, 20px); opacity: 0; transition: opacity .3s, transform .3s;
+  width: max-content; max-width: calc(100vw - 32px); background: var(--night); color: #fff; border-radius: 16px;
+  padding: 14px 20px; box-shadow: 0 12px 30px rgba(20, 28, 54, .35); text-align: center; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast strong { font-family: var(--display); font-weight: 600; font-size: 1.15rem; display: block; color: var(--star); }
+.toast span { font-size: .92rem; color: #d9e0f5; display: block; }
+.toast .wa { margin-top: 10px; }
+.toast .cerrar { position: absolute; top: 6px; right: 10px; background: none; border: 0; color: #d9e0f5; font-size: 1.3rem; line-height: 1; cursor: pointer; padding: 4px; }
+/* Botón de WhatsApp (verde oscuro para que el texto blanco se lea bien) */
+a.wa { display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; font-weight: 800; font-size: .9rem;
+  padding: 10px 14px; border-radius: 12px; background: #1a7f4b; color: #fff; }
+a.wa:hover { background: #156b3f; }
+a.wa:focus-visible { outline: 3px solid #7fcbbb; outline-offset: 2px; }
+a.wa svg { width: 18px; height: 18px; flex: none; }
+@media (prefers-reduced-motion: reduce) { .confetti { display: none; } .toast { transition: none; } }
+.notice { margin: 16px 0 0; font-size: .9rem; color: var(--muted); text-align: center; }
+.how { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; margin-top: 28px; }
+.how div { display: flex; gap: 12px; align-items: flex-start; }
+.how b { font-family: var(--display); font-weight: 600; width: 32px; height: 32px; border-radius: 50%; flex: none; display: grid; place-items: center; background: var(--sleep-soft); color: var(--ink); }
+.how p { margin: 0; font-size: .92rem; color: var(--muted); }
+.how p strong { color: var(--ink); }
+.card .anywhere { font-size: .88rem; color: var(--muted); font-weight: 600; }
+.card.done { border-top-color: var(--done); background: var(--done-soft); }
+.card.done .name { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--done); }
+.stamp { align-self: flex-start; font-family: var(--display); font-weight: 600; font-size: .95rem; color: var(--done);
+  border: 2px solid var(--done); border-radius: 10px; padding: 4px 12px; transform: rotate(-3deg); }
+
+.cat.sleep { --tone: var(--sleep); --soft: var(--sleep-soft); }
+.cat.care  { --tone: var(--care);  --soft: var(--care-soft); }
+.cat.bath  { --tone: var(--bath);  --soft: var(--bath-soft); }
+.cat.car   { --tone: var(--car);   --soft: var(--car-soft); }
+
+.msg { color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px; margin: 0; text-align: center; }
+footer { padding-block: 8px 48px; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 48px); color: var(--muted); font-size: .88rem; text-align: center; }
+footer svg { width: 22px; height: 22px; color: var(--care); vertical-align: -5px; }
+
+@media (max-width: 560px) {
+  .hero .inner { grid-template-columns: 1fr; }
+  .mobile { position: absolute; right: -8px; top: -28px; width: 120px; height: 150px; opacity: .9; }
+  .hero-text { padding-top: 96px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mobile .sway, .mobile .bob1, .mobile .bob2, .mobile .bob3, .stars span { animation: none; }
+  .card, .ring { transition: none; }
+}
+</style>
+</head>
+<body>
+<div style="position:sticky;top:0;z-index:50;background:#24345e;color:#ffe9a8;font:600 14px Nunito,system-ui,sans-serif;text-align:center;padding:9px 14px">Versión de demostración: las reservas de prueba se guardan solo en este navegador y no afectan a la lista real. · <a href="../../index.html#personales" style="color:#fff">Volver al portafolio</a></div>
+
+
+<header class="hero gutter">
+  <div class="stars" aria-hidden="true" id="stars"></div>
+  <div class="inner">
+    <div class="hero-text">
+      <span class="eyebrow">El bebé ya viene en camino</span>
+      <h1>La lista del bebé</h1>
+      <p>Lo que nos hace falta para la llegada del bebé. Elige lo que quieras regalar, pon tu nombre y quedará reservado para que nadie lo repita. Si lo regaláis entre varios, poned todos los nombres.</p>
+    </div>
+    <svg class="mobile" viewBox="0 0 170 200" aria-hidden="true">
+      <line x1="85" y1="0" x2="85" y2="34" stroke="#c9d3ef" stroke-width="2"/>
+      <g class="sway">
+        <path d="M20 40 Q85 22 150 40" fill="none" stroke="#c9d3ef" stroke-width="3" stroke-linecap="round"/>
+        <g class="bob1">
+          <line x1="28" y1="38" x2="28" y2="100" stroke="#c9d3ef" stroke-width="1.5"/>
+          <path d="M28 100 a18 18 0 1 0 14 -29 a14 14 0 1 1 -14 29z" fill="#ffe9a8"/>
+        </g>
+        <g class="bob2">
+          <line x1="85" y1="31" x2="85" y2="128" stroke="#c9d3ef" stroke-width="1.5"/>
+          <path d="M85 128 l6.5 13 14.5 2 -10.5 10 2.5 14.5 -13 -7 -13 7 2.5 -14.5 -10.5 -10 14.5 -2z" fill="#f4c6d3"/>
+        </g>
+        <g class="bob3">
+          <line x1="142" y1="38" x2="142" y2="86" stroke="#c9d3ef" stroke-width="1.5"/>
+          <path d="M127 102 a15 15 0 0 1 28 -6 a11 11 0 0 1 3 21 h-30 a10 10 0 0 1 -1 -15z" fill="#bfe6dc"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<div class="gutter">
+  <div class="inner">
+    <div class="summary" aria-live="polite">
+      <div class="ring" id="ring" data-label="0%"></div>
+      <div class="summary-text">
+        <strong id="sum-title">Cargando la lista…</strong>
+        <span id="sum-sub"></span>
+      </div>
+    </div>
+    <div class="how">
+      <div><b>1</b><p><strong>Elige</strong> algo de la lista que te apetezca regalar.</p></div>
+      <div><b>2</b><p><strong>Pulsa «Lo regalo yo»</strong> y escribe tu nombre (o los de todos, si es entre varios).</p></div>
+      <div><b>3</b><p><strong>Queda reservado</strong> y nadie más puede cogerlo.</p></div>
+    </div>
+    <p class="notice" id="notice" aria-live="polite"></p>
+    <main id="list-wrap"><div id="list"><p class="msg">Cargando la lista…</p></div></main>
+  </div>
+</div>
+
+<footer class="gutter">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8.1 3.3 4.5 6.9 4.5c2 0 3.4 1.1 5.1 3 1.7-1.9 3.1-3 5.1-3 3.6 0 5.9 3.6 4.4 7.2C19.5 16.4 12 21 12 21z"/></svg>
+  Gracias por ayudarnos.
+</footer>
+
+<script>
+const ICONS = {
+  sleep: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>',
+  care:  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8.1 3.3 4.5 6.9 4.5c2 0 3.4 1.1 5.1 3 1.7-1.9 3.1-3 5.1-3 3.6 0 5.9 3.6 4.4 7.2C19.5 16.4 12 21 12 21z"/></svg>',
+  bath:  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5S5 10.2 5 14.5a7 7 0 0 0 14 0C19 10.2 12 2.5 12 2.5z"/></svg>',
+  car:   '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.2 6.6A2 2 0 0 1 7.1 5.2h9.8a2 2 0 0 1 1.9 1.4L20.5 11H21a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-1.2a2.8 2.8 0 0 1-5.6 0H9.8a2.8 2.8 0 0 1-5.6 0H3a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1h.5zM6 11h12l-1.2-3.8H7.2z"/></svg>',
+};
+const CAT_STYLE = [
+  [/dorm|noche|cuna/, "sleep"], [/salud|cuid|higien/, "care"], [/ba[ñn]o|cambio|aseo/, "bath"], [/coche|paseo|viaje/, "car"],
+];
+const SUBTITLES = { sleep: "Para que duerma calentito", care: "Para cuidarle bien", bath: "Baños y cambios de pañal", car: "Para ir de paseo" };
+
+// Estrellas de la cabecera
+(() => {
+  const box = document.getElementById("stars");
+  for (let i = 0; i < 28; i++) {
+    const s = document.createElement("span");
+    s.style.left = (Math.random() * 100) + "%";
+    s.style.top = (Math.random() * 75) + "%";
+    s.style.animationDelay = (Math.random() * 3).toFixed(2) + "s";
+    if (Math.random() > .75) { s.style.width = s.style.height = "4px"; }
+    box.append(s);
+  }
+})();
+
+function parseCSV(text) {
+  const rows = []; let row = [], field = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) {
+      if (ch === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else q = false; }
+      else field += ch;
+    } else if (ch === '"') q = true;
+    else if (ch === ",") { row.push(field); field = ""; }
+    else if (ch === "\n" || ch === "\r") {
+      if (ch === "\r" && text[i + 1] === "\n") i++;
+      row.push(field); rows.push(row); row = []; field = "";
+    } else field += ch;
+  }
+  if (field || row.length) { row.push(field); rows.push(row); }
+  return rows.filter(r => r.some(c => c.trim() !== ""));
+}
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").trim().toLowerCase();
+const isYes = v => ["true", "verdadero", "si", "x", "1", "ya", "conseguido"].includes(norm(v || ""));
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function styleFor(cat) { const n = norm(cat); for (const [re, k] of CAT_STYLE) if (re.test(n)) return k; return "sleep"; }
+
+let ITEMS = [], reservas = {}, reservasOk = false, openForm = null, formError = "";
+const LOCK = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>';
+const slug = s => norm(s).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);
+function savedName() { try { return localStorage.getItem("demo-lista-bebe-nombre") || ""; } catch (e) { return ""; } }
+// Acepta el formato nuevo { nombres, compartido } y el antiguo (solo el nombre)
+function setReservas(x) {
+  const out = {};
+  for (const [id, v] of Object.entries(x || {})) {
+    if (typeof v === "string") out[id] = { nombres: [v], compartido: false };
+    else if (v && Array.isArray(v.nombres) && v.nombres.length) out[id] = { nombres: v.nombres.map(String), compartido: !!v.compartido };
+  }
+  reservas = out;
+}
+const juntar = l => l.length < 2 ? (l[0] || "") : l.slice(0, -1).join(", ") + " y " + l[l.length - 1];
+
+// Código anónimo de este móvil/navegador (sale en el Historial de la hoja para detectar a quien reserva con varios nombres)
+let DISPOSITIVO = "";
+try { DISPOSITIVO = localStorage.getItem("demo-lista-bebe-dispositivo") || ""; } catch (e) {}
+if (!/^m-[0-9a-f]{6}$/.test(DISPOSITIVO)) {
+  const b = new Uint8Array(3); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(b) : b.forEach((_, i) => b[i] = Math.random() * 256);
+  DISPOSITIVO = "m-" + [...b].map(x => x.toString(16).padStart(2, "0")).join("");
+  try { localStorage.setItem("demo-lista-bebe-dispositivo", DISPOSITIVO); } catch (e) {}
+}
+
+// Reservas hechas desde este dispositivo: { idArticulo: { token, nombre } }. El token permite deshacerlas.
+let mine = {}; try { mine = JSON.parse(localStorage.getItem("demo-lista-bebe-mias") || "{}") || {}; } catch (e) {}
+function saveMine() { try { localStorage.setItem("demo-lista-bebe-mias", JSON.stringify(mine)); } catch (e) {} }
+
+// Lluvia de estrellitas, corazones y lunas + mensaje de gracias
+// Enlace de WhatsApp con el mensaje ya escrito. Sin número: cada uno elige el chat del padre, la madre o el grupo.
+const WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7a11.5 11.5 0 0 1-4.4-3.9c-.3-.5-1.1-1.6-1.1-3s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6 0l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.4z"/></svg>';
+function botonWhatsApp(articulo, nombre) {
+  const varios = / y |,/.test(nombre);
+  // Sin emojis: al pasar por el enlace de WhatsApp algunos móviles los muestran como «?»
+  const texto = `¡Hola! ${varios ? "Hemos" : "He"} reservado «${articulo}» de la lista del bebé.\nA nombre de: ${nombre}`;
+  const a = el("a", "wa");
+  a.innerHTML = WA_ICON;
+  a.append(document.createTextNode("Avisar a los papás por WhatsApp"));
+  a.href = "https://api.whatsapp.com/send?text=" + encodeURIComponent(texto);
+  a.target = "_blank"; a.rel = "noopener";
+  return a;
+}
+
+function celebrar(nombre, articulo) {
+  const formas = ["★", "♥", "☾", "★", "✦"];
+  const colores = ["#ffe9a8", "#f4c6d3", "#bfe6dc", "#8fa8e0", "#ec9bb2", "#f0bf6c"];
+  const box = el("div", "confetti"); box.setAttribute("aria-hidden", "true");
+  for (let i = 0; i < 46; i++) {
+    const s = el("span", null, formas[i % formas.length]);
+    s.style.setProperty("--x", (Math.random() * 100) + "vw");
+    s.style.setProperty("--dx", ((Math.random() - .5) * 160) + "px");
+    s.style.setProperty("--r", ((Math.random() - .5) * 720) + "deg");
+    s.style.setProperty("--s", (14 + Math.random() * 18) + "px");
+    s.style.setProperty("--c", colores[i % colores.length]);
+    s.style.setProperty("--d", (2.2 + Math.random() * 1.6) + "s");
+    s.style.setProperty("--w", (Math.random() * .6) + "s");
+    box.append(s);
+  }
+  document.body.append(box);
+  setTimeout(() => box.remove(), 4800);
+
+  document.querySelectorAll(".toast").forEach(t => t.remove());
+  const t = el("div", "toast"); t.setAttribute("role", "status");
+  t.append(el("strong", null, `¡Gracias, ${nombre}!`), el("span", null, `«${articulo}» queda reservado a vuestro nombre.`.replace("vuestro", / y |,/.test(nombre) ? "vuestro" : "tu")));
+  document.body.append(t);
+  requestAnimationFrame(() => requestAnimationFrame(() => t.classList.add("show")));
+  t.append(botonWhatsApp(articulo, nombre));
+  const x = el("button", "cerrar", "×"); x.type = "button"; x.setAttribute("aria-label", "Cerrar mensaje");
+  const cerrar = () => { t.classList.remove("show"); setTimeout(() => t.remove(), 400); };
+  x.onclick = cerrar;
+  t.append(x);
+  setTimeout(cerrar, 15000);
+}
+
+async function cancelar(it, btn) {
+  if (!btn.classList.contains("confirm")) {
+    btn.classList.add("confirm"); btn.textContent = "¿Seguro? Pulsa otra vez para quitarla";
+    setTimeout(() => { if (btn.isConnected) { btn.classList.remove("confirm"); btn.textContent = "Ya no lo regalo"; } }, 5000);
+    return;
+  }
+  btn.disabled = true; btn.textContent = "Quitando…";
+  let msg = "";
+  try {
+    const res = await fetch(RESERVAS_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ accion: "cancelar", id: it.id, token: mine[it.id].token, articulo: it.name, dispositivo: DISPOSITIVO }) });
+    const data = await res.json();
+    if (data.reservas) setReservas(data.reservas);
+    if (data.ok || data.error === "no-es-tuya") { delete mine[it.id]; saveMine(); }
+    else msg = "No se ha podido quitar la reserva. Inténtalo otra vez.";
+  } catch (e) {
+    msg = "No se ha podido quitar la reserva. Revisa la conexión.";
+  }
+  render();
+  if (msg) document.getElementById("notice").textContent = msg;
+}
+
+function toItems(rows) {
+  const head = rows[0].map(norm);
+  const col = name => head.indexOf(norm(name));
+  const c = { cat: col("Categoría"), name: col("Artículo"), store: col("Tienda"), price: col("Precio"), url: col("Enlace"), done: col("Conseguido"), img: col("Imagen") };
+  return rows.slice(1).map(r => ({
+    cat: (r[c.cat] || "Otros").trim(), name: (r[c.name] || "").trim(), store: (r[c.store] || "").trim(),
+    price: (r[c.price] || "").trim(), url: (r[c.url] || "").trim(), done: isYes(r[c.done]),
+    img: c.img >= 0 ? (r[c.img] || "").trim() : "",
+  })).filter(i => i.name).map(i => ({ ...i, id: slug(i.name), open: /pa[ñn]al/.test(norm(i.name)) }));
+}
+
+async function loadReservas() {
+  if (!RESERVAS_URL) return;
+  try {
+    const res = await fetch(RESERVAS_URL + "?t=" + Date.now());
+    const data = await res.json();
+    setReservas(data.reservas || {}); reservasOk = true;
+  } catch (e) { reservasOk = false; }
+  if (ITEMS.length) render();
+}
+loadReservas();
+setInterval(() => { if (!openForm && document.visibilityState === "visible") loadReservas(); }, 60000);
+
+function render() {
+  const groups = new Map();
+  for (const it of ITEMS) { if (!groups.has(it.cat)) groups.set(it.cat, []); groups.get(it.cat).push(it); }
+  const list = document.getElementById("list");
+  list.replaceChildren();
+  let shown = 0;
+  for (const [cat, its] of groups) {
+    const visible = its.filter(i => !i.done).sort((a, b) => (!!reservas[a.id]) - (!!reservas[b.id]));
+    if (!visible.length) continue;
+    const k = styleFor(cat);
+    const sec = el("section", "cat " + k);
+    const head = el("div", "cat-head");
+    const icon = el("div", "cat-icon"); icon.innerHTML = ICONS[k]; icon.setAttribute("aria-hidden", "true");
+    const ht = el("div");
+    const left = its.filter(i => !i.done && !i.open && !reservas[i.id]).length;
+    ht.append(el("small", null, left ? `${SUBTITLES[k]} · faltan ${left}` : `${SUBTITLES[k]} · ¡completo!`));
+    ht.append(el("h2", null, cat));
+    head.append(icon, ht);
+    const grid = el("div", "grid");
+    for (const it of visible) {
+      const card = el("article", "card" + (it.done ? " done" : ""));
+      const photo = el("div", "photo");
+      if (/^img\/[\w-]+\.(jpe?g|png|webp)$/i.test(it.img)) {
+        const im = el("img"); im.src = it.img; im.alt = ""; im.loading = "lazy"; im.decoding = "async";
+        im.width = 600; im.height = 600;
+        im.onerror = () => { photo.classList.add("ph"); photo.innerHTML = ICONS[k]; };
+        photo.append(im);
+      } else { photo.classList.add("ph"); photo.innerHTML = ICONS[k]; photo.setAttribute("aria-hidden", "true"); }
+      card.append(photo);
+      card.append(el("div", "name", it.name));
+      const tags = el("div", "tags");
+      if (it.store) tags.append(el("span", "tag", it.store));
+      if (tags.childNodes.length) card.append(tags);
+      const r = reservas[it.id];
+      const isMine = !!(r && mine[it.id] && r.nombres.includes(mine[it.id].nombre));
+      if (it.open) {
+        card.append(el("span", "anywhere", "Cualquier marca vale: siempre hace falta, no hace falta reservar"));
+      } else if (r) {
+        card.classList.add("reserved");
+        const lk = el("div", "locked");
+        lk.innerHTML = LOCK;
+        const quien = juntar(r.nombres);
+        const t = el("span", null, isMine ? "Lo regalas tú" : "Reservado por " + quien);
+        t.append(el("small", null, isMine ? "A nombre de " + quien + ". Nadie más puede elegirlo" : "Ya no se puede elegir"));
+        lk.append(t);
+        card.append(lk);
+        if (isMine) {
+          card.append(botonWhatsApp(it.name, quien));
+          const u = el("button", "undo", "Ya no lo regalo");
+          u.type = "button";
+          u.setAttribute("aria-label", "Quitar mi reserva de " + it.name);
+          u.onclick = () => cancelar(it, u);
+          card.append(u);
+        }
+      } else if (openForm === it.id) {
+        card.append(reserveForm(it));
+      }
+      if (!r && openForm !== it.id) {
+        const actions = el("div", "actions");
+        if (!it.open && RESERVAS_URL && reservasOk) {
+          const pick = el("button", "pick", "Lo regalo yo");
+          pick.type = "button";
+          pick.setAttribute("aria-label", "Reservar " + it.name);
+          pick.onclick = () => { openForm = it.id; formError = ""; render(); };
+          actions.append(pick);
+        }
+        if (/^https:\/\//i.test(it.url)) {
+          const a = el("a", "go", "Ver producto →");
+          a.href = it.url; a.target = "_blank"; a.rel = "noopener";
+          a.setAttribute("aria-label", "Ver " + it.name + (it.store ? " en " + it.store : ""));
+          actions.append(a);
+        }
+        if (actions.childNodes.length) card.append(actions);
+      }
+      grid.append(card);
+      shown++;
+    }
+    sec.append(head, grid);
+    list.append(sec);
+  }
+  if (!shown) list.append(el("p", "msg", "¡Ya lo tienen todo! Gracias a todos."));
+
+  const pool = ITEMS.filter(i => !i.open);
+  const done = pool.filter(i => i.done || reservas[i.id]).length, total = pool.length;
+  const pct = total ? Math.round(done / total * 100) : 0;
+  const ring = document.getElementById("ring");
+  ring.style.setProperty("--p", pct); ring.dataset.label = pct + "%";
+  document.getElementById("sum-title").textContent = total - done ? `Quedan ${total - done} cosas por regalar` : "¡Ya está todo reservado!";
+  document.getElementById("sum-sub").textContent = done ? `${done} de ${total} ya están reservadas. Gracias.` : "Todavía no se ha reservado nada: ¡estrénala tú!";
+  document.getElementById("notice").textContent = !RESERVAS_URL ? "" :
+    reservasOk ? "" : "Ahora mismo no se pueden cargar las reservas. Recarga la página en un momento.";
+}
+
+function reserveForm(it) {
+  const f = el("form", "reserve");
+  const inId = "nombre-" + it.id;
+  const lab = el("label", null, "¿Quién lo regala?"); lab.htmlFor = inId;
+  const inp = el("input"); inp.id = inId; inp.maxLength = 60; inp.required = true; inp.autocomplete = "name";
+  inp.placeholder = "Tu nombre"; inp.value = savedName();
+  const hint = el("p", "hint", "Si lo regaláis entre varios, poned todos los nombres: «Ana y Pedro».");
+  f.append(lab, inp, hint);
+  const row = el("div", "row");
+  const ok = el("button", "ok", "Reservar"); ok.type = "submit";
+  const cancel = el("button", "cancel", "Cancelar"); cancel.type = "button";
+  cancel.onclick = () => { openForm = null; render(); };
+  row.append(ok, cancel);
+  f.append(row);
+  if (formError) f.append(el("p", "err", formError));
+  f.onsubmit = async ev => {
+    ev.preventDefault();
+    const nombre = inp.value.trim();
+    if (!nombre) { inp.focus(); return; }
+    ok.disabled = true; ok.textContent = "Reservando…";
+    try { localStorage.setItem("demo-lista-bebe-nombre", nombre); } catch (e) {}
+    try {
+      const res = await fetch(RESERVAS_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ accion: "reservar", id: it.id, nombre, articulo: it.name, dispositivo: DISPOSITIVO }) });
+      const data = await res.json();
+      if (data.reservas) setReservas(data.reservas);
+      if (data.ok) {
+        if (data.token && reservas[it.id]) { mine[it.id] = { token: data.token, nombre: reservas[it.id].nombres[0] }; saveMine(); }
+        openForm = null; formError = "";
+        celebrar(nombre, it.name);
+      }
+      else if (data.error === "ocupado") { openForm = null; }
+      else formError = "No se ha podido reservar. Inténtalo otra vez.";
+    } catch (e) {
+      formError = "No se ha podido reservar. Revisa la conexión e inténtalo otra vez.";
+    }
+    render();
+  };
+  setTimeout(() => inp.focus(), 0);
+  return f;
+}
+
+async function load() {
+  const sources = [SHEET_CSV_URL && SHEET_CSV_URL + (SHEET_CSV_URL.includes("?") ? "&" : "?") + "t=" + Date.now(), "lista-bebe.csv"].filter(Boolean);
+  for (const src of sources) {
+    try {
+      const res = await fetch(src, { cache: "no-store" });
+      if (!res.ok) continue;
+      const rows = parseCSV(await res.text());
+      if (rows.length > 1) { ITEMS = toItems(rows); render(); return; }
+    } catch (e) {}
+  }
+  document.getElementById("list").replaceChildren(el("p", "msg", "No se ha podido cargar la lista. Recarga la página en un momento."));
+  document.getElementById("sum-title").textContent = "Sin conexión";
+}
+load();
+</script>
+</body>
+</html>

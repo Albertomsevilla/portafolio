@@ -1,0 +1,172 @@
+/* Hoja de estilos de la aventura Naufragio */
+
+body {
+    background-color: #0e2433;
+    color: #efe6d2;
+    font-family: Georgia, serif;
+    font-size: 19px;
+}
+
+/* Contenedor de toda la página */
+.pagina {
+    width: 70%;
+    margin: 0 auto;
+}
+
+/* Cabecera de arriba */
+.cabecera {
+    font-size: 14px;
+    color: #8fb3c4;
+}
+
+.marca {
+    margin-right: 15px;
+    font-weight: bold;
+}
+
+.etiqueta {
+    font-style: italic;
+}
+
+h1 {
+    color: #ffd98a;
+    font-size: 40px;
+}
+
+h3 {
+    color: #ffd98a;
+    font-size: 22px;
+}
+
+p {
+    line-height: 1.5em;
+}
+
+a {
+    color: #ffd98a;
+}
+
+/* rollover: los enlaces cambian de color al pasar el ratón */
+a:hover {
+    color: white;
+}
+
+/* Imágenes de cada escena */
+.ilustracion {
+    text-align: center;
+}
+
+.ilustracion img {
+    border: 4px solid #1d4a5e;
+}
+
+/* rollover: el borde de la imagen cambia de color */
+.ilustracion img:hover {
+    border-color: #ffd98a;
+}
+
+/* Lista de opciones para elegir */
+.opciones {
+    list-style-type: none;
+    padding: 0;
+}
+
+.opciones li {
+    background-color: #1d4a5e;
+    border-left: 6px solid #ffd98a;
+    padding: 14px;
+    margin-bottom: 8px;
+}
+
+/* rollover: la opción cambia de color */
+.opciones li:hover {
+    background-color: #a8571c;
+}
+
+.opcion {
+    color: #fff3d6;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* Botones de las pruebas */
+.botones {
+    text-align: center;
+}
+
+/* Recuadros */
+.aviso {
+    background-color: #14313f;
+    border: 1px solid #2f5568;
+    padding: 18px;
+    margin: 20px 0;
+}
+
+/* Páginas del diario de Elías */
+.papel {
+    background-color: #e9dcb8;
+    color: #2e2214;
+    font-family: "Courier New", monospace;
+    font-size: 16px;
+    padding: 22px;
+    margin: 20px 0;
+}
+
+/* Pruebas en las que hay que escribir un código */
+.reto {
+    background-color: #14313f;
+    color: #ffd98a;
+    border: 2px dashed #ffd98a;
+    text-align: center;
+    padding: 22px;
+    margin: 20px 0;
+}
+
+/* Prueba del fuego */
+.materiales {
+    margin: 0 auto;
+}
+
+.materiales td {
+    text-align: center;
+    padding: 6px;
+}
+
+.materiales img {
+    border: 4px solid #1d4a5e;
+}
+
+.materiales img:hover {
+    border-color: #ffd98a;
+}
+
+/* Finales */
+.final {
+    text-align: center;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.bueno {
+    color: #7fd18b;
+}
+
+.malo {
+    color: #ff8a7a;
+}
+
+.secreto {
+    color: #d9a6ff;
+}
+
+/* Pie de página */
+.volver {
+    text-align: center;
+    font-size: 15px;
+}
+
+.creditos {
+    text-align: center;
+    font-size: 12px;
+    color: #8fb3c4;
+}

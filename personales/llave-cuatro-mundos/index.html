@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Llave de los Cuatro Mundos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css?v=20261209c">
+</head>
+<body>
+
+  <!-- ===== PORTADA: lo primero que se ve (y el ▶ desbloquea el sonido) ===== -->
+  <section id="pantalla-portada" class="pantalla pantalla-portada">
+    <img class="portada-fondo" src="img/mapa.jpg" alt="" draggable="false">
+    <h1 class="portada-titulo">La Llave <span>de los</span> Cuatro Mundos</h1>
+    <img class="portada-elsa" src="img/historia/elsa_hola.png" alt="Elsa Bio" draggable="false">
+    <img class="portada-paquito" src="img/historia/paquito_malo.png" alt="Paquito el Aburrido" draggable="false">
+    <div class="portada-centro">
+      <img class="portada-cofre" src="img/cofre/cofre_cerrado.png" alt="El Gran Cofre" draggable="false">
+      <button id="btn-jugar" class="boton boton-si portada-jugar" title="¡A jugar!">▶</button>
+    </div>
+  </section>
+
+  <!-- ===== PANTALLA 1: ¿Quién juega? ===== -->
+  <section id="pantalla-perfiles" class="pantalla" hidden>
+    <h1 class="titulo">La Llave de los Cuatro Mundos</h1>
+    <p class="subtitulo">¿Quién va a jugar?</p>
+    <div id="lista-perfiles" class="lista-perfiles"></div>
+  </section>
+
+  <!-- ===== PANTALLA 2: Crear / cambiar el avatar ===== -->
+  <section id="pantalla-avatar" class="pantalla" hidden>
+    <div class="creador">
+      <!-- Izquierda: el avatar grande -->
+      <div class="creador-vista">
+        <canvas id="avatar-grande" width="340" height="640"></canvas>
+        <input id="nombre" class="nombre" type="text" maxlength="14" placeholder="Nombre" autocomplete="off">
+        <!-- chico o chica: para el diploma («Héroe» o «Heroína de los Cuatro Mundos») -->
+        <div id="elegir-heroe" class="elegir-heroe">
+          <button class="boton-heroe" data-heroe="chico" title="Chico">👦<span>Chico</span></button>
+          <button class="boton-heroe" data-heroe="chica" title="Chica">👧<span>Chica</span></button>
+        </div>
+      </div>
+
+      <!-- Derecha: pestañas y opciones -->
+      <div class="creador-panel">
+        <div id="pestanas" class="pestanas"></div>
+        <div id="opciones" class="opciones"></div>
+        <div class="creador-botones">
+          <button id="btn-azar" class="boton boton-azar" title="Sorpréndeme">🎲</button>
+          <button id="btn-cancelar" class="boton boton-no" title="Volver sin guardar">✖</button>
+          <button id="btn-guardar" class="boton boton-si" title="¡Listo!">✔</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LA HISTORIA (vídeo de la intro, historia.js) ===== -->
+  <section id="pantalla-historia" class="pantalla pantalla-historia" hidden>
+    <div class="historia-marco">
+      <video id="historia-video" class="historia-video" playsinline preload="auto"></video>
+      <img id="historia-vineta" class="historia-vineta" alt="" draggable="false" hidden>
+      <!-- escena 6: el avatar del niño aparece entre los guardianes -->
+      <canvas id="historia-avatar" class="historia-avatar" width="340" height="640" hidden></canvas>
+      <div id="historia-fundido" class="historia-fundido negro"></div>
+    </div>
+    <button id="historia-saltar" class="boton boton-modo boton-peque historia-saltar" title="Saltar la historia">⏭</button>
+  </section>
+
+  <!-- ===== PANTALLA 3: Mapa ===== -->
+  <section id="pantalla-mapa" class="pantalla pantalla-mapa" hidden>
+    <div id="mapa" class="mapa">
+      <img src="img/mapa.jpg" alt="Mapa de la aventura" draggable="false">
+      <!-- la vida del mapa (molino, fantasma, nieve, humo, hojas…): va DEBAJO del
+           hechizo gris, así solo se mueve lo que ya ha recuperado el color (mapa.js) -->
+      <div id="mapa-vida" class="mapa-vida" aria-hidden="true">
+        <img class="vida-parche" src="img/mapa/molino_aspas_fondo.png" alt="" style="left:13.07%;top:45.37%;width:7.5%;height:13.33%">
+        <!-- molino redibujado (lo alto de la torre, la caperuza y las aspas que giran),
+             en las mismas coordenadas en píxeles que img/mapa.jpg -->
+        <svg class="vida-molino" viewBox="251 490 144 144" style="left:13.07%;top:45.37%;width:7.5%;height:13.33%">
+          <defs>
+            <linearGradient id="molino-torre" x1="0" x2="1"><stop offset="0" stop-color="#cdb296"/><stop offset=".35" stop-color="#ecdcc6"/><stop offset="1" stop-color="#d9c2a8"/></linearGradient>
+            <linearGradient id="molino-caperuza" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b24a3e"/><stop offset="1" stop-color="#8a3029"/></linearGradient>
+          </defs>
+          <path d="M294 574 L289.5 634 L339.5 634 L333 574 Z" fill="url(#molino-torre)" stroke="#3b2a22" stroke-width="2.6" stroke-linejoin="round"/>
+          <rect x="320.5" y="596" width="8.5" height="15" rx="4.2" fill="#4e2d2b" stroke="#3b2a22" stroke-width="1.2"/>
+          <path d="M288 577 C286 560 298 547 314 546 C330 545 340 556 339 577 Z" fill="url(#molino-caperuza)" stroke="#3b2a22" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M296 562 C299 554 306 550 313 549" fill="none" stroke="#d87566" stroke-width="2.2" stroke-linecap="round" opacity=".8"/>
+          <g transform="translate(324 564)">
+            <g class="vida-aspas">
+              <g transform="rotate(-135)"><g class="pala"><rect x="17" y="-10.5" width="47" height="21" rx="1.5"/><path d="M17 0H64M28.5 -10.5V10.5M40 -10.5V10.5M51.5 -10.5V10.5"/></g></g>
+              <g transform="rotate(-45)"><g class="pala"><rect x="17" y="-10.5" width="47" height="21" rx="1.5"/><path d="M17 0H64M28.5 -10.5V10.5M40 -10.5V10.5M51.5 -10.5V10.5"/></g></g>
+              <g transform="rotate(45)"><g class="pala"><rect x="17" y="-10.5" width="47" height="21" rx="1.5"/><path d="M17 0H64M28.5 -10.5V10.5M40 -10.5V10.5M51.5 -10.5V10.5"/></g></g>
+              <g transform="rotate(135)"><g class="pala"><rect x="17" y="-10.5" width="47" height="21" rx="1.5"/><path d="M17 0H64M28.5 -10.5V10.5M40 -10.5V10.5M51.5 -10.5V10.5"/></g></g>
+              <circle r="5.5" fill="#6d2a1f" stroke="#3b2a22" stroke-width="2"/>
+              <circle r="1.8" fill="#e8b48a"/>
+            </g>
+          </g>
+        </svg>
+        <!-- animalitos de la granja: se mueven un poquito, y si los tocas, saltan -->
+        <img class="vida-parche" src="img/mapa/vaca1_fondo.png" alt="" style="left:26.09%;top:36.39%;width:3.54%;height:5.28%">
+        <img class="vida-animal vaca" data-animal="vaca" src="img/mapa/vaca1.png" alt="" style="left:26.09%;top:36.39%;width:3.54%;height:5.28%">
+        <img class="vida-parche" src="img/mapa/cerdo_fondo.png" alt="" style="left:18.44%;top:64.35%;width:4.06%;height:5.65%">
+        <img class="vida-animal cerdo" data-animal="cerdo" src="img/mapa/cerdo.png" alt="" style="left:18.44%;top:64.35%;width:4.06%;height:5.65%">
+        <img class="vida-parche" src="img/mapa/vaca2_fondo.png" alt="" style="left:11.41%;top:86.11%;width:6.35%;height:9.44%">
+        <img class="vida-animal vaca otra" data-animal="vaca" src="img/mapa/vaca2.png" alt="" style="left:11.41%;top:86.11%;width:6.35%;height:9.44%">
+        <img class="vida-parche" src="img/mapa/oveja_fondo.png" alt="" style="left:18.85%;top:88.98%;width:5.05%;height:7.31%">
+        <img class="vida-animal oveja" data-animal="oveja" src="img/mapa/oveja.png" alt="" style="left:18.85%;top:88.98%;width:5.05%;height:7.31%">
+        <img class="vida-parche" src="img/mapa/fantasma_fondo.png" alt="" style="left:85.21%;top:74.07%;width:7.29%;height:12.04%">
+        <img class="vida-fantasma" src="img/mapa/fantasma.png" alt="" style="left:85.21%;top:74.07%;width:7.29%;height:12.04%">
+      </div>
+      <!-- el hechizo gris de Paquito: se va retirando de cada zona liberada (mapa.js) -->
+      <img id="mapa-hechizo" class="mapa-hechizo" src="img/mapa.jpg" alt="" draggable="false">
+      <!-- la nube de Paquito llueve sobre su torre (encima del gris) hasta que lo atrapan -->
+      <div id="mapa-lluvia" class="mapa-vida mapa-lluvia" aria-hidden="true"></div>
+      <div id="paradas"></div>
+      <canvas id="avatar-mapa" class="avatar-mapa" width="340" height="640"></canvas>
+      <!-- Paquito el Aburrido sale junto a su torre a rabiar cuando le quitan una pieza (mapa.js) -->
+      <img id="mapa-paquito" class="mapa-paquito" src="img/historia/paquito_rabia.png" alt="" draggable="false" hidden>
+      <!-- Elsa Bio asoma por la izquierda para decir adónde ir y dar ánimos (mapa.js) -->
+      <img id="mapa-elsa" class="mapa-elsa" src="img/historia/elsa_hola.png" alt="" draggable="false" hidden>
+
+      <!-- premio nuevo para el avatar al superar un mundo -->
+      <div id="capa-premio-avatar" class="capa" hidden>
+        <!-- Elsa lo anuncia (mapa/premio_*), celebrando y moviendo el pico -->
+        <img id="premio-elsa" class="premio-elsa" src="img/historia/elsa_anima.png" alt="" draggable="false">
+        <div class="ventana premio-avatar">
+          <div class="premio-avatar-regalo">🎁</div>
+          <canvas id="premio-avatar" width="300" height="300"></canvas>
+          <p id="premio-avatar-texto" class="intro-texto"></p>
+          <div class="premio-avatar-botones">
+            <button id="premio-avatar-si" class="boton boton-si" title="¡Ponérmelo!">✔</button>
+            <button id="premio-avatar-no" class="boton boton-no" title="Ahora no">✖</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- arriba a la izquierda: quién juega -->
+    <div class="hud">
+      <canvas id="avatar-hud" width="90" height="90"></canvas>
+      <span id="nombre-hud"></span>
+      <button id="btn-modo" class="boton boton-modo boton-peque" title="Cambiar entre dibujos y letras">🖼️</button>
+      <button id="btn-musica" class="boton boton-modo boton-peque" title="Música sí / no">🎵</button>
+      <button id="btn-historia" class="boton boton-modo boton-peque" title="Ver la historia otra vez">📖</button>
+      <button id="btn-editar" class="boton boton-azar boton-peque" title="Cambiar mi avatar">✏️</button>
+      <button id="btn-salir" class="boton boton-no boton-peque" title="Cambiar de jugador">🏠</button>
+    </div>
+
+  </section>
+
+  <!-- ===== MUNDO 1: La Granja (adivinanzas) ===== -->
+  <section id="pantalla-granja" class="pantalla pantalla-escena" hidden>
+    <div class="escena">
+      <img class="escena-fondo" src="img/granja/fondo.jpg" alt="" draggable="false">
+      <div class="susana"><img id="granja-susana" src="img/granja/susana_hola.png" alt="Susana Horia, la granjera" draggable="false"></div>
+      <div id="granja-animales" class="prado"></div>
+
+      <!-- arriba: la adivinanza -->
+      <div class="barra-adivinanza">
+        <button id="granja-salir" class="boton boton-no boton-peque" title="Volver al mapa">✖</button>
+        <div id="granja-adivinanza" class="adivinanza"></div>
+        <button id="granja-leer" class="boton boton-modo boton-peque" title="Escuchar otra vez">🔊</button>
+      </div>
+      <div id="granja-estrellas" class="estrellas"></div>
+
+      <!-- al entrar: explicación y botón para empezar -->
+      <div id="granja-intro" class="capa capa-intro" hidden>
+        <!-- el personaje, grande y delante, explica él mismo (boca.js le mueve la boca) -->
+        <img class="presentador" data-carpeta="granja" src="img/granja/susana_hola.png" alt="" draggable="false">
+        <div class="ventana intro">
+          <div class="intro-dibujo">👂 ➜ 👆🐄</div>
+          <p id="granja-intro-texto" class="intro-texto">Escucha la adivinanza y toca el animal que es.</p>
+          <button id="granja-empezar" class="boton boton-si boton-play" title="¡Escuchar la adivinanza!">▶</button>
+        </div>
+      </div>
+
+      <!-- premio: la herradura -->
+      <div id="granja-premio" class="capa" hidden>
+        <div class="premio">
+          <img src="img/granja/herradura.png" alt="Herradura dorada" draggable="false">
+          <button id="granja-volver-premio" class="boton boton-si" title="¡Al mapa!">✔</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MUNDO 2: El Ratoncito Pérez (parejas) ===== -->
+  <section id="pantalla-raton" class="pantalla pantalla-escena" hidden>
+    <div class="escena">
+      <img class="escena-fondo" src="img/raton/fondo.jpg" alt="" draggable="false">
+      <button id="raton-salir" class="boton boton-no boton-peque raton-salir" title="Volver al mapa">✖</button>
+      <img id="raton-personaje" class="raton-personaje" src="img/raton/raton_hola.png" alt="El Ratoncito Pérez" draggable="false">
+      <div id="raton-tablero" class="tablero"></div>
+      <div id="raton-huecos" class="huecos"></div>
+
+      <!-- al entrar: el Ratoncito explica el juego y botón para empezar -->
+      <div id="raton-intro" class="capa capa-intro" hidden>
+        <!-- el personaje, grande y delante, explica él mismo (boca.js le mueve la boca) -->
+        <img class="presentador" data-carpeta="raton" src="img/raton/raton_hola.png" alt="" draggable="false">
+        <div class="ventana intro">
+          <div class="intro-dibujo intro-imagenes">
+            <img src="img/raton/cartas/dorso.png" alt="" draggable="false"> ➜
+            <img src="img/raton/cartas/manzana.png" alt="" draggable="false">
+            <img src="img/raton/cartas/manzana.png" alt="" draggable="false">
+          </div>
+          <p id="raton-intro-texto" class="intro-texto">Da la vuelta a las cartas y busca las parejas iguales.</p>
+          <button id="raton-empezar" class="boton boton-si boton-play" title="¡Empezar!">▶</button>
+        </div>
+      </div>
+
+      <!-- premio: el diente -->
+      <div id="raton-premio" class="capa" hidden>
+        <div class="premio">
+          <img src="img/raton/diente.png" alt="Diente brillante" draggable="false">
+          <button id="raton-volver-premio" class="boton boton-si" title="¡Al mapa!">✔</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MUNDO 3: La Aldea de Papá Noel (formas) ===== -->
+  <section id="pantalla-noel" class="pantalla pantalla-escena" hidden>
+    <div class="escena">
+      <img class="escena-fondo" src="img/noel/taller.jpg" alt="" draggable="false">
+      <button id="noel-salir" class="boton boton-no boton-peque raton-salir" title="Volver al mapa">✖</button>
+      <img id="noel-personaje" class="noel-personaje" src="img/noel/noel_hola.png" alt="Papá Noel" draggable="false">
+      <!-- el Taller de Juguetes: el juguete roto en la mesa y sus piezas sueltas -->
+      <div id="noel-juguete" class="taller-juguete"></div>
+      <div id="noel-piezas" class="taller-piezas"></div>
+      <!-- nivel 2: el árbol de Navidad con las series de bolas (arbol.js) -->
+      <div id="noel-arbol" class="arbol" hidden></div>
+      <div id="arbol-opciones" class="arbol-opciones" hidden></div>
+
+      <!-- al entrar: explicación y botón para empezar -->
+      <div id="noel-intro" class="capa capa-intro" hidden>
+        <!-- el personaje, grande y delante, explica él mismo (boca.js le mueve la boca) -->
+        <img class="presentador" data-carpeta="noel" src="img/noel/noel_hola.png" alt="" draggable="false">
+        <div class="ventana intro">
+          <div class="intro-dibujo">🧸 ➜ <span id="noel-intro-formas" class="intro-formas"></span></div>
+          <p id="noel-intro-texto" class="intro-texto">Arregla los juguetes: pon cada pieza en el hueco de su forma.</p>
+          <button id="noel-empezar" class="boton boton-si boton-play" title="¡Empezar!">▶</button>
+        </div>
+      </div>
+
+      <!-- premio: la estrella -->
+      <div id="noel-premio" class="capa" hidden>
+        <div class="premio">
+          <img src="img/noel/estrella.png" alt="Estrella dorada" draggable="false">
+          <button id="noel-volver-premio" class="boton boton-si" title="¡Al mapa!">✔</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MUNDO 4: El Bosque de Halloween (emociones) ===== -->
+  <section id="pantalla-halloween" class="pantalla pantalla-escena" hidden>
+    <div class="escena">
+      <img class="escena-fondo" src="img/halloween/fondo.jpg" alt="" draggable="false">
+      <button id="hall-salir" class="boton boton-no boton-peque raton-salir" title="Volver al mapa">✖</button>
+      <button id="hall-leer" class="boton boton-modo boton-peque hall-leer" title="Escuchar otra vez">🔊</button>
+      <div id="hall-estrellas" class="estrellas"></div>
+      <img id="hall-perico" class="perico" src="img/halloween/perico_hola.png" alt="Perico el fantasmico" draggable="false">
+      <div id="hall-bocadillo" class="bocadillo" hidden></div>
+      <div id="hall-calabazas" class="calabazas"></div>
+
+      <!-- al entrar: explicación y botón para empezar -->
+      <div id="hall-intro" class="capa capa-intro" hidden>
+        <!-- el personaje, grande y delante, explica él mismo (boca.js le mueve la boca) -->
+        <img class="presentador flota" data-carpeta="halloween" src="img/halloween/perico_hola.png" alt="" draggable="false">
+        <div class="ventana intro">
+          <div class="intro-dibujo intro-imagenes">
+            <img src="img/halloween/perico_triste.png" alt="" draggable="false"> ➜
+            <img src="img/halloween/calabaza_triste.png" alt="" draggable="false">
+          </div>
+          <p id="hall-intro-texto" class="intro-texto">Mira cómo se siente Perico y toca la calabaza que tiene la misma cara.</p>
+          <button id="hall-empezar" class="boton boton-si boton-play" title="¡Empezar!">▶</button>
+        </div>
+      </div>
+
+      <!-- premio: la calabaza dorada -->
+      <div id="hall-premio" class="capa" hidden>
+        <div class="premio">
+          <img src="img/halloween/calabaza_dorada.png" alt="Calabaza dorada" draggable="false">
+          <button id="hall-volver-premio" class="boton boton-si" title="¡Al mapa!">✔</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PARADA FINAL: El Gran Cofre ===== -->
+  <section id="pantalla-cofre" class="pantalla pantalla-escena" hidden>
+    <div class="escena">
+      <img class="escena-fondo" src="img/cofre/fondo.jpg" alt="" draggable="false">
+      <button id="cofre-salir" class="boton boton-no boton-peque raton-salir" title="Volver al mapa">✖</button>
+      <div id="cofre-personajes"></div>
+      <div id="cofre-escena" class="gran-cofre">
+        <div class="rayos"></div>
+        <img id="cofre-img" src="img/cofre/cofre_cerrado.png" alt="El Gran Cofre" draggable="false">
+        <div id="cofre-huecos" class="huecos-cofre"></div>
+      </div>
+      <img id="cofre-mochila" class="mochila" src="img/cofre/mochila.png" alt="Mi mochila" title="Mi mochila" draggable="false">
+      <div id="cofre-tesoros" class="tesoros"></div>
+
+      <!-- el final: la llave mágica, Paquito y su burbuja, y Elsa contándolo (cofre.js) -->
+      <div id="cofre-final" class="cofre-final" hidden>
+        <img id="final-elsa" class="final-elsa" src="img/historia/elsa_hola.png" alt="" draggable="false">
+        <div id="final-paquito" class="final-paquito">
+          <img id="final-paquito-img" src="img/historia/paquito_susto.png" alt="Paquito" draggable="false">
+          <div class="burbuja"></div>
+        </div>
+        <img id="final-llave" class="final-llave" src="img/cofre/llave.png" alt="La llave mágica" draggable="false">
+        <div id="final-mano" class="final-mano" hidden>👆</div>
+      </div>
+
+      <!-- al entrar: explicación y botón para empezar -->
+      <div id="cofre-intro" class="capa capa-intro" hidden>
+        <!-- el personaje, grande y delante, explica él mismo (boca.js le mueve la boca) -->
+        <img class="presentador" data-carpeta="cofre" src="img/historia/elsa_hola.png" alt="" draggable="false">
+        <div class="ventana intro">
+          <div class="intro-dibujo intro-imagenes">
+            <img src="img/cofre/mochila.png" alt="" draggable="false"> ➜
+            <img src="img/granja/herradura.png" alt="" draggable="false"> ➜
+            <img src="img/cofre/cofre_cerrado.png" alt="" draggable="false">
+          </div>
+          <p id="cofre-intro-texto" class="intro-texto">Toca la mochila, saca tus piezas mágicas y mete cada una en su hueco del cofre.</p>
+          <button id="cofre-empezar" class="boton boton-si boton-play" title="¡Empezar!">▶</button>
+        </div>
+      </div>
+
+      <!-- la fiesta de los guardianes: final del nivel 2 (fiesta.js) -->
+      <div id="cofre-fiesta" class="cofre-fiesta" hidden>
+        <div id="fiesta-invitados"></div>
+        <div class="fiesta-centro">
+          <div id="fiesta-medallas" class="fiesta-medallas"></div>
+          <canvas id="fiesta-avatar" class="fiesta-avatar" width="340" height="640"></canvas>
+        </div>
+        <div id="fiesta-paquito" class="fiesta-paquito" hidden>
+          <img src="img/historia/paquito_bosteza.png" alt="Paquito" draggable="false">
+          <div class="burbuja"></div>
+        </div>
+        <img id="fiesta-elsa" class="fiesta-elsa" src="img/historia/elsa_anima.png" alt="" draggable="false" hidden>
+      </div>
+
+      <!-- el diploma -->
+      <div id="cofre-diploma" class="capa capa-diploma" hidden>
+        <div class="diploma-zona">
+          <div id="diploma" class="diploma">
+            <img class="diploma-marco" src="img/cofre/marco_diploma.jpg" alt="">
+            <div class="diploma-contenido">
+              <canvas id="diploma-avatar" class="diploma-avatar" width="340" height="640"></canvas>
+              <div class="diploma-textos">
+                <p id="diploma-titulo" class="diploma-titulo">¡ENHORABUENA!</p>
+                <p id="diploma-nombre" class="diploma-nombre"></p>
+                <p id="diploma-heroe" class="diploma-heroe">HÉROE DE LOS CUATRO MUNDOS</p>
+                <p id="diploma-frase" class="diploma-frase">por abrir el Gran Cofre y devolver el color a los cuatro mundos</p>
+                <div id="diploma-tesoros" class="diploma-tesoros"></div>
+                <p id="diploma-fecha" class="diploma-fecha"></p>
+              </div>
+            </div>
+          </div>
+          <!-- perfiles antiguos sin chico/chica: se pregunta aquí una vez -->
+          <div id="diploma-elegir" class="elegir-heroe diploma-elegir" hidden>
+            <button class="boton-heroe" data-heroe="chico" title="Héroe">👦<span>Héroe</span></button>
+            <button class="boton-heroe" data-heroe="chica" title="Heroína">👧<span>Heroína</span></button>
+          </div>
+          <div id="diploma-botones" class="creador-botones">
+            <button id="diploma-imprimir" class="boton boton-modo" title="Imprimir el diploma">🖨️</button>
+            <button id="diploma-volver" class="boton boton-si" title="¡Al mapa!">✔</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="cofre-confeti" class="confetis"></div>
+    </div>
+  </section>
+
+  <!-- aquí se copia el diploma solo mientras se imprime -->
+  <div id="zona-impresion"></div>
+
+  <script src="js/avatar.js?v=20261206j"></script>
+  <script src="js/bocas.js?v=20261206j"></script>
+  <script src="js/boca.js?v=20261209b"></script>
+  <script src="js/perfiles.js?v=20261206j"></script>
+  <script src="js/mapa.js?v=20261209b"></script>
+  <script src="js/historia.js?v=20261209a"></script>
+  <script src="js/mundo.js?v=20261206j"></script>
+  <script src="js/granja.js?v=20261206j"></script>
+  <script src="js/raton.js?v=20261206j"></script>
+  <script src="js/noel.js?v=20261206j"></script>
+  <script src="js/arbol.js?v=20261206j"></script>
+  <script src="js/halloween.js?v=20261206j"></script>
+  <script src="js/cofre.js?v=20261209b"></script>
+  <script src="js/fiesta.js?v=20261209b"></script>
+</body>
+</html>

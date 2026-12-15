@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Naufragio - El candado</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div class="pagina">
+<div class="cabecera">
+<span class="marca">N A U F R A G I O</span>
+<span class="etiqueta">Búnker - Código</span>
+</div>
+<hr>
+<h1>El candado</h1>
+<p class="ilustracion"><img src="img/codigo.jpg" width="640" height="360" alt="Un candado de combinación con cuatro ruedas de números"></p>
+<p>Te arrodillas delante del candado y quitas el óxido de las ruedecitas con el cuchillo. Son cuatro cifras, del 0 al 9. Diez mil combinaciones posibles: no puedes probarlas todas.</p>
+<p>Piensa. ¿Qué te contó Elías en su diario sobre este candado?</p>
+<div class="reto">
+<b>Escribe la combinación de cuatro cifras:</b><br><br>
+<input type="text" id="respuesta" size="6" maxlength="4">
+<button onclick="comprobar()">Probar</button>
+<div id="resultado"></div>
+<script>
+// Comprueba la combinación que ha escrito el jugador
+function comprobar() {
+    var respuesta = document.getElementById("respuesta").value;
+    if (respuesta == "1947") {
+        document.getElementById("resultado").innerHTML = "<p><a href='radio.html'>¡Clic! El candado se abre. Entrar en el búnker</a></p>";
+    } else {
+        document.getElementById("resultado").innerHTML = "<p><a href='codigo-erroneo.html'>El candado no se mueve... Continuar</a></p>";
+    }
+}
+</script>
+</div>
+<h3>¿No lo sabes todavía?</h3>
+<ul class="opciones">
+  <li><a class="opcion" href="mapa-isla.html">&#9658; Dejarlo por ahora y volver al mapa</a></li>
+</ul>
+
+<hr>
+<p class="volver"><a href="index.html">Volver a la portada</a></p>
+<p class="creditos">Naufragio - Elige tu propia aventura - Práctica 03 de Lenguaje de Marcas</p>
+</div>
+</body>
+</html>

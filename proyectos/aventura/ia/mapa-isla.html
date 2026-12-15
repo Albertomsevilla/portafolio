@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Naufragio · El mapa de la isla</title>
+    <link rel="stylesheet" href="css/fuentes.css">
+    <link rel="stylesheet" href="css/estilo.css">
+    <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+    <script src="js/escenas.js" defer></script>
+    <script src="js/grafo.js" defer></script>
+    <script src="js/juego.js" defer></script>
+</head>
+<body class="escena" data-pagina="mapa-isla" data-total="40" data-amb="cueva" data-gana="mapa">
+<div class="hud" role="banner">
+  <a class="logo" href="index.html" title="Volver a la portada">NAUFRAGIO</a>
+  <span class="hud-hueco"></span>
+  <div class="hud-botones">
+    <div class="desplegable-mochila">
+      <button type="button" class="hud-btn" data-abrir="mochila" aria-expanded="false" title="Mochila (tecla M)">&#127890;<span>Mochila</span><b class="hud-contador" data-mochila-hud>0/7</b></button>
+      <div class="panel-mochila" hidden><h3>Mochila</h3><div class="mochila" aria-label="Objetos de la mochila"></div></div>
+    </div>
+    <button type="button" class="hud-btn" data-abrir="bloc" title="Bloc de notas (tecla N)">&#128221;<span>Bloc</span></button>
+    <button type="button" class="hud-btn" data-partidas title="Partidas guardadas (tecla G)">&#128190;<span>Partidas</span></button>
+    <button type="button" class="hud-btn" data-sonido title="Sonido ambiente (tecla S)">&#128263;<span>Sonido</span></button>
+    <div class="desplegable-menu">
+      <button type="button" class="hud-btn hud-menu" data-abrir="menu" aria-expanded="false" aria-label="Menú" title="Menú">&#9776;</button>
+      <nav class="panel-menu" aria-label="Menú" hidden></nav>
+    </div>
+  </div>
+</div>
+<div class="flash" aria-hidden="true"></div>
+<header class="hero sin-imagen">
+  <div class="hero-texto"><p class="etiqueta">Mapa de E. M.</p><h1>El mapa de la isla</h1></div>
+</header>
+<main class="relato">
+<p class="parrafo">Despliegas la última página del diario. Elías dibujó la isla con todo detalle: la costa, la selva, el río… y cuatro lugares marcados con su letra apretada. Una pequeña <b>X</b> roja señala la cueva.</p>
+<aside class="aviso"><b>Pulsa sobre el mapa</b> para elegir adónde vas: el faro, el búnker, el acantilado o la laguna.</aside>
+<figure class="mapa-isla">
+  <div class="mapa-marco"><img src="img/mapa-isla.jpg" width="640" height="360" usemap="#isla" alt="Mapa de la isla dibujado por E. M.">
+  <svg class="mapa-capa" viewBox="0 0 640 360" aria-hidden="true"></svg>
+  <div class="mapa-rotulo" aria-hidden="true"></div></div>
+<map name="isla">
+  <area shape="rect" coords="492,52,572,122" href="faro.html" alt="Faro" title="Faro" data-zona="faro" data-sub="Norte">
+  <area shape="rect" coords="324,42,438,110" href="bunker.html" alt="Búnker" title="Búnker" data-zona="bunker" data-sub="Norte">
+  <area shape="poly" coords="112,132,144,132,216,224,192,232,116,180" href="acantilado.html" alt="Acantilado" title="Acantilado" data-zona="acantilado" data-sub="Oeste">
+  <area shape="rect" coords="40,208,156,236" href="acantilado.html" alt="Acantilado" title="Acantilado" data-zona="acantilado" data-sub="Oeste">
+  <area shape="rect" coords="300,144,376,188" href="cueva.html" alt="Cueva" title="Cueva" data-zona="cueva" data-sub="Estás aquí">
+  <area shape="circle" coords="366,262,58" href="laguna.html" alt="Laguna" title="Laguna" data-zona="laguna" data-sub="Sur">
+  <area shape="rect" coords="368,298,446,322" href="laguna.html" alt="Laguna" title="Laguna" data-zona="laguna" data-sub="Sur">
+</map>
+  <figcaption>Pasa el ratón por el mapa: los lugares que ya has visitado quedan marcados.</figcaption>
+</figure>
+<nav class="decisiones" aria-label="Decisiones">
+<h2>Con las indicaciones de Elías</h2>
+<ol>
+  <li data-requiere="hoja-taquilla"><a class="decision" href="alijo.html"><span class="tecla">1</span><span class="texto">Buscar el alijo de Elías</span><span class="flecha" aria-hidden="true">&#10148;</span></a></li>
+</ol>
+</nav>
+<p class="parrafo"><small>¿No puedes usar el mapa? Ve directamente al <a href="faro.html">faro</a>, al <a href="bunker.html">búnker</a>, al <a href="acantilado.html">acantilado</a> o a la <a href="laguna.html">laguna</a>.</small></p>
+</main>
+<footer class="pie"><a href="index.html">Portada</a><span>Naufragio · Versión IA · Práctica 03 de Lenguaje de Marcas</span></footer>
+<dialog class="cuaderno" aria-label="Viajar por la isla"></dialog>
+<aside class="bloc" aria-label="Bloc de notas" hidden>
+  <header><h2>Bloc de notas</h2><span class="nota-previa"></span><button type="button" class="cerrar-bloc" aria-label="Plegar el bloc">&#8211;</button></header>
+  <div class="minimapa" hidden>
+    <button type="button" class="mm-marco" title="Tu mapa: pulsa para viajar a los lugares descubiertos"><img src="img/mapa-isla.jpg" alt="Tu mapa de la isla"><svg class="niebla" viewBox="0 0 640 360" aria-hidden="true"></svg></button>
+    <p class="mm-leyenda"></p>
+  </div>
+  <nav class="pestanas"><button type="button" data-tab="notas" class="activa">Mis notas</button><button type="button" data-tab="diario">Diario de Elías</button><button type="button" data-tab="mochila">Mochila</button></nav>
+  <div class="tab" data-tab="notas"><textarea aria-label="Tus notas" placeholder="Apunta aquí lo que creas importante: números, nombres, horas, lugares…"></textarea>
+    <p class="ayuda">Truco: selecciona una frase de la historia y pulsa <b>Apuntar</b>. Nadie va a apuntar las pistas por ti.</p>
+    <button type="button" class="borrar-notas">Borrar notas</button></div>
+  <div class="tab" data-tab="diario" hidden></div>
+  <div class="tab" data-tab="mochila" hidden></div>
+</aside>
+<button type="button" class="apuntar" hidden>&#9998; Apuntar</button>
+<div class="avisos" aria-live="polite"></div>
+</body>
+</html>
