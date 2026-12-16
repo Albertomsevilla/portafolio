@@ -38,6 +38,8 @@
   </div>
 </header>
 
+<main id="contenido">
+
 <section class="portada" id="inicio">
   <div class="ancho">
     <div class="portada-cab">
@@ -46,12 +48,13 @@
         <p>Estudiante de Desarrollo de Aplicaciones Web. Aquí están mis proyectos de clase, hechos a mano y con IA, y los proyectos personales con los que resuelvo problemas reales.</p>
         <div class="contador">
           <p class="contador-titulo">Tiempo programando</p>
-          <div class="reloj" role="timer" aria-label="Tiempo programando desde el 15 de septiembre de 2026">
-            <span><b data-reloj="meses">03</b><i>meses</i></span>
-            <span><b data-reloj="dias">00</b><i>días</i></span>
-            <span><b data-reloj="horas">00</b><i>horas</i></span>
-            <span><b data-reloj="min">00</b><i>min</i></span>
-            <span><b data-reloj="seg">00</b><i>seg</i></span>
+          <div class="reloj" role="timer">
+            <span class="solo-lector" data-reloj-texto>3 meses</span>
+            <span class="casilla" aria-hidden="true"><b data-reloj="meses">03</b><i>meses</i></span>
+            <span class="casilla" aria-hidden="true"><b data-reloj="dias">00</b><i>días</i></span>
+            <span class="casilla" aria-hidden="true"><b data-reloj="horas">00</b><i>horas</i></span>
+            <span class="casilla" aria-hidden="true"><b data-reloj="min">00</b><i>min</i></span>
+            <span class="casilla" aria-hidden="true"><b data-reloj="seg">00</b><i>seg</i></span>
           </div>
           <p class="contador-nota">Desde el 15 de septiembre de 2026. Antes nunca había programado.</p>
         </div>
@@ -60,33 +63,33 @@
     </div>
 
     <div class="destacados-cab">
-      <p>Proyectos personales destacados</p>
+      <h2 class="destacados-titulo">Proyectos personales destacados</h2>
       <span class="raya" aria-hidden="true"></span>
       <p class="marca-ia">Ideas propias · hechos con IA</p>
     </div>
     <div class="destacados">
       <article class="destacado principal">
-        <a class="destacado-img" href="#datum" tabindex="-1" aria-hidden="true"><img src="img/personal-datum.jpg" alt=""><span class="chapa-ia">Con IA</span></a>
+        <a class="destacado-img" href="#datum" tabindex="-1" aria-hidden="true"><img src="img/personal-datum.jpg" width="760" height="428" alt=""><span class="chapa-ia">Con IA</span></a>
         <div class="pie-destacado">
-          <h2>Datum / 2026</h2>
+          <h3>Datum / 2026</h3>
           <div class="fila"><p class="meta">Aplicación web<br>Panel con los datos del coche</p>
           <a class="ver" href="#datum">Ver proyecto <span aria-hidden="true">→</span></a></div>
           <p class="creditos">Idea, diseño y pruebas: Alberto Martínez · Código: con IA</p>
         </div>
       </article>
       <article class="destacado">
-        <a class="destacado-img" href="#alhambra" tabindex="-1" aria-hidden="true"><img src="img/personal-alhambra.jpg" alt=""><span class="chapa-ia">Con IA</span></a>
+        <a class="destacado-img" href="#alhambra" tabindex="-1" aria-hidden="true"><img src="img/personal-alhambra.jpg" width="760" height="475" alt=""><span class="chapa-ia">Con IA</span></a>
         <div class="pie-destacado">
-          <h2>Alhambra Sport / 2026</h2>
+          <h3>Alhambra Sport / 2026</h3>
           <div class="fila"><p class="meta">Tienda online en 3D<br>Concepto</p>
           <a class="ver" href="#alhambra">Ver proyecto <span aria-hidden="true">→</span></a></div>
           <p class="creditos">Idea, diseño y pruebas: Alberto Martínez · Código: con IA</p>
         </div>
       </article>
       <article class="destacado">
-        <a class="destacado-img" href="#llave" tabindex="-1" aria-hidden="true"><img src="img/personal-llave.jpg" alt=""><span class="chapa-ia">Con IA</span></a>
+        <a class="destacado-img" href="#llave" tabindex="-1" aria-hidden="true"><img src="img/personal-llave.jpg" width="760" height="475" alt=""><span class="chapa-ia">Con IA</span></a>
         <div class="pie-destacado">
-          <h2>La Llave de los Cuatro Mundos / 2026</h2>
+          <h3>La Llave de los Cuatro Mundos / 2026</h3>
           <div class="fila"><p class="meta">Juego educativo<br>Para niños de 3 a 6 años</p>
           <a class="ver" href="#llave">Ver proyecto <span aria-hidden="true">→</span></a></div>
           <p class="creditos">Idea, diseño y pruebas: Alberto Martínez · Código, imágenes y voces: con IA</p>
@@ -106,7 +109,7 @@
   <div class="ancho">
     <div class="panel-cobalto">
       <div>
-        <p class="etiqueta">Sobre mí</p>
+        <h2 class="etiqueta">Sobre mí</h2>
         <p class="sobre-texto">Estudio Desarrollo de Aplicaciones Web en Granada y busco empresa para hacer las prácticas. Antes de programar trabajé más de diez años gestionando un negocio y coordinando equipos. De ahí me viene lo que más me gusta de este oficio: ver un problema real y construir una herramienta que lo resuelva. Empecé a programar en septiembre de 2026, sin ninguna experiencia previa.</p>
       </div>
       <ul class="contacto"><li><a href="mailto:albertomsevilla@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3 6 9 7 9-7" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>albertomsevilla@gmail.com</span></a></li><li><a href="https://www.linkedin.com/in/alberto-martinez-sevilla" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM2.5 8.5h3V21h-3zM9 8.5h2.9v1.7h.1c.4-.8 1.4-1.9 3.2-1.9 3.4 0 4 2.2 4 5.1V21h-3v-6.8c0-1.6 0-3.7-2.3-3.7S11 12.3 11 14.1V21H9z"/></svg><span>LinkedIn</span></a></li><li><a href="https://github.com/Albertomsevilla" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg><span>GitHub</span></a></li></ul>
@@ -124,13 +127,13 @@
     <ul class="cifras">
       <li><strong data-contar="6" data-total="proyectos">6</strong><span>proyectos</span></li>
       <li><strong data-contar="2" data-total="asignaturas">2</strong><span>asignaturas</span></li>
-      <li class="c-mano"><strong data-contar="3007" data-total="mano">3.007</strong><span>líneas a mano en total</span></li>
+      <li class="c-mano"><strong data-contar="3007" data-total="mano">3007</strong><span>líneas a mano en total</span></li>
       <li class="c-ia"><strong data-contar="16565" data-total="ia">16.565</strong><span>líneas con IA en total</span></li>
     </ul>
   </div>
 </section>
 
-<nav class="barra-filtros" aria-label="Filtrar proyectos de clase">
+<div class="barra-filtros" role="group" aria-label="Filtrar proyectos de clase">
   <div class="ancho">
     <span class="grupo-trimestres" hidden></span>
     <button class="filtro" data-filtro="todos" aria-pressed="true">Todos</button>
@@ -138,9 +141,9 @@
     <button class="filtro" data-filtro="programacion" aria-pressed="false">Programación</button>
     <span class="leyenda-mini"><span><i class="punto mano"></i>A mano</span><span><i class="punto ia"></i>Con IA</span></span>
   </div>
-</nav>
+</div>
 
-<main class="ancho">
+<div class="ancho proyectos-clase">
 
   <!--
     PROYECTOS POR TRIMESTRES: el más reciente va arriba.
@@ -159,7 +162,7 @@
   <article class="proyecto" id="aventura" data-asig="marcas" data-mano="1169" data-ia="7085">
     <div>
       <span class="asig">Lenguaje de Marcas · HTML y CSS</span>
-      <h2>Naufragio</h2>
+      <h4 class="titulo-proyecto">Naufragio</h4>
       <p class="descripcion">Juego de «elige tu propia aventura»: el jugador es un náufrago en una isla y en cada escena decide qué hacer. Hay pruebas, un mapa, códigos secretos y varios finales.</p>
       <div class="comparador">
         <img class="img-ia" src="img/aventura-ia.jpg" alt="Naufragio, versión con IA" loading="lazy">
@@ -172,9 +175,9 @@
       <details class="sobre">
         <summary>Sobre el ejercicio</summary>
         <div class="sobre-cuerpo">
-          <h4>Qué pedía</h4>
+          <h5>Qué pedía</h5>
           <p>Una web de «elige tu propia aventura» de unas 30 páginas HTML enlazadas, en la que cada decisión lleva a una escena distinta. Por tramos se añadían imágenes, pruebas y acertijos, efectos rollover al pasar el ratón, cajas de texto para responder acertijos y un mapa de imagen.</p>
-          <h4>Qué practiqué</h4>
+          <h5>Qué practiqué</h5>
           <p>Enlaces y rutas relativas entre muchas páginas, hoja de estilos externa, rollover con :hover, mapas de imagen (map y area) y cajas de texto.</p>
           <div class="etiquetas"><span>HTML</span><span>CSS</span><span>JavaScript básico</span></div>
         </div>
@@ -182,7 +185,7 @@
     </div>
     <div class="versiones">
       <div class="version mano">
-        <div class="version-cab"><h3>A mano</h3><span class="lineas">1.169 líneas · 32 páginas</span></div>
+        <div class="version-cab"><h5>A mano</h5><span class="lineas">1169 líneas · 32 páginas</span></div>
         <div class="medidor"><span style="width:17%"></span></div>
         <ul>
           <li>32 páginas HTML enlazadas</li>
@@ -191,11 +194,14 @@
           <li>6 finales distintos</li>
         </ul>
         <p class="nota"><b>Aclaración:</b> el texto de la historia y las ilustraciones los generé con IA, y 664 de esas líneas son la misma plantilla (cabecera, pie…) repetida en las 32 páginas. Lo mío es la estructura HTML, los enlaces entre escenas y el CSS.</p>
-        <p class="pantalla no">🖥️ Pensada para ordenador: no se adapta al móvil, porque en clase aún no habíamos visto el diseño adaptable.</p>
-        <a class="boton" href="proyectos/aventura/a-mano/index.html">Jugar ▸</a>
+        <p class="pantalla no"><span aria-hidden="true">🖥️</span> Pensada para ordenador: no se adapta al móvil, porque en clase aún no habíamos visto el diseño adaptable.</p>
+        <div class="botones">
+          <a class="boton" href="proyectos/aventura/a-mano/index.html" target="_blank" rel="noopener" aria-label="Jugar: Naufragio, versión a mano (se abre en una pestaña nueva)">Jugar <span aria-hidden="true">↗</span></a>
+          <a class="boton codigo" href="https://github.com/Albertomsevilla/portafolio/tree/main/proyectos/aventura/a-mano" target="_blank" rel="noopener" aria-label="Ver el código de Naufragio, versión a mano, en GitHub (pestaña nueva)">Ver código</a>
+        </div>
       </div>
       <div class="version ia">
-        <div class="version-cab"><h3>Con IA</h3><span class="lineas">7.085 líneas · 42 páginas</span></div>
+        <div class="version-cab"><h5>Con IA</h5><span class="lineas">7085 líneas · 42 páginas</span></div>
         <div class="medidor"><span style="width:100%"></span></div>
         <ul>
           <li>42 escenas y un final más</li>
@@ -203,8 +209,11 @@
           <li>Bloc de notas para apuntar pistas</li>
           <li>Estética de cómic</li>
         </ul>
-        <p class="pantalla si">📱 Adaptada a móvil: se reorganiza en pantallas pequeñas.</p>
-        <a class="boton" href="proyectos/aventura/ia/index.html">Jugar ▸</a>
+        <p class="pantalla si"><span aria-hidden="true">📱</span> Adaptada a móvil: se reorganiza en pantallas pequeñas.</p>
+        <div class="botones">
+          <a class="boton" href="proyectos/aventura/ia/index.html" target="_blank" rel="noopener" aria-label="Jugar: Naufragio, versión con IA (se abre en una pestaña nueva)">Jugar <span aria-hidden="true">↗</span></a>
+          <a class="boton codigo" href="https://github.com/Albertomsevilla/portafolio/tree/main/proyectos/aventura/ia" target="_blank" rel="noopener" aria-label="Ver el código de Naufragio, versión con IA, en GitHub (pestaña nueva)">Ver código</a>
+        </div>
       </div>
       <p class="conclusion">La misma historia, pero la versión con IA tiene un motor de juego completo en JavaScript, algo que en Lenguaje de Marcas aún no habíamos visto.</p>
     </div>
@@ -214,7 +223,7 @@
   <article class="proyecto" id="catalogo" data-asig="marcas" data-mano="612" data-ia="1311">
     <div>
       <span class="asig">Lenguaje de Marcas · HTML y CSS</span>
-      <h2>Catálogo de material escolar</h2>
+      <h4 class="titulo-proyecto">Catálogo de material escolar</h4>
       <p class="descripcion">Web de varias páginas con un catálogo de lápices, gomas, reglas y cuadernos, con navegación entre secciones y un mapa de imagen.</p>
       <div class="comparador">
         <img class="img-ia" src="img/catalogo-ia.jpg" alt="Catálogo, versión con IA" loading="lazy">
@@ -227,9 +236,9 @@
       <details class="sobre">
         <summary>Sobre el ejercicio</summary>
         <div class="sobre-cuerpo">
-          <h4>Qué pedía</h4>
+          <h5>Qué pedía</h5>
           <p>Un catálogo de material escolar repartido en varias páginas, con un índice general, navegación a la página anterior y siguiente, enlaces directos a cada artículo y un mapa de imagen para moverse por el catálogo.</p>
-          <h4>Qué practiqué</h4>
+          <h5>Qué practiqué</h5>
           <p>Estructura de un sitio web de varias páginas, enlaces internos con anclas, tablas para colocar contenido, mapas de imagen con zonas rect, circle y poly, y favicons.</p>
           <div class="etiquetas"><span>HTML</span></div>
         </div>
@@ -237,7 +246,7 @@
     </div>
     <div class="versiones">
       <div class="version mano">
-        <div class="version-cab"><h3>A mano</h3><span class="lineas">612 líneas · 5 páginas</span></div>
+        <div class="version-cab"><h5>A mano</h5><span class="lineas">612 líneas · 5 páginas</span></div>
         <div class="medidor"><span style="width:47%"></span></div>
         <ul>
           <li>5 páginas con 12 artículos</li>
@@ -245,11 +254,14 @@
           <li>Índices con miniaturas</li>
           <li>Un favicon distinto por página</li>
         </ul>
-        <p class="pantalla no">🖥️ Pensada para ordenador: no se adapta al móvil, porque en clase aún no habíamos visto el diseño adaptable.</p>
-        <a class="boton" href="proyectos/catalogo/a-mano/index.html">Ver la web ▸</a>
+        <p class="pantalla no"><span aria-hidden="true">🖥️</span> Pensada para ordenador: no se adapta al móvil, porque en clase aún no habíamos visto el diseño adaptable.</p>
+        <div class="botones">
+          <a class="boton" href="proyectos/catalogo/a-mano/index.html" target="_blank" rel="noopener" aria-label="Ver la web: Catálogo de material escolar, versión a mano (se abre en una pestaña nueva)">Ver la web <span aria-hidden="true">↗</span></a>
+          <a class="boton codigo" href="https://github.com/Albertomsevilla/portafolio/tree/main/proyectos/catalogo/a-mano" target="_blank" rel="noopener" aria-label="Ver el código de Catálogo de material escolar, versión a mano, en GitHub (pestaña nueva)">Ver código</a>
+        </div>
       </div>
       <div class="version ia">
-        <div class="version-cab"><h3>Con IA</h3><span class="lineas">1.311 líneas · 5 páginas</span></div>
+        <div class="version-cab"><h5>Con IA</h5><span class="lineas">1311 líneas · 5 páginas</span></div>
         <div class="medidor"><span style="width:100%"></span></div>
         <ul>
           <li>Tienda «Mundo Escolar» con aspecto profesional</li>
@@ -257,8 +269,11 @@
           <li>Secciones nuevas: mochilas, geometría…</li>
           <li>Diseño adaptable a móvil</li>
         </ul>
-        <p class="pantalla si">📱 Adaptada a móvil: se reorganiza en pantallas pequeñas.</p>
-        <a class="boton" href="proyectos/catalogo/ia/index.html">Ver la web ▸</a>
+        <p class="pantalla si"><span aria-hidden="true">📱</span> Adaptada a móvil: se reorganiza en pantallas pequeñas.</p>
+        <div class="botones">
+          <a class="boton" href="proyectos/catalogo/ia/index.html" target="_blank" rel="noopener" aria-label="Ver la web: Catálogo de material escolar, versión con IA (se abre en una pestaña nueva)">Ver la web <span aria-hidden="true">↗</span></a>
+          <a class="boton codigo" href="https://github.com/Albertomsevilla/portafolio/tree/main/proyectos/catalogo/ia" target="_blank" rel="noopener" aria-label="Ver el código de Catálogo de material escolar, versión con IA, en GitHub (pestaña nueva)">Ver código</a>
+        </div>
       </div>
       <p class="conclusion">La versión a mano cumple el enunciado solo con HTML. La de IA lo convierte en una tienda online creíble.</p>
     </div>
@@ -268,7 +283,7 @@
   <article class="proyecto" id="areas" data-asig="programacion" data-mano="382" data-ia="221">
     <div>
       <span class="asig">Programación · Ejercicio puntuable 1</span>
-      <h2>Áreas de figuras planas</h2>
+      <h4 class="titulo-proyecto">Áreas de figuras planas</h4>
       <p class="descripcion">Calcula el área de nueve figuras, del rectángulo al círculo, a partir de sus medidas.</p>
       <div class="comparador">
         <img class="img-ia" src="img/areas-ia.jpg" alt="Áreas de figuras, versión con IA" loading="lazy">
@@ -281,9 +296,9 @@
       <details class="sobre">
         <summary>Sobre el ejercicio</summary>
         <div class="sobre-cuerpo">
-          <h4>Qué pedía</h4>
+          <h5>Qué pedía</h5>
           <p>Una página que calcule el área de nueve figuras, con una sección por figura (cajas de texto, botón y resultado), una imagen de cada una y un índice con anclas. Después, una segunda versión en la que cada figura aparece al pulsar su botón, escrita con innerHTML.</p>
-          <h4>Qué practiqué</h4>
+          <h5>Qué practiqué</h5>
           <p>Funciones, leer datos de cajas de texto, operaciones matemáticas, escribir resultados con innerHTML y navegación con anclas.</p>
           <div class="etiquetas"><span>HTML</span><span>JavaScript</span></div>
         </div>
@@ -291,26 +306,32 @@
     </div>
     <div class="versiones">
       <div class="version mano">
-        <div class="version-cab"><h3>A mano</h3><span class="lineas">382 líneas · 2 páginas</span></div>
+        <div class="version-cab"><h5>A mano</h5><span class="lineas">382 líneas · 2 páginas</span></div>
         <div class="medidor"><span style="width:100%"></span></div>
         <ul>
           <li>Una función para cada figura</li>
           <li>Dos versiones: con índice y con botones</li>
           <li>Los botones pintan cada figura con innerHTML</li>
         </ul>
-        <p class="pantalla no">🖥️ Pensada para ordenador: no se adapta al móvil, porque en clase aún no habíamos visto el diseño adaptable.</p>
-        <a class="boton" href="proyectos/areas/a-mano/index.html">Probar ▸</a>
+        <p class="pantalla no"><span aria-hidden="true">🖥️</span> Pensada para ordenador: no se adapta al móvil, porque en clase aún no habíamos visto el diseño adaptable.</p>
+        <div class="botones">
+          <a class="boton" href="proyectos/areas/a-mano/index.html" target="_blank" rel="noopener" aria-label="Probar: Áreas de figuras planas, versión a mano (se abre en una pestaña nueva)">Probar <span aria-hidden="true">↗</span></a>
+          <a class="boton codigo" href="https://github.com/Albertomsevilla/portafolio/tree/main/proyectos/areas/a-mano" target="_blank" rel="noopener" aria-label="Ver el código de Áreas de figuras planas, versión a mano, en GitHub (pestaña nueva)">Ver código</a>
+        </div>
       </div>
       <div class="version ia">
-        <div class="version-cab"><h3>Con IA</h3><span class="lineas">221 líneas · 1 página</span></div>
+        <div class="version-cab"><h5>Con IA</h5><span class="lineas">221 líneas · 1 página</span></div>
         <div class="medidor"><span style="width:58%"></span></div>
         <ul>
           <li>Una sola página con menú de figuras</li>
           <li>Fórmula y dibujo SVG de cada figura</li>
           <li>Avisa si falta algún dato</li>
         </ul>
-        <p class="pantalla si">📱 Adaptada a móvil: se reorganiza en pantallas pequeñas.</p>
-        <a class="boton" href="proyectos/areas/ia/index.html">Probar ▸</a>
+        <p class="pantalla si"><span aria-hidden="true">📱</span> Adaptada a móvil: se reorganiza en pantallas pequeñas.</p>
+        <div class="botones">
+          <a class="boton" href="proyectos/areas/ia/index.html" target="_blank" rel="noopener" aria-label="Probar: Áreas de figuras planas, versión con IA (se abre en una pestaña nueva)">Probar <span aria-hidden="true">↗</span></a>
+          <a class="boton codigo" href="https://github.com/Albertomsevilla/portafolio/tree/main/proyectos/areas/ia" target="_blank" rel="noopener" aria-label="Ver el código de Áreas de figuras planas, versión con IA, en GitHub (pestaña nueva)">Ver código</a>
+        </div>
       </div>
       <p class="conclusion">El único caso en que la IA escribe menos: reutiliza una sola función para todas las figuras.</p>
     </div>
@@ -320,7 +341,7 @@
   <article class="proyecto" id="zodiaco" data-asig="programacion" data-mano="290" data-ia="1050">
     <div>
       <span class="asig">Programación · Ejercicio puntuable 2</span>
-      <h2>Signos del zodiaco</h2>
+      <h4 class="titulo-proyecto">Signos del zodiaco</h4>
       <p class="descripcion">A partir del nombre del signo o de la fecha de nacimiento, muestra su información y con qué signos es compatible.</p>
       <div class="comparador">
         <img class="img-ia" src="img/zodiaco-ia.jpg" alt="Oráculo Estelar, versión con IA" loading="lazy">
@@ -333,9 +354,9 @@
       <details class="sobre">
         <summary>Sobre el ejercicio</summary>
         <div class="sobre-cuerpo">
-          <h4>Qué pedía</h4>
+          <h5>Qué pedía</h5>
           <p>Mostrar la imagen y la descripción de un signo usando un switch, con un mensaje de error si no existe. Después, un botón de compatibilidades que solo aparece cuando ya hay un signo, y calcular el signo a partir del día y el mes con if y else if, sin usar objetos Date.</p>
-          <h4>Qué practiqué</h4>
+          <h5>Qué practiqué</h5>
           <p>switch, if / else if con operadores lógicos, variables globales, mostrar y ocultar elementos y métodos de cadenas como toLowerCase.</p>
           <div class="etiquetas"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
         </div>
@@ -343,26 +364,32 @@
     </div>
     <div class="versiones">
       <div class="version mano">
-        <div class="version-cab"><h3>A mano</h3><span class="lineas">290 líneas</span></div>
+        <div class="version-cab"><h5>A mano</h5><span class="lineas">290 líneas</span></div>
         <div class="medidor"><span style="width:28%"></span></div>
         <ul>
           <li>Búsqueda con switch, da igual mayúsculas</li>
           <li>Compatibilidades y curiosidades</li>
           <li>Cálculo por fecha con if / else if</li>
         </ul>
-        <p class="pantalla no">🖥️ Pensada para ordenador: no se adapta al móvil, porque en clase aún no habíamos visto el diseño adaptable.</p>
-        <a class="boton" href="proyectos/zodiaco/a-mano/index.html">Probar ▸</a>
+        <p class="pantalla no"><span aria-hidden="true">🖥️</span> Pensada para ordenador: no se adapta al móvil, porque en clase aún no habíamos visto el diseño adaptable.</p>
+        <div class="botones">
+          <a class="boton" href="proyectos/zodiaco/a-mano/index.html" target="_blank" rel="noopener" aria-label="Probar: Signos del zodiaco, versión a mano (se abre en una pestaña nueva)">Probar <span aria-hidden="true">↗</span></a>
+          <a class="boton codigo" href="https://github.com/Albertomsevilla/portafolio/tree/main/proyectos/zodiaco/a-mano" target="_blank" rel="noopener" aria-label="Ver el código de Signos del zodiaco, versión a mano, en GitHub (pestaña nueva)">Ver código</a>
+        </div>
       </div>
       <div class="version ia">
-        <div class="version-cab"><h3>Con IA</h3><span class="lineas">1.050 líneas</span></div>
+        <div class="version-cab"><h5>Con IA</h5><span class="lineas">1050 líneas</span></div>
         <div class="medidor"><span style="width:100%"></span></div>
         <ul>
           <li>«Oráculo Estelar» con imágenes generadas por IA</li>
           <li>Historial, carta del signo y rueda del zodiaco</li>
           <li>Test de afinidad entre dos signos</li>
         </ul>
-        <p class="pantalla si">📱 Adaptada a móvil: se reorganiza en pantallas pequeñas.</p>
-        <a class="boton" href="proyectos/zodiaco/ia/index.html">Probar ▸</a>
+        <p class="pantalla si"><span aria-hidden="true">📱</span> Adaptada a móvil: se reorganiza en pantallas pequeñas.</p>
+        <div class="botones">
+          <a class="boton" href="proyectos/zodiaco/ia/index.html" target="_blank" rel="noopener" aria-label="Probar: Signos del zodiaco, versión con IA (se abre en una pestaña nueva)">Probar <span aria-hidden="true">↗</span></a>
+          <a class="boton codigo" href="https://github.com/Albertomsevilla/portafolio/tree/main/proyectos/zodiaco/ia" target="_blank" rel="noopener" aria-label="Ver el código de Signos del zodiaco, versión con IA, en GitHub (pestaña nueva)">Ver código</a>
+        </div>
       </div>
       <p class="conclusion">Las dos cumplen el enunciado. La de IA suma secciones nuevas y una presentación mucho más visual.</p>
     </div>
@@ -372,8 +399,8 @@
   <article class="proyecto" id="calculadora" data-asig="programacion" data-mano="261" data-ia="3119">
     <div>
       <span class="asig">Programación · Ejercicio puntuable 3</span>
-      <h2>Calculadora de habilidad</h2>
-      <p class="descripcion">Se introducen las puntuaciones de varios videojuegos y calcula la media, la media ponderada y el nivel del jugador.</p>
+      <h4 class="titulo-proyecto">Calculadora de habilidad</h4>
+      <p class="descripcion">Se introducen las puntuaciones de varios videojuegos y la página calcula la media, la media ponderada y el nivel del jugador.</p>
       <div class="comparador">
         <img class="img-ia" src="img/calculadora-ia.jpg" alt="Skill Arcade, versión con IA" loading="lazy">
         <img class="img-mano" src="img/calculadora-a-mano.jpg" alt="Calculadora, versión a mano" loading="lazy">
@@ -385,9 +412,9 @@
       <details class="sobre">
         <summary>Sobre el ejercicio</summary>
         <div class="sobre-cuerpo">
-          <h4>Qué pedía</h4>
+          <h5>Qué pedía</h5>
           <p>Ir añadiendo puntuaciones de videojuegos a una tabla generada con innerHTML a base de variables globales y concatenar cadenas, con la imagen de cada juego elegida con un switch y una fila final con la media y el nivel. Después: borrar la última puntuación sin usar arrays, validar que esté entre 0 y 100, reiniciar, detectar juegos repetidos y calcular la media ponderada.</p>
-          <h4>Qué practiqué</h4>
+          <h5>Qué practiqué</h5>
           <p>Variables globales, concatenación de cadenas, switch, métodos de cadenas (indexOf, lastIndexOf, substring) y redondeo con toFixed.</p>
           <div class="etiquetas"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
         </div>
@@ -395,28 +422,34 @@
     </div>
     <div class="versiones">
       <div class="version mano">
-        <div class="version-cab"><h3>A mano</h3><span class="lineas">261 líneas</span></div>
+        <div class="version-cab"><h5>A mano</h5><span class="lineas">261 líneas</span></div>
         <div class="medidor"><span style="width:8%"></span></div>
         <ul>
           <li>Tabla generada con innerHTML</li>
           <li>Media, media ponderada y nivel con imagen</li>
           <li>Detecta juegos repetidos y borra la última fila</li>
         </ul>
-        <p class="pantalla no">🖥️ Pensada para ordenador: no se adapta al móvil, porque en clase aún no habíamos visto el diseño adaptable.</p>
-        <a class="boton" href="proyectos/calculadora/a-mano/index.html">Probar ▸</a>
+        <p class="pantalla no"><span aria-hidden="true">🖥️</span> Pensada para ordenador: no se adapta al móvil, porque en clase aún no habíamos visto el diseño adaptable.</p>
+        <div class="botones">
+          <a class="boton" href="proyectos/calculadora/a-mano/index.html" target="_blank" rel="noopener" aria-label="Probar: Calculadora de habilidad, versión a mano (se abre en una pestaña nueva)">Probar <span aria-hidden="true">↗</span></a>
+          <a class="boton codigo" href="https://github.com/Albertomsevilla/portafolio/tree/main/proyectos/calculadora/a-mano" target="_blank" rel="noopener" aria-label="Ver el código de Calculadora de habilidad, versión a mano, en GitHub (pestaña nueva)">Ver código</a>
+        </div>
       </div>
       <div class="version ia">
-        <div class="version-cab"><h3>Con IA</h3><span class="lineas">3.119 líneas</span></div>
+        <div class="version-cab"><h5>Con IA</h5><span class="lineas">3119 líneas</span></div>
         <div class="medidor"><span style="width:100%"></span></div>
         <ul>
           <li>«Skill Arcade», estética de recreativa</li>
           <li>Pantalla de inicio, música y efectos</li>
           <li>Calcula cuántos puntos faltan para subir de nivel</li>
         </ul>
-        <p class="pantalla si">📱 Adaptada a móvil: se reorganiza en pantallas pequeñas.</p>
-        <a class="boton" href="proyectos/calculadora/ia/index.html">Probar ▸</a>
+        <p class="pantalla si"><span aria-hidden="true">📱</span> Adaptada a móvil: se reorganiza en pantallas pequeñas.</p>
+        <div class="botones">
+          <a class="boton" href="proyectos/calculadora/ia/index.html" target="_blank" rel="noopener" aria-label="Probar: Calculadora de habilidad, versión con IA (se abre en una pestaña nueva)">Probar <span aria-hidden="true">↗</span></a>
+          <a class="boton codigo" href="https://github.com/Albertomsevilla/portafolio/tree/main/proyectos/calculadora/ia" target="_blank" rel="noopener" aria-label="Ver el código de Calculadora de habilidad, versión con IA, en GitHub (pestaña nueva)">Ver código</a>
+        </div>
       </div>
-      <p class="conclusion">El cálculo es el mismo; la IA lo envuelve en una experiencia de juego con doce veces más código.</p>
+      <p class="conclusion">El cálculo es el mismo; la IA lo convierte en un juego de recreativa, con pantalla de inicio, música y efectos.</p>
     </div>
   </article>
 
@@ -424,7 +457,7 @@
   <article class="proyecto" id="caja-fuerte" data-asig="programacion" data-mano="293" data-ia="3779">
     <div>
       <span class="asig">Programación · Ejercicio puntuable 4</span>
-      <h2>Abre la caja fuerte</h2>
+      <h4 class="titulo-proyecto">Abre la caja fuerte</h4>
       <p class="descripcion">Adivina una combinación de tres cifras en cinco intentos, con pistas de mayor o menor después de cada uno.</p>
       <div class="comparador">
         <img class="img-ia" src="img/caja-fuerte-ia.jpg" alt="El Golpe, versión con IA" loading="lazy">
@@ -437,9 +470,9 @@
       <details class="sobre">
         <summary>Sobre el ejercicio</summary>
         <div class="sobre-cuerpo">
-          <h4>Qué pedía</h4>
+          <h5>Qué pedía</h5>
           <p>Un juego para adivinar una combinación secreta de tres números aleatorios en cinco intentos, con pistas de mayor o menor y reinicio sin recargar la página. Después: cambiar las cajas de texto por flechas dentro de la imagen de una caja fuerte, resaltar la flecha correcta, guardar un historial, detectar combinaciones repetidas y dar una valoración final.</p>
-          <h4>Qué practiqué</h4>
+          <h5>Qué practiqué</h5>
           <p>Números aleatorios con Math.random, contadores, condicionales, cambiar imágenes y estilos desde JavaScript, y activar o desactivar botones.</p>
           <div class="etiquetas"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
         </div>
@@ -447,34 +480,40 @@
     </div>
     <div class="versiones">
       <div class="version mano">
-        <div class="version-cab"><h3>A mano</h3><span class="lineas">293 líneas</span></div>
+        <div class="version-cab"><h5>A mano</h5><span class="lineas">293 líneas</span></div>
         <div class="medidor"><span style="width:8%"></span></div>
         <ul>
           <li>Números con flechas sobre la imagen de la caja</li>
           <li>Pistas y flecha correcta resaltada</li>
           <li>Historial y aviso de combinaciones repetidas</li>
         </ul>
-        <p class="pantalla no">🖥️ Pensada para ordenador: no se adapta al móvil, porque en clase aún no habíamos visto el diseño adaptable.</p>
-        <a class="boton" href="proyectos/caja-fuerte/a-mano/index.html">Jugar ▸</a>
+        <p class="pantalla no"><span aria-hidden="true">🖥️</span> Pensada para ordenador: no se adapta al móvil, porque en clase aún no habíamos visto el diseño adaptable.</p>
+        <div class="botones">
+          <a class="boton" href="proyectos/caja-fuerte/a-mano/index.html" target="_blank" rel="noopener" aria-label="Jugar: Abre la caja fuerte, versión a mano (se abre en una pestaña nueva)">Jugar <span aria-hidden="true">↗</span></a>
+          <a class="boton codigo" href="https://github.com/Albertomsevilla/portafolio/tree/main/proyectos/caja-fuerte/a-mano" target="_blank" rel="noopener" aria-label="Ver el código de Abre la caja fuerte, versión a mano, en GitHub (pestaña nueva)">Ver código</a>
+        </div>
       </div>
       <div class="version ia">
-        <div class="version-cab"><h3>Con IA</h3><span class="lineas">3.779 líneas</span></div>
+        <div class="version-cab"><h5>Con IA</h5><span class="lineas">3779 líneas</span></div>
         <div class="medidor"><span style="width:100%"></span></div>
         <ul>
           <li>«El Golpe»: atraco a una cámara acorazada</li>
           <li>Tres dificultades, cuenta atrás y ruleta</li>
           <li>Un guardia con linterna al que esquivar</li>
         </ul>
-        <p class="pantalla si">📱 Adaptada a móvil: se reorganiza en pantallas pequeñas.</p>
-        <a class="boton" href="proyectos/caja-fuerte/ia/index.html">Jugar ▸</a>
+        <p class="pantalla medio"><span aria-hidden="true">🖥️</span> Pensada para ordenador: en el móvil la escena del juego se ve recortada.</p>
+        <div class="botones">
+          <a class="boton" href="proyectos/caja-fuerte/ia/index.html" target="_blank" rel="noopener" aria-label="Jugar: Abre la caja fuerte, versión con IA (se abre en una pestaña nueva)">Jugar <span aria-hidden="true">↗</span></a>
+          <a class="boton codigo" href="https://github.com/Albertomsevilla/portafolio/tree/main/proyectos/caja-fuerte/ia" target="_blank" rel="noopener" aria-label="Ver el código de Abre la caja fuerte, versión con IA, en GitHub (pestaña nueva)">Ver código</a>
+        </div>
       </div>
-      <p class="conclusion">La mecánica de pistas es idéntica; la IA la convierte en un juego completo con trece veces más código.</p>
+      <p class="conclusion">La mecánica de pistas es idéntica; la IA la convierte en un juego completo, con tres dificultades, cuenta atrás y un guardia al que esquivar.</p>
     </div>
   </article>
 
   </section>
 
-</main>
+</div>
 
 <section class="personales" id="personales">
   <div class="ancho">
@@ -493,91 +532,103 @@
     <div class="tarjetas-personales">
 
       <article class="tarjeta-p" id="datum">
-        <a class="tarjeta-img" href="personales/datum/index.html"><img src="img/personal-datum.jpg" alt="Panel del coche en modo demo" loading="lazy"></a>
+        <a class="tarjeta-img" href="personales/datum/index.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/personal-datum.jpg" width="760" height="428" alt="Panel del coche en modo demo" loading="lazy"></a>
         <div class="tarjeta-cuerpo">
           <span class="estado">En desarrollo</span>
-          <h3>Datum · panel para mi coche</h3>
-          <h4>El problema</h4>
+          <h4>Datum · panel para mi coche</h4>
+          <h5>El problema</h5>
           <p>Mi coche es un Hyundai i30 de 2015: no tiene pantalla con datos del motor ni llamada automática de emergencia (eCall), que es obligatoria en los coches nuevos desde 2018. Para saber si la batería o el motor están bien hace falta ir al taller.</p>
-          <h4>Mi idea</h4>
-          <p>Un panel para la pantalla del coche que lee los datos del motor con un lector OBD2 por Bluetooth: velocidad, revoluciones, batería, gasoil, temperatura… Avisa si algo va mal y tiene un botón SOS y un modelo 3D del coche que muestra el estado de cada pieza.</p>
+          <h5>Mi idea</h5>
+          <p>Un panel para la pantalla del coche que lee los datos del motor con un lector OBD2 por Bluetooth: velocidad, revoluciones, batería, gasoil, temperatura… Avisa si algo va mal, tiene un botón SOS y un modelo 3D del coche que muestra el estado de cada pieza.</p>
           <p>También incluye un <b>examen previo para la ITV</b>: lee por el conector del coche lo mismo que revisan en la ITV en la parte electrónica de emisiones (testigo de avería, averías guardadas y autodiagnósticos) y dice si el coche está listo o qué falla antes de ir.</p>
           <ul class="chips"><li>Datos en directo</li><li>Avisos automáticos</li><li>Gemelo digital 3D</li><li>Examen previo para la ITV</li><li>Botón SOS</li><li>Modo día y noche</li></ul>
           <p class="tec">HTML · CSS · JavaScript · Web Bluetooth · Three.js</p>
-          <p class="pantalla si">📱 Pensado para la pantalla del coche y el móvil: se adapta tanto en horizontal como en vertical.</p>
+          <p class="pantalla si"><span aria-hidden="true">📱</span> Pensado para la pantalla del coche y el móvil: se adapta tanto en horizontal como en vertical.</p>
           <p class="aviso-demo">Funciona en modo demo con datos simulados. La conexión con el coche está programada, pero aún no la he probado porque me falta el lector.</p>
           <p class="aviso-demo"><b>Cómo probar el gemelo digital:</b> la demo arranca con el coche en marcha y el modelo 3D va girando solo. Para manejarlo hay que pulsar <b>«Parado»</b> en la barra de abajo: a los pocos segundos el gemelo se hace más grande y ya se puede girar y tocar cada pieza para ver su estado. Lo diseñé así por la seguridad del conductor: mientras el coche está en marcha, no se puede interactuar con el gemelo digital, para evitar distracciones al volante.</p>
-          <a class="boton" href="personales/datum/index.html">Probar la demo ▸</a>
+          <div class="botones">
+            <a class="boton" href="personales/datum/index.html" target="_blank" rel="noopener" aria-label="Probar la demo: Datum · panel para mi coche (se abre en una pestaña nueva)">Probar la demo <span aria-hidden="true">↗</span></a>
+            <a class="boton codigo" href="https://github.com/Albertomsevilla/portafolio/tree/main/personales/datum" target="_blank" rel="noopener" aria-label="Ver el código de Datum · panel para mi coche en GitHub (pestaña nueva)">Ver código</a>
+          </div>
         </div>
       </article>
 
       <article class="tarjeta-p" id="alhambra">
-        <a class="tarjeta-img" href="personales/alhambra-sport/index.html"><img src="img/personal-alhambra.jpg" alt="Tienda Alhambra Sport en 3D" loading="lazy"></a>
+        <a class="tarjeta-img" href="personales/alhambra-sport/index.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/personal-alhambra.jpg" width="760" height="475" alt="Tienda Alhambra Sport en 3D" loading="lazy"></a>
         <div class="tarjeta-cuerpo">
           <span class="estado">Concepto</span>
-          <h3>Alhambra Sport · tienda de deportes en 3D</h3>
-          <h4>De dónde sale</h4>
+          <h4>Alhambra Sport · tienda de deportes en 3D</h4>
+          <h5>De dónde sale</h5>
           <p>En clase hicimos con IA el catálogo de una tienda de deportes a partir de un prompt del profesor. Quise hacer mi propia versión pensando en cómo podría ser la web de una tienda real.</p>
-          <h4>Mi idea</h4>
-          <p>Una tienda que se recorre en 3D como una maqueta, con un guiño a Granada. Se pulsa una sección (zapatillas, balones, ropa o mochilas), la cámara vuela hasta ella y se abre su catálogo para añadir productos a la cesta. Para una tienda física puede ser una forma original de enseñar su local en internet.</p>
+          <h5>Mi idea</h5>
+          <p>Una tienda que se recorre en 3D como una maqueta, con un guiño a Granada. Se pulsa una sección (zapatillas, balones, ropa o mochilas), la cámara vuela hasta ella y, al elegir un mueble, se abre su catálogo para añadir productos a la cesta. Para una tienda física puede ser una forma original de enseñar su local en internet.</p>
           <ul class="chips"><li>Tienda en 3D</li><li>Cesta de la compra</li><li>Outfit de la semana en el escaparate</li><li>Mascota escondida con zapatilla secreta</li><li>Vista en lista accesible</li><li>Marca propia</li></ul>
           <p class="tec">HTML · CSS · JavaScript · Three.js</p>
-          <p class="pantalla medio">🖥️ Pensada para ordenador: en el móvil funciona y se ve entera, pero la tienda en 3D se recorre mejor con ratón.</p>
+          <p class="pantalla medio"><span aria-hidden="true">🖥️</span> Pensada para ordenador: en el móvil funciona y se ve entera, pero la tienda en 3D se recorre mejor con ratón.</p>
           <p class="aviso-demo">Es una tienda de ejemplo: los productos y la marca son inventados y la cesta no hace pagos reales.</p>
-          <a class="boton" href="personales/alhambra-sport/index.html">Entrar en la tienda ▸</a>
+          <div class="botones">
+            <a class="boton" href="personales/alhambra-sport/index.html" target="_blank" rel="noopener" aria-label="Entrar en la tienda: Alhambra Sport · tienda de deportes en 3D (se abre en una pestaña nueva)">Entrar en la tienda <span aria-hidden="true">↗</span></a>
+            <a class="boton codigo" href="https://github.com/Albertomsevilla/portafolio/tree/main/personales/alhambra-sport" target="_blank" rel="noopener" aria-label="Ver el código de Alhambra Sport · tienda de deportes en 3D en GitHub (pestaña nueva)">Ver código</a>
+          </div>
         </div>
       </article>
 
       <article class="tarjeta-p" id="lista-bebe">
-        <a class="tarjeta-img" href="personales/lista-bebe/index.html"><img src="img/personal-lista-bebe.jpg" alt="Página de la lista de regalos del bebé" loading="lazy"></a>
+        <a class="tarjeta-img" href="personales/lista-bebe/index.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/personal-lista-bebe.jpg" width="760" height="570" alt="Página de la lista de regalos del bebé" loading="lazy"></a>
         <div class="tarjeta-cuerpo">
           <span class="estado activo">En uso</span>
-          <h3>Lista de regalos para un bebé</h3>
-          <h4>El problema</h4>
+          <h4>Lista de regalos para un bebé</h4>
+          <h5>El problema</h5>
           <p>Un amigo va a ser padre y le pedimos una lista de lo que le hacía falta. Nos mandó enlaces de Amazon, El Corte Inglés… y cada vez que alguien se pedía un regalo tenía que tacharlo a mano y volver a mandar la lista actualizada a todo el mundo. Era un lío para él y para nosotros.</p>
-          <h4>Mi idea</h4>
+          <h5>Mi idea</h5>
           <p>Una página sencilla, publicada gratis en GitHub Pages, sin dominio propio ni servidor: para esta situación no hacía falta más. En ella están todos los artículos. Cada uno pulsa «Lo regalo yo», pone su nombre y el regalo queda reservado para los demás al momento. Los papás no tienen que hacer nada y nadie necesita crearse una cuenta.</p>
           <ul class="chips"><li>Reservas en tiempo real</li><li>Sin cuentas</li><li>Aviso por WhatsApp</li><li>Modo oscuro</li><li>Publicada en GitHub Pages</li></ul>
           <p class="tec">HTML · CSS · JavaScript · Google Sheets + Apps Script</p>
-          <p class="pantalla si">📱 Pensada sobre todo para móvil, porque el enlace se comparte por WhatsApp.</p>
+          <p class="pantalla si"><span aria-hidden="true">📱</span> Pensada sobre todo para móvil, porque el enlace se comparte por WhatsApp.</p>
           <p class="aviso-demo">La lista real sigue en uso, así que aquí se muestra una copia de demostración: las reservas de prueba se guardan solo en el navegador de quien la visita y no afectan a la lista real.</p>
-          <a class="boton" href="personales/lista-bebe/index.html">Probar la demo ▸</a>
+          <div class="botones">
+            <a class="boton" href="personales/lista-bebe/index.html" target="_blank" rel="noopener" aria-label="Probar la demo: Lista de regalos para un bebé (se abre en una pestaña nueva)">Probar la demo <span aria-hidden="true">↗</span></a>
+            <a class="boton codigo" href="https://github.com/Albertomsevilla/portafolio/tree/main/personales/lista-bebe" target="_blank" rel="noopener" aria-label="Ver el código de Lista de regalos para un bebé en GitHub (pestaña nueva)">Ver código</a>
+          </div>
         </div>
       </article>
 
       <article class="tarjeta-p" id="llave">
-        <a class="tarjeta-img" href="personales/llave-cuatro-mundos/index.html"><img src="img/personal-llave.jpg" alt="Portada del juego La Llave de los Cuatro Mundos" loading="lazy"></a>
+        <a class="tarjeta-img" href="personales/llave-cuatro-mundos/index.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/personal-llave.jpg" width="760" height="475" alt="Portada del juego La Llave de los Cuatro Mundos" loading="lazy"></a>
         <div class="tarjeta-cuerpo">
           <span class="estado">En desarrollo</span>
-          <h3>La Llave de los Cuatro Mundos</h3>
-          <h4>De dónde sale</h4>
-          <p>En clase hicimos el juego de la caja fuerte: adivinar una combinación de números. Pensé en darle la vuelta y convertirlo en un juego para niños de 3 a 6 años, que muchos todavía no saben leer y aprenden jugando.</p>
-          <h4>Mi idea</h4>
-          <p>Un cuento interactivo. Paquito el Aburrido quiere quitarle el color al mundo y ha roto en cuatro piezas la llave que puede detenerlo. El niño recorre un mapa con cuatro mundos y en cada uno ayuda a su guardián con una prueba que enseña algo: adivinanzas de animales, cuidar los dientes, formas para arreglar juguetes y emociones. Cada pieza recuperada devuelve el color al mundo. En el juego nunca se pierde: al fallar, recibe una pista.</p>
+          <h4>La Llave de los Cuatro Mundos</h4>
+          <h5>De dónde sale</h5>
+          <p>En clase hicimos el juego de la caja fuerte: adivinar una combinación de números. Pensé en darle la vuelta y convertirlo en un juego para niños de 3 a 6 años, porque muchos todavía no saben leer y aprenden jugando.</p>
+          <h5>Mi idea</h5>
+          <p>Un cuento interactivo. Paquito el Aburrido quiere quitarle el color al mundo y ha roto en cuatro piezas la llave que puede detenerlo. El niño recorre un mapa con cuatro mundos y en cada uno ayuda a su guardián con una prueba que enseña algo: adivinanzas de animales, cuidar los dientes, formas para arreglar juguetes y emociones. Cada pieza recuperada devuelve el color al mundo. En el juego nunca se pierde: al fallar, el niño recibe una pista.</p>
           <ul class="chips"><li>Modo «no sé leer» con voz y dibujos</li><li>Avatar personalizable</li><li>Vídeo de introducción</li><li>Voces y música</li><li>Diploma imprimible</li><li>Nivel 2</li></ul>
           <p class="tec">HTML · CSS · JavaScript · imágenes, vídeos, voces y música generados con IA</p>
-          <p class="pantalla medio">📱 Pensado para tablet u ordenador en horizontal: en un móvil en vertical la pantalla queda recortada.</p>
+          <p class="pantalla medio"><span aria-hidden="true">📱</span> Pensado para tablet u ordenador en horizontal: en un móvil en vertical la pantalla queda recortada.</p>
           <p class="aviso-demo">El juego tiene voces y música, así que conviene probarlo con el sonido activado.</p>
-          <a class="boton" href="personales/llave-cuatro-mundos/index.html">Jugar ▸</a>
+          <div class="botones">
+            <a class="boton" href="personales/llave-cuatro-mundos/index.html" target="_blank" rel="noopener" aria-label="Jugar: La Llave de los Cuatro Mundos (se abre en una pestaña nueva)">Jugar <span aria-hidden="true">↗</span></a>
+            <a class="boton codigo" href="https://github.com/Albertomsevilla/portafolio/tree/main/personales/llave-cuatro-mundos" target="_blank" rel="noopener" aria-label="Ver el código de La Llave de los Cuatro Mundos en GitHub (pestaña nueva)">Ver código</a>
+          </div>
         </div>
       </article>
 
       <article class="tarjeta-p" id="calendario">
-        <a class="tarjeta-img" href="personales/mi-calendario/vista-mes.png"><img src="img/personal-calendario.jpg" alt="Vista de mes de Mi calendario" loading="lazy"></a>
+        <a class="tarjeta-img" href="personales/mi-calendario/vista-mes.png" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/personal-calendario.jpg" width="760" height="528" alt="Vista de mes de Mi calendario" loading="lazy"></a>
         <div class="tarjeta-cuerpo">
           <span class="estado activo">En uso</span>
-          <h3>Mi calendario</h3>
-          <h4>El problema</h4>
+          <h4>Mi calendario</h4>
+          <h5>El problema</h5>
           <p>Al empezar el curso, lo que necesitaba para organizarme estaba repartido en tres sitios: las tareas en Canvas, las fechas de las prácticas en el Excel del profesor y mis planes en Google Calendar. Tenía que mirar los tres y ninguno avisaba de los cambios.</p>
-          <h4>Mi idea</h4>
+          <h5>Mi idea</h5>
           <p>Un panel que junta las tres fuentes en una sola vista, con mi horario de clase, avisos cuando cambia una fecha de entrega, lista de prácticas pendientes y un asistente de IA al que le puedo pedir que añada o mueva eventos.</p>
           <ul class="chips"><li>Google Calendar</li><li>Canvas</li><li>Excel del profesor (solo lectura)</li><li>Asistente de IA</li><li>Avisos de cambios</li></ul>
           <p class="tec">HTML · CSS · JavaScript · Google Calendar · Claude</p>
-          <p class="pantalla si">📱 Adaptado a móvil: se reorganiza en pantallas pequeñas.</p>
+          <p class="pantalla si"><span aria-hidden="true">📱</span> Adaptado a móvil: se reorganiza en pantallas pequeñas.</p>
           <p class="aviso-demo">Va conectado a mis cuentas personales, así que aquí solo muestro capturas.</p>
           <div class="botones-p">
-            <a class="boton" href="personales/mi-calendario/vista-mes.png">Vista mes ▸</a>
-            <a class="boton secundario" href="personales/mi-calendario/mi-dia.png">Mi día ▸</a>
+            <a class="boton" href="personales/mi-calendario/vista-mes.png" target="_blank" rel="noopener" aria-label="Captura de Mi calendario: Vista mes (se abre en una pestaña nueva)">Vista mes <span aria-hidden="true">↗</span></a>
+            <a class="boton secundario" href="personales/mi-calendario/mi-dia.png" target="_blank" rel="noopener" aria-label="Captura de Mi calendario: Mi día (se abre en una pestaña nueva)">Mi día <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </article>
@@ -586,6 +637,8 @@
     </section>
   </div>
 </section>
+
+</main>
 
 <footer class="pie" id="contacto">
   <div class="ancho">
@@ -605,78 +658,92 @@
   document.documentElement.classList.add('js');
   var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Reloj del tiempo programando, desde el 15 de septiembre de 2026 a las 00:00
+  // Números con punto de miles solo a partir de 5 cifras (3007, 16.565), como recomienda la RAE
+  function conPuntos(n) { return n < 10000 ? String(n) : String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+
+  // ===== Reloj del tiempo programando, desde el 15 de septiembre de 2026 a las 00:00 =====
   (function () {
     var inicio = new Date(2026, 8, 15, 0, 0, 0);
     var casillas = {};
     document.querySelectorAll('[data-reloj]').forEach(function (el) { casillas[el.dataset.reloj] = el; });
+    var textoLector = document.querySelector('[data-reloj-texto]');
+    // valor máximo de la cifra de las decenas de cada casilla (para que el paso a 0 ruede hacia delante)
+    var maxDecenas = { meses: 9, dias: 3, horas: 2, min: 5, seg: 5 };
     function dos(n) { return (n < 10 ? '0' : '') + n; }
 
-    // Efecto cuentakilómetros: cada cifra es una tira 0-9 (más un 0 al final) que sube o baja
-    function crearRuedas(el) {
+    // Efecto cuentakilómetros: cada cifra es una tira 0…máximo y otro 0 al final
+    function crearRuedas(el, nombre) {
       el.textContent = '';
       el.ruedas = [];
-      for (var k = 0; k < 2; k++) {
+      [maxDecenas[nombre], 9].forEach(function (max) {
         var rueda = document.createElement('span');
         rueda.className = 'rueda';
-        rueda.setAttribute('aria-hidden', 'true');
         var tira = document.createElement('span');
         tira.className = 'tira';
-        for (var d = 0; d <= 10; d++) {
+        for (var d = 0; d <= max + 1; d++) {
           var cifra = document.createElement('span');
-          cifra.textContent = d % 10;
+          cifra.textContent = d % (max + 1);
           tira.appendChild(cifra);
         }
         rueda.appendChild(tira);
         el.appendChild(rueda);
-        el.ruedas.push({ tira: tira, valor: null });
-      }
+        el.ruedas.push({ tira: tira, max: max, valor: null, salto: null });
+      });
+    }
+    function colocar(tira, posicion, animar) {
+      tira.style.transition = animar ? '' : 'none';
+      tira.style.transform = 'translateY(-' + posicion + 'em)';
     }
     function moverTira(r, valor) {
       if (r.valor === valor) return;
       var tira = r.tira;
-      if (r.valor === null) {
-        tira.style.transition = 'none';
-        tira.style.transform = 'translateY(-' + valor + 'em)';
-      } else if (valor === 0 && r.valor !== 0) {
-        // al volver a 0 sigue subiendo hasta el 0 de abajo y luego salta, sin que se note, al de arriba
-        tira.style.transition = '';
-        tira.style.transform = 'translateY(-10em)';
-        tira.addEventListener('transitionend', function salto() {
-          tira.removeEventListener('transitionend', salto);
-          tira.style.transition = 'none';
-          tira.style.transform = 'translateY(0)';
-        });
+      // si quedó pendiente un salto anterior (pestaña en segundo plano, animación cortada…), se resuelve ya
+      if (r.salto) {
+        tira.removeEventListener('transitionend', r.salto);
+        r.salto = null;
+        colocar(tira, r.valor, false);
+        tira.offsetHeight; // fuerza a aplicar la posición antes de la siguiente animación
+      }
+      var animar = r.valor !== null && !quieto && !document.hidden;
+      if (animar && valor === 0 && r.valor === r.max) {
+        // de 9 a 0 sigue subiendo hasta el 0 de abajo y luego vuelve, sin que se note, al de arriba
+        colocar(tira, r.max + 1, true);
+        r.salto = function () {
+          tira.removeEventListener('transitionend', r.salto);
+          r.salto = null;
+          if (r.valor === 0) colocar(tira, 0, false);
+        };
+        tira.addEventListener('transitionend', r.salto);
       } else {
-        tira.style.transition = '';
-        tira.style.transform = 'translateY(-' + valor + 'em)';
+        // si baja de otra forma (por ejemplo, al recargar) cambia sin rodar hacia atrás
+        colocar(tira, valor, animar && valor > r.valor);
       }
       r.valor = valor;
     }
-    function poner(el, texto) {
-      if (!el.ruedas) crearRuedas(el);
+    function poner(nombre, n) {
+      var el = casillas[nombre], texto = dos(Math.min(n, 99));
+      if (!el.ruedas) crearRuedas(el, nombre);
       moverTira(el.ruedas[0], Number(texto[0]));
       moverTira(el.ruedas[1], Number(texto[1]));
     }
-    function marcar() {
-      var ahora = new Date();
+
+    function calcular(ahora) {
       // meses completos de calendario
       var meses = (ahora.getFullYear() - inicio.getFullYear()) * 12 + (ahora.getMonth() - inicio.getMonth());
       var corte = new Date(inicio); corte.setMonth(inicio.getMonth() + meses);
       if (corte > ahora) { meses--; corte = new Date(inicio); corte.setMonth(inicio.getMonth() + meses); }
-      if (meses < 0) { meses = 0; corte = inicio; }
-      // lo que sobra desde ese corte: días, horas, minutos y segundos
-      var resto = Math.max(0, Math.floor((ahora - corte) / 1000));
-      poner(casillas.meses, dos(meses));
-      poner(casillas.dias, dos(Math.floor(resto / 86400)));
-      poner(casillas.horas, dos(Math.floor(resto % 86400 / 3600)));
-      poner(casillas.min, dos(Math.floor(resto % 3600 / 60)));
-      poner(casillas.seg, dos(resto % 60));
-      ponerLema(meses);
+      if (meses < 0) { meses = 0; corte = new Date(inicio); }
+      // días completos contados en el calendario (así los cambios de hora no descuadran nada)
+      var dias = 0, dia = new Date(corte), siguiente = new Date(dia);
+      siguiente.setDate(siguiente.getDate() + 1);
+      while (siguiente <= ahora) { dias++; dia = siguiente; siguiente = new Date(dia); siguiente.setDate(siguiente.getDate() + 1); }
+      var resto = Math.max(0, Math.floor((ahora - dia) / 1000));
+      return { meses: meses, dias: dias, horas: Math.min(23, Math.floor(resto / 3600)), min: Math.floor(resto % 3600 / 60), seg: resto % 60 };
     }
+
     // El titular dice el mismo tiempo que el reloj, escrito con letras
     var numeros = ['', 'un', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once'];
-    var lema = document.querySelector('[data-lema-tiempo]'), mesesLema = null;
+    var lema = document.querySelector('[data-lema-tiempo]'), mesesLema = null, minutoLector = null;
     function tiempoEnLetras(m) {
       var anios = Math.floor(m / 12), resto = m % 12, partes = [];
       if (anios) partes.push(anios < 12 ? (anios === 1 ? 'un año' : numeros[anios] + ' años') : anios + ' años');
@@ -684,19 +751,34 @@
       var texto = partes.join(' y ') || 'un mes';
       return texto.charAt(0).toUpperCase() + texto.slice(1);
     }
-    function ponerLema(m) {
-      if (m === mesesLema) return;
-      mesesLema = m;
-      lema.textContent = tiempoEnLetras(Math.max(m, 1));
-    }
+    function plural(n, uno, varios) { return n + ' ' + (n === 1 ? uno : varios); }
 
+    function marcar() {
+      var t = calcular(new Date());
+      poner('meses', t.meses); poner('dias', t.dias); poner('horas', t.horas); poner('min', t.min); poner('seg', t.seg);
+      if (t.meses !== mesesLema) { mesesLema = t.meses; lema.textContent = tiempoEnLetras(Math.max(t.meses, 1)); }
+      // para lectores de pantalla: frase completa, actualizada una vez por minuto
+      if (t.min !== minutoLector) {
+        minutoLector = t.min;
+        textoLector.textContent = 'Tiempo programando: ' + plural(t.meses, 'mes', 'meses') + ', ' + plural(t.dias, 'día', 'días') + ', ' +
+          plural(t.horas, 'hora', 'horas') + ' y ' + plural(t.min, 'minuto', 'minutos') + ', desde el 15 de septiembre de 2026.';
+      }
+    }
     marcar();
     setInterval(marcar, 1000);
   })();
 
-  function conPuntos(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  // ===== Números de los proyectos de clase: fijos, aunque luego se filtre =====
+  document.querySelectorAll('.proyecto .asig').forEach(function (a, i) {
+    a.dataset.num = '(' + (i < 9 ? '0' : '') + (i + 1) + ')';
+  });
 
-  // Cifras: totales y de cada trimestre, sumando las líneas de cada proyecto
+  // ===== Cifras: totales y de cada trimestre, sumando las líneas de cada proyecto =====
+  function textoTrimestre(lista) {
+    var m = 0, i = 0;
+    lista.forEach(function (p) { m += Number(p.dataset.mano); i += Number(p.dataset.ia); });
+    return lista.length + (lista.length === 1 ? ' proyecto · ' : ' proyectos · ') + conPuntos(m) + ' líneas a mano · ' + conPuntos(i) + ' con IA';
+  }
   (function () {
     var todos = document.querySelectorAll('.proyecto'), mano = 0, ia = 0, asignaturas = {};
     todos.forEach(function (p) { mano += Number(p.dataset.mano); ia += Number(p.dataset.ia); asignaturas[p.dataset.asig] = true; });
@@ -707,19 +789,13 @@
       el.textContent = conPuntos(v);
     });
     document.querySelectorAll('.trimestre').forEach(function (t) {
-      var clase = t.querySelectorAll('.proyecto'), personales = t.querySelectorAll('.tarjeta-p'), texto;
-      if (clase.length) {
-        var m = 0, i = 0;
-        clase.forEach(function (p) { m += Number(p.dataset.mano); i += Number(p.dataset.ia); });
-        texto = clase.length + (clase.length === 1 ? ' proyecto · ' : ' proyectos · ') + conPuntos(m) + ' líneas a mano · ' + conPuntos(i) + ' con IA';
-      } else {
-        texto = personales.length + (personales.length === 1 ? ' proyecto' : ' proyectos');
-      }
-      t.querySelector('.trimestre-cifras').textContent = texto;
+      var clase = Array.prototype.slice.call(t.querySelectorAll('.proyecto')), personales = t.querySelectorAll('.tarjeta-p');
+      t.querySelector('.trimestre-cifras').textContent = clase.length ? textoTrimestre(clase)
+        : personales.length + (personales.length === 1 ? ' proyecto' : ' proyectos');
     });
   })();
 
-  // Aparición suave de los bloques al bajar
+  // ===== Aparición suave de los bloques al bajar =====
   var bloques = document.querySelectorAll('.destacado, .proyecto, .tarjeta-p, .panel-cobalto, .cifras');
   bloques.forEach(function (b) { b.classList.add('revelar'); });
 
@@ -737,7 +813,6 @@
       requestAnimationFrame(paso);
     });
   }
-
   if ('IntersectionObserver' in window) {
     var vigia = new IntersectionObserver(function (entradas) {
       entradas.forEach(function (e) {
@@ -752,7 +827,7 @@
     bloques.forEach(function (b) { b.classList.add('visto'); });
   }
 
-  // Barra de progreso y línea bajo la cabecera al bajar
+  // ===== Barra de progreso y línea bajo la cabecera al bajar =====
   var cabecera = document.querySelector('.cabecera');
   function alBajar() {
     var total = document.documentElement.scrollHeight - innerHeight;
@@ -762,15 +837,18 @@
   addEventListener('scroll', alBajar, { passive: true });
   alBajar();
 
-  // Comparador deslizable
+  // ===== Comparador deslizable =====
   document.querySelectorAll('.comparador input').forEach(function (rango) {
-    rango.addEventListener('input', function () {
+    function actualizar() {
       rango.parentElement.style.setProperty('--pos', rango.value + '%');
-    });
+      rango.setAttribute('aria-valuetext', rango.value + ' % versión a mano, ' + (100 - rango.value) + ' % versión con IA');
+    }
+    rango.addEventListener('input', actualizar);
+    actualizar();
   });
 
-  // Filtros: por asignatura y, si hay más de un trimestre, por trimestre
-  var trimestresClase = document.querySelectorAll('main .trimestre');
+  // ===== Filtros: por asignatura y, si hay más de un trimestre, por trimestre =====
+  var trimestresClase = document.querySelectorAll('.proyectos-clase .trimestre');
   var grupo = document.querySelector('.grupo-trimestres');
   var asigElegida = 'todos', trimElegido = 'todos';
   if (trimestresClase.length > 1) {
@@ -778,6 +856,7 @@
     trimestresClase.forEach(function (t) { nombres.push(t.dataset.trimestre); });
     nombres.forEach(function (n, i) {
       var b = document.createElement('button');
+      b.type = 'button';
       b.className = 'filtro filtro-trim';
       b.textContent = n === 'todos' ? 'Todos los trimestres' : n;
       b.dataset.trim = n;
@@ -788,12 +867,13 @@
   }
   function aplicarFiltros() {
     trimestresClase.forEach(function (t) {
-      var visibles = 0;
+      var visibles = [];
       t.querySelectorAll('.proyecto').forEach(function (p) {
         p.hidden = asigElegida !== 'todos' && p.dataset.asig !== asigElegida;
-        if (!p.hidden) visibles++;
+        if (!p.hidden) visibles.push(p);
       });
-      t.hidden = visibles === 0 || (trimElegido !== 'todos' && t.dataset.trimestre !== trimElegido);
+      t.querySelector('.trimestre-cifras').textContent = textoTrimestre(visibles);
+      t.hidden = visibles.length === 0 || (trimElegido !== 'todos' && t.dataset.trimestre !== trimElegido);
     });
   }
   var filtros = document.querySelectorAll('.filtro[data-filtro]');
