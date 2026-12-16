@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portafolio · Alberto Martínez Sevilla</title>
 <meta name="description" content="Proyectos de 1.º de DAW en dos versiones: hechos a mano y hechos con IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="estilos.css">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
@@ -19,46 +22,103 @@
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
+<a class="saltar" href="#proyectos">Saltar a los proyectos</a>
+<div class="progreso" aria-hidden="true"></div>
 
-<header class="portada">
-  <div class="ancho">
-    <div>
-      <p class="rol">1.º de Desarrollo de Aplicaciones Web</p>
-      <h1>Alberto Martínez Sevilla<span>Mismo enunciado, dos maneras de resolverlo</span></h1>
-      <p class="lema">Estos son mis proyectos de clase. De cada uno hay <b>una versión hecha a mano</b>, con lo que había aprendido hasta ese momento, y <b>otra hecha con IA</b>. Así se ve lo que sé programar y lo que consigo usando la IA como herramienta.</p>
-      <ul class="cifras">
-        <li><strong>6</strong><span>proyectos</span></li>
-        <li><strong>2</strong><span>asignaturas</span></li>
-        <li class="c-mano"><strong>3.007</strong><span>líneas a mano</span></li>
-        <li class="c-ia"><strong>16.565</strong><span>líneas con IA</span></li>
-      </ul>
-    </div>
-    <div class="collage" aria-hidden="true">
-      <img src="img/aventura-ia.jpg" alt="">
-      <img src="img/zodiaco-ia.jpg" alt="">
-      <img src="img/caja-fuerte-ia.jpg" alt="">
-      <img src="img/catalogo-ia.jpg" alt="">
-    </div>
+<header class="cabecera">
+  <div class="ancho barra-sup">
+    <a class="marca" href="#inicio">Alberto <br>Martínez</a>
+    <p class="lema-marca">Desarrollo<br>de aplicaciones web<br>1.º curso · Granada</p>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#proyectos">Proyectos</a>
+      <a href="#personales">Personales</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
   </div>
 </header>
 
-<section class="sobre-mi" id="sobre-mi">
+<section class="portada" id="inicio">
   <div class="ancho">
-    <div>
-      <h2>Sobre mí</h2>
-      <p>Estudio Desarrollo de Aplicaciones Web en Granada y busco empresa para hacer las prácticas. Antes de programar trabajé más de diez años gestionando un negocio y coordinando equipos. De ahí me viene lo que más me gusta de este oficio: ver un problema real y construir una herramienta que lo resuelva.</p>
+    <div class="portada-cab">
+      <h1>Problemas reales.<br>Soluciones a medida.</h1>
+      <div class="portada-lado">
+        <p>Estudiante de Desarrollo de Aplicaciones Web. Aquí están mis proyectos de clase, hechos a mano y con IA, y los proyectos personales con los que resuelvo problemas reales.</p>
+        <p class="disponible"><span class="punto-acido"></span>Buscando empresa para las prácticas</p>
+      </div>
     </div>
-    <ul class="contacto"><li><a href="mailto:albertomsevilla@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3 6 9 7 9-7" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>albertomsevilla@gmail.com</span></a></li><li><a href="https://www.linkedin.com/in/alberto-martinez-sevilla" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM2.5 8.5h3V21h-3zM9 8.5h2.9v1.7h.1c.4-.8 1.4-1.9 3.2-1.9 3.4 0 4 2.2 4 5.1V21h-3v-6.8c0-1.6 0-3.7-2.3-3.7S11 12.3 11 14.1V21H9z"/></svg><span>LinkedIn</span></a></li><li><a href="https://github.com/Albertomsevilla" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg><span>GitHub</span></a></li></ul>
+
+    <div class="destacados">
+      <article class="destacado principal">
+        <a class="destacado-img" href="#datum" tabindex="-1" aria-hidden="true"><img src="img/personal-datum.jpg" alt=""></a>
+        <div class="pie-destacado">
+          <h2>Datum / 2026</h2>
+          <div class="fila"><p class="meta">Aplicación web<br>Panel con los datos del coche</p>
+          <a class="ver" href="#datum">Ver proyecto <span aria-hidden="true">→</span></a></div>
+          <p class="creditos">Idea, diseño y pruebas: Alberto Martínez · Código: con IA</p>
+        </div>
+      </article>
+      <article class="destacado">
+        <a class="destacado-img" href="#alhambra" tabindex="-1" aria-hidden="true"><img src="img/personal-alhambra.jpg" alt=""></a>
+        <div class="pie-destacado">
+          <h2>Alhambra Sport / 2026</h2>
+          <div class="fila"><p class="meta">Tienda online en 3D<br>Concepto</p>
+          <a class="ver" href="#alhambra">Ver proyecto <span aria-hidden="true">→</span></a></div>
+          <p class="creditos">Idea, diseño y pruebas: Alberto Martínez · Código: con IA</p>
+        </div>
+      </article>
+      <article class="destacado">
+        <a class="destacado-img" href="#llave" tabindex="-1" aria-hidden="true"><img src="img/personal-llave.jpg" alt=""></a>
+        <div class="pie-destacado">
+          <h2>La Llave de los Cuatro Mundos / 2026</h2>
+          <div class="fila"><p class="meta">Juego educativo<br>Para niños de 3 a 6 años</p>
+          <a class="ver" href="#llave">Ver proyecto <span aria-hidden="true">→</span></a></div>
+          <p class="creditos">Idea, diseño y pruebas: Alberto Martínez · Código, imágenes y voces: con IA</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="franja">
+      <p>Proyectos de clase<br>Proyectos personales<br>A mano y con IA</p>
+      <span class="raya" aria-hidden="true"></span>
+      <p>Granada · 2026</p>
+    </div>
   </div>
 </section>
 
-<nav class="barra-filtros" aria-label="Filtrar proyectos">
+<section class="sobre-mi" id="sobre-mi">
   <div class="ancho">
-    <span class="titulo-barra">Proyectos</span>
+    <div class="panel-cobalto">
+      <div>
+        <p class="etiqueta">Sobre mí</p>
+        <p class="sobre-texto">Estudio Desarrollo de Aplicaciones Web en Granada y busco empresa para hacer las prácticas. Antes de programar trabajé más de diez años gestionando un negocio y coordinando equipos. De ahí me viene lo que más me gusta de este oficio: ver un problema real y construir una herramienta que lo resuelva.</p>
+      </div>
+      <ul class="contacto"><li><a href="mailto:albertomsevilla@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3 6 9 7 9-7" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>albertomsevilla@gmail.com</span></a></li><li><a href="https://www.linkedin.com/in/alberto-martinez-sevilla" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM2.5 8.5h3V21h-3zM9 8.5h2.9v1.7h.1c.4-.8 1.4-1.9 3.2-1.9 3.4 0 4 2.2 4 5.1V21h-3v-6.8c0-1.6 0-3.7-2.3-3.7S11 12.3 11 14.1V21H9z"/></svg><span>LinkedIn</span></a></li><li><a href="https://github.com/Albertomsevilla" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg><span>GitHub</span></a></li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="cabecera-seccion" id="proyectos">
+  <div class="ancho">
+    <div class="seccion-titulo">
+      <p class="etiqueta">(01) Proyectos de clase</p>
+      <h2>Mismo enunciado.<br>Dos maneras de resolverlo.</h2>
+    </div>
+    <p class="intro">De cada práctica hay <b>una versión hecha a mano</b>, con lo que había aprendido hasta ese momento, y <b>otra hecha con IA</b>. Así se ve lo que sé programar y lo que consigo usando la IA como herramienta.</p>
+    <ul class="cifras">
+      <li><strong data-contar="6">6</strong><span>proyectos</span></li>
+      <li><strong data-contar="2">2</strong><span>asignaturas</span></li>
+      <li class="c-mano"><strong data-contar="3007">3.007</strong><span>líneas a mano</span></li>
+      <li class="c-ia"><strong data-contar="16565">16.565</strong><span>líneas con IA</span></li>
+    </ul>
+  </div>
+</section>
+
+<nav class="barra-filtros" aria-label="Filtrar proyectos de clase">
+  <div class="ancho">
     <button class="filtro" data-filtro="todos" aria-pressed="true">Todos</button>
     <button class="filtro" data-filtro="marcas" aria-pressed="false">Lenguaje de Marcas</button>
     <button class="filtro" data-filtro="programacion" aria-pressed="false">Programación</button>
-    <a class="filtro enlace-personales" href="#personales">Proyectos personales ↓</a>
     <span class="leyenda-mini"><span><i class="punto mano"></i>A mano</span><span><i class="punto ia"></i>Con IA</span></span>
   </div>
 </nav>
@@ -386,13 +446,15 @@
 
 <section class="personales" id="personales">
   <div class="ancho">
-    <p class="rol">Fuera de clase</p>
-    <h2>Proyectos personales</h2>
+    <div class="seccion-titulo">
+      <p class="etiqueta">(02) Fuera de clase</p>
+      <h2>Proyectos personales</h2>
+    </div>
     <p class="intro-personales">Ideas mías: problemas reales que tenía yo o alguien cercano, y un juego que nació de un ejercicio de clase. Los he desarrollado <b>con IA</b>: la idea, las decisiones de diseño y las pruebas son mías, y el código lo escribe la IA siguiendo mis indicaciones. Lo que trabajo aquí es saber explicar bien un problema, dirigir a la IA y revisar lo que genera.</p>
 
     <div class="tarjetas-personales">
 
-      <article class="tarjeta-p">
+      <article class="tarjeta-p" id="datum">
         <a class="tarjeta-img" href="personales/datum/index.html"><img src="img/personal-datum.jpg" alt="Panel del coche en modo demo" loading="lazy"></a>
         <div class="tarjeta-cuerpo">
           <span class="estado">En desarrollo</span>
@@ -411,7 +473,7 @@
         </div>
       </article>
 
-      <article class="tarjeta-p">
+      <article class="tarjeta-p" id="alhambra">
         <a class="tarjeta-img" href="personales/alhambra-sport/index.html"><img src="img/personal-alhambra.jpg" alt="Tienda Alhambra Sport en 3D" loading="lazy"></a>
         <div class="tarjeta-cuerpo">
           <span class="estado">Concepto</span>
@@ -428,7 +490,7 @@
         </div>
       </article>
 
-      <article class="tarjeta-p">
+      <article class="tarjeta-p" id="lista-bebe">
         <a class="tarjeta-img" href="personales/lista-bebe/index.html"><img src="img/personal-lista-bebe.jpg" alt="Página de la lista de regalos del bebé" loading="lazy"></a>
         <div class="tarjeta-cuerpo">
           <span class="estado activo">En uso</span>
@@ -445,7 +507,7 @@
         </div>
       </article>
 
-      <article class="tarjeta-p">
+      <article class="tarjeta-p" id="llave">
         <a class="tarjeta-img" href="personales/llave-cuatro-mundos/index.html"><img src="img/personal-llave.jpg" alt="Portada del juego La Llave de los Cuatro Mundos" loading="lazy"></a>
         <div class="tarjeta-cuerpo">
           <span class="estado">En desarrollo</span>
@@ -462,7 +524,7 @@
         </div>
       </article>
 
-      <article class="tarjeta-p">
+      <article class="tarjeta-p" id="calendario">
         <a class="tarjeta-img" href="personales/mi-calendario/vista-mes.png"><img src="img/personal-calendario.jpg" alt="Vista de mes de Mi calendario" loading="lazy"></a>
         <div class="tarjeta-cuerpo">
           <span class="estado activo">En uso</span>
@@ -486,14 +548,68 @@
   </div>
 </section>
 
-<footer class="pie">
+<footer class="pie" id="contacto">
   <div class="ancho">
-    <p><strong>Alberto Martínez Sevilla</strong> · 1.º de Desarrollo de Aplicaciones Web</p>
+    <p class="etiqueta">(03) Contacto</p>
+    <h2>¿Hablamos?</h2>
+    <p class="pie-texto">Busco empresa para hacer las prácticas de DAW. Si mi perfil encaja en vuestro equipo, estaré encantado de hablar.</p>
     <ul class="contacto contacto-pie"><li><a href="mailto:albertomsevilla@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3 6 9 7 9-7" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>albertomsevilla@gmail.com</span></a></li><li><a href="https://www.linkedin.com/in/alberto-martinez-sevilla" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM2.5 8.5h3V21h-3zM9 8.5h2.9v1.7h.1c.4-.8 1.4-1.9 3.2-1.9 3.4 0 4 2.2 4 5.1V21h-3v-6.8c0-1.6 0-3.7-2.3-3.7S11 12.3 11 14.1V21H9z"/></svg><span>LinkedIn</span></a></li><li><a href="https://github.com/Albertomsevilla" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg><span>GitHub</span></a></li></ul>
+    <div class="firma">
+      <p>Alberto Martínez Sevilla<br>1.º de Desarrollo de Aplicaciones Web</p>
+      <span class="raya" aria-hidden="true"></span>
+      <p>Granada · 2026</p>
+    </div>
   </div>
 </footer>
 
 <script>
+  document.documentElement.classList.add('js');
+  var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Aparición suave de los bloques al bajar
+  var bloques = document.querySelectorAll('.destacado, .proyecto, .tarjeta-p, .panel-cobalto, .cifras');
+  bloques.forEach(function (b) { b.classList.add('revelar'); });
+
+  // Cifras que cuentan hasta su valor cuando se ven
+  function conPuntos(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function contar(lista) {
+    if (quieto) return;
+    lista.querySelectorAll('[data-contar]').forEach(function (el) {
+      var fin = Number(el.dataset.contar), inicio = null;
+      function paso(t) {
+        if (!inicio) inicio = t;
+        var p = Math.min((t - inicio) / 1400, 1);
+        el.textContent = conPuntos(Math.round(fin * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) requestAnimationFrame(paso);
+      }
+      requestAnimationFrame(paso);
+    });
+  }
+
+  if ('IntersectionObserver' in window) {
+    var vigia = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('visto');
+        if (e.target.classList.contains('cifras')) contar(e.target);
+        vigia.unobserve(e.target);
+      });
+    }, { threshold: 0.12 });
+    bloques.forEach(function (b) { vigia.observe(b); });
+  } else {
+    bloques.forEach(function (b) { b.classList.add('visto'); });
+  }
+
+  // Barra de progreso y línea bajo la cabecera al bajar
+  var cabecera = document.querySelector('.cabecera');
+  function alBajar() {
+    var total = document.documentElement.scrollHeight - innerHeight;
+    document.documentElement.style.setProperty('--leido', total > 0 ? scrollY / total : 0);
+    cabecera.classList.toggle('con-linea', scrollY > 10);
+  }
+  addEventListener('scroll', alBajar, { passive: true });
+  alBajar();
+
   // Comparador deslizable
   document.querySelectorAll('.comparador input').forEach(function (rango) {
     rango.addEventListener('input', function () {
