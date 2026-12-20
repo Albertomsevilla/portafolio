@@ -309,6 +309,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .estreno-moviles > div { position: absolute; top: 30px; left: 0; right: 0; display: flex; justify-content: flex-end; align-items: flex-start; gap: 24px; }
 .estreno-moviles > div > * { flex: none; box-sizing: content-box; width: 190px; height: auto; aspect-ratio: 1 / 2; overflow: hidden; border: 6px solid #000; border-radius: 28px; box-shadow: 0 0 0 1px #4a4943; }
 .estreno-moviles > div > :last-child { margin-top: 34px; }
+/* Un solo móvil, entero */
+.estreno .estreno-moviles.uno { display: flex; align-items: center; justify-content: center; height: auto; padding: 28px 0; }
+.estreno .estreno-moviles.uno > div { position: static; }
+.estreno .estreno-moviles.uno .movil-carga { display: block; width: 164px; margin: 0; border-width: 6px; border-radius: 28px; }
+.estreno .estreno-moviles.uno .movil-carga img { width: 100px; height: 100px; }
+.estreno .estreno-moviles.uno .movil-carga i { top: calc(50% + 46px); }
 /* La pantalla de carga de la app, con su barra en marcha */
 .movil-carga { position: relative; background: #14874a; }
 .movil-carga img { position: absolute; top: calc(50% - 4px); left: 50%; width: 116px; height: 116px; transform: translate(-50%, -50%); }
